@@ -9,7 +9,7 @@ This chapter is for everyone who uses IMS mode. The **Calendar** is the first IM
 - [Month, Week and Day](#cal-views)
 - [What the colours and chips mean](#cal-colors)
 - [The Day view](#cal-day)
-- [Tasks](#cal-tasks)
+- [Tasks and notices](#cal-tasks)
 - [Analytics](#an-start)
 - [The periods](#an-periods)
 - [The sales overview](#an-overview)
@@ -129,23 +129,30 @@ Press a row to open the invoice, bill or charge on its own screen.
 <!-- SCREENSHOT: cal-day-1 · Day view with Sales this day, Tasks and Customer invoices due -->
 
 <a id="cal-tasks"></a>
-## Tasks
-<!-- screen: dashboard.html · BUILD 2026-11-26 · db v8 -->
+## Tasks and notices
+<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
 <!-- who: all -->
 
 **What it is**
-A task is a note on a date for one or more people — for example "Customer A promised to pay on Tuesday" or "Delivery to Customer B on Thursday".
+A **task** is a note on a date for one or more people — for example "Customer A promised to pay on Tuesday" or "Delivery to Customer B on Thursday".
+A **notice** tells a group something — for example "Dock door closed Friday". Each person who gets it reads it and presses **Got it**.
 
-**Who**
+**Who — tasks**
 - Anyone can make a task and give it to anyone — to one person or to several.
 - You see the tasks you made and the tasks given to you. Managers and above see everyone's.
 - The person who made it, anyone it is given to, and managers can change it or mark it done. On a task with several people, "Anyone on it can mark it done — it is done for everyone."
 - Anyone on a task can add people. You can take yourself off; only the person who made it and managers can take someone else off.
 - The person who made it and managers can delete it.
 
+**Who — notices**
+- Anyone can post a notice.
+- The person who posts it is not one of its readers — it does not go to your own list.
+- Only the person who posted it and managers can change it, close it, reopen it or delete it. The readers can only press **Got it**.
+
 **How — make a task**
 1. Press **+ Task** at the top, or the small **+** next to a date (it fills in that date).
-2. Fill in:
+2. **Type** is **Task**.
+3. Fill in:
    - **Title** — what needs doing
    - **Date** — and **All day**, or untick it and give a time
    - **Assigned to** — press **+ Add a person…** for each person (up to 20 to start — an admin can change the limit; the list then says "Up to n people"). **×** next to a name takes that person off
@@ -153,26 +160,69 @@ A task is a note on a date for one or more people — for example "Customer A pr
    - **Linked to** — one thing it is about: a customer, supplier, sales order, purchase order, customer invoice or supplier invoice. Choose the kind, type to search, press the right one
    - **Notes**
    - **Email** — **Email the people newly added** is ticked each time the window opens. "Untick to add them quietly; it still shows on their calendar and My tasks (in WMS too)."
-3. Press **Save**.
+4. Press **Save**.
+
+**How — post a notice**
+1. Press **+ Task** at the top, or the small **+** next to a date.
+2. For **Type**, choose **Notice** ("tell a group; each person presses Got it"). You choose the type only when you make it — a task cannot become a notice later, or the other way round.
+3. Fill in:
+   - **Title** — what people need to know
+   - **Date** — where the notice sits on the calendar. People see the notice as soon as you post it, even if the date is later
+   - **Send to** — pick a group. The number after each group is how many people are in it, not counting you:
+
+     | Group | Who is in it |
+     |---|---|
+     | **All staff** | Everyone |
+     | **Toronto** | Everyone who is not in the Edmonton group — admins and supervisors are always here |
+     | **Edmonton** | People who work only in the Edmonton warehouse (not admins or supervisors) |
+     | **Warehouse** | People with the **worker** role (warehouse staff), in both branches |
+     | **Office** | Everyone who can open IMS screens |
+
+     One person can be in more than one group. A notice goes to one group.
+   - **Readers** — when you pick the group, everyone in it shows here by name, for example "12 people get this notice — take anyone off with ×, or add someone, before you save." Press **×** to take someone off, or **+ Add a person…** to add someone from outside the group. There is no limit on the number of readers. If you pick another group, the list starts again from that group
+   - **Ends on** — optional. "After this day it leaves the lists of people who have not read it." It must be today or later
+   - **Category**, **Linked to** and **Notes** as for a task. Write the whole message in **Notes** — it is shown in full
+   - **Email** — **Email everyone in the group** is ticked. It emails the people on the **Readers** list
+4. Press **Save**. The message says, for example, "Notice posted to Toronto (12)".
+
+**How — read a notice (Got it)**
+1. Open the notice — from the calendar, from **My tasks** in the [Action Centre](06-action-centre.md#action-my-tasks), from **Tasks** in WMS (see [Your tasks in WMS](04-wms.md#wms-tasks)), or from the link in the email.
+2. Read it and press **Got it**. The message says "Marked as read".
+3. It leaves only your list. The others still see it until they press **Got it** too.
 
 **How — finish, reopen, delete**
-1. Press the task on the calendar.
-2. **Mark done** finishes it. A done task is crossed out. **Reopen** opens it again.
-3. **Delete** removes it after you confirm.
+1. Press the task or notice on the calendar.
+2. On a task, **Mark done** finishes it. A done task is crossed out. **Reopen** opens it again.
+3. On a notice, **Close notice** takes it off the lists of everyone who has not read it yet ("Notice closed"). **Reopen notice** opens it again. A notice does not close by itself when everyone has read it.
+4. **Delete** removes it after you confirm.
+
+**How — see who has read a notice**
+- Open the notice. The person who posted it and managers see, for example, "1 of 3 read · not read yet: Staff C, Staff D", or "everyone has read it". The window also says "Posted by … to …", and "closed by …" or "ended" when that is so.
+- On the calendar, the notice shows as **Notice ·** and its title, with the group and how many have read it (for example "Toronto · 1/3 read"). **Notice** is in bold while you have not read it.
+- **Notices I posted**, below the calendar, lists your own notices from the last 30 days and any still open: **Notice**, **To**, **Posted**, **Ends**, **Read** (for example **1** / 3), **Not read yet** ("everyone" when all have read it), and whether it is open, closed or ended. Press a title to open it.
+
+**How — change a notice**
+1. Open the notice (you posted it, or you are a manager).
+2. Change the title, date, **Ends on** or notes. Under **Readers**, press **×** to take someone off, or **+ Add a person…** to add someone. "Each person presses Got it — it leaves only their list. People added now get an email; who has read it stays as it is."
+3. Press **Save**. The group stays as it was when the notice was posted.
 
 **Email**
 When you add someone else to a task, IMS sends them one email with a link to the task — only to the people newly added, and only when **Email the people newly added** is ticked. The message says "emailed …" after **Save**, or "not emailed" when you untick it. You never get an email for a task you give yourself.
+A new notice emails each reader once, when **Email everyone in the group** is ticked. The email has the title, the date, the end date and the full notes, and a link to open it and press **Got it**. When you change a notice, only the readers you add get an email.
 If their email address is not a company address, the email has only the link — the title, notes and date stay in IMS.
 
 **Good to know**
-- An open task whose date has passed shows in red.
+- An open task whose date has passed shows in red. A notice never does — it has no due date.
+- A closed notice, and a notice whose **Ends on** day has passed, are crossed out on the calendar.
 - If you pass a task that someone gave you on to another person, it leaves your calendar after **Save** (unless you made it, or you are a manager) — the message tells you.
 - Managers can choose **Everyone's tasks** or **My tasks** at the top.
-- Your open tasks are also on the **My tasks** tab of the [Action Centre](06-action-centre.md#action-my-tasks), and under **Tasks** at the top of WMS screens (see [Your tasks in WMS](04-wms.md#wms-tasks)).
+- Your open tasks and the notices you have not read yet are also on the **My tasks** tab of the [Action Centre](06-action-centre.md#action-my-tasks), and under **Tasks** at the top of WMS screens (see [Your tasks in WMS](04-wms.md#wms-tasks)). Both red numbers count them.
 - Managers can change the category list with **Edit list** (**Task categories**). A category in use cannot be deleted — switch it off instead.
-- Tasks do not repeat. Make a new one for the next date.
+- Tasks and notices do not repeat. Make a new one for the next date.
 
 <!-- SCREENSHOT: cal-tasks-1 · New task box with Assigned to, Category and Linked to -->
+<!-- SCREENSHOT: cal-tasks-2 · New notice box with Send to, the Readers list and Ends on -->
+<!-- SCREENSHOT: cal-tasks-3 · Notices I posted below the calendar -->
 
 <a id="an-start"></a>
 ## Analytics
@@ -406,4 +456,4 @@ The last card lists what is missing or different in the data for the period you 
 **Good to know**
 - Printing is always on white, also in the dark theme.
 
-<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710 -->
+<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756 -->

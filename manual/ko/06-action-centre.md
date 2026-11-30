@@ -172,24 +172,27 @@ IMS 에서 예약한 Freightcom 발송 가운데 운송사 픽업이 확인되�
 
 <a id="action-my-tasks"></a>
 ## My tasks(내 할 일)
-<!-- screen: manager-list.html · BUILD 2026-11-16 · ml v1.8 ; dashboard.html · BUILD 2026-11-17 · db v5 -->
+<!-- screen: manager-list.html · BUILD 2026-11-30 · ml v1.10 ; dashboard.html · BUILD 2026-11-30 · db v10 -->
 <!-- who: manager, sales -->
 
 **여기 나오는 것**
-[달력](11-calendar-analytics.md#cal-tasks)에서 나에게 맡겨진 열린(Open) Task 입니다. 기한이 지난 것 · 오늘 것이 먼저, 그다음 앞으로 30 일입니다.
-줄마다 **When**(날짜) · **Task**(제목) · **Category**(분류) · **Linked to**(연결 대상) · **From**(맡긴 사람 — 내가 만들었으면 "me")이 보입니다.
+- 맨 위에는 나에게 온 공지 중 아직 안 읽은 것이 나옵니다([Task · 공지](11-calendar-analytics.md#cal-tasks)). 줄마다 **Posted**(올린 날) · **Notice**(제목과 글 전문) · **From**(보낸 사람) · **Until**(끝나는 날 — 있을 때만)이 보입니다. "Notices sent to you — press Got it once you have read one; it leaves only your list."(나에게 온 공지 — 읽었으면 Got it · 내 목록에서만 내려간다)
+- 그 아래는 [달력](11-calendar-analytics.md#cal-tasks)에서 나에게 맡겨진 열린(Open) Task 입니다. 기한이 지난 것 · 오늘 것이 먼저, 그다음 앞으로 30 일입니다. 줄마다 **When**(날짜) · **Task**(제목) · **Category**(분류) · **Linked to**(연결 대상) · **With**(함께 맡은 사람) · **From**(맡긴 사람 — 내가 만들었으면 "me")이 보입니다.
 
 **어떻게**
-1. 일을 끝냈으면 그 줄의 **Done** 을 누릅니다. 줄이 목록에서 빠집니다.
-2. Task 제목을 누르면 **Calendar** 에서 열립니다 — 날짜 · 메모 · 담당자는 거기서 바꿉니다.
+1. 공지를 읽었으면 그 줄의 **Got it** 을 누릅니다. 줄이 내 목록에서 빠집니다.
+2. 일을 끝냈으면 Task 줄의 **Done** 을 누릅니다. 줄이 목록에서 빠집니다.
+3. 제목을 누르면 **Calendar** 에서 열립니다 — Task 의 날짜 · 메모 · 담당자는 거기서 바꿉니다.
 
 **알아 둘 것**
-- 탭의 빨간 숫자는 날짜가 오늘이거나 지난 열린 Task 의 수입니다. 오늘 뒤의 Task 는 목록에는 있지만 세지 않습니다.
-- 브랜치 고르기와 상관없습니다 — Task 에는 브랜치가 없습니다.
+- 탭의 빨간 숫자는 날짜가 오늘이거나 지난 열린 Task 수에, 아직 안 읽은 공지 수(날짜와 상관없이)를 더한 것입니다. 오늘 뒤의 Task 는 목록에는 있지만 세지 않습니다.
+- 올린 사람이 공지를 닫거나 끝나는 날이 지나도 내 목록에서 빠집니다.
+- 브랜치 고르기와 상관없습니다 — Task 와 공지에는 브랜치가 없습니다.
 - "No open tasks assigned to you." 는 할 일이 없다는 뜻입니다.
-- **Action Centre** 는 `sales` 권한이 있어야 열립니다. 없으면 내 할 일은 **Calendar** 에서 봅니다 — 모두의 Task 가 보이면 거기서 **My tasks** 를 고릅니다.
+- **Action Centre** 는 `sales` 권한이 있어야 열립니다. 없으면 내 할 일과 공지는 **Calendar** 에서 봅니다(모두의 Task 가 보이면 거기서 **My tasks** 를 고릅니다) — WMS 를 쓰면 WMS 화면 맨 위의 **Tasks** 에서도 볼 수 있습니다.
 - 목록은 두 달쯤 전까지 봅니다. 아주 오래된 열린 Task 는 빨간 숫자에는 세지만 목록에 없을 수 있습니다 — **Calendar** 에서 찾습니다.
 
 <!-- SCREENSHOT: action-my-tasks-1 · 지난 줄과 Done 단추가 있는 My tasks -->
+<!-- SCREENSHOT: action-my-tasks-2 · Task 위에 Got it 단추가 있는 읽을 공지 -->
 
-<!-- rulings: 1040, 1041, 1048, 1049, 1050, 1051, 152, 165, 240, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 1172, 1173, 1176, 1283, 1293, 1295 -->
+<!-- rulings: 1040, 1041, 1048, 1049, 1050, 1051, 152, 165, 240, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 1172, 1173, 1176, 1283, 1293, 1295, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756 -->

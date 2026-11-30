@@ -11,7 +11,7 @@
 - [Month · Week · Day](#cal-views)
 - [색과 칩의 뜻](#cal-colors)
 - [Day 보기](#cal-day)
-- [Task(할 일)](#cal-tasks)
+- [Task(할 일) · 공지](#cal-tasks)
 - [Analytics](#an-start)
 - [기간 목록](#an-periods)
 - [매출 개요](#an-overview)
@@ -131,23 +131,30 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 <!-- SCREENSHOT: cal-day-1 · Sales this day · Tasks · Customer invoices due 가 있는 Day 보기 -->
 
 <a id="cal-tasks"></a>
-## Task(할 일)
-<!-- screen: dashboard.html · BUILD 2026-11-26 · db v8 -->
+## Task(할 일) · 공지(Notice)
+<!-- screen: dashboard.html · BUILD 2026-11-30 · db v10 -->
 <!-- who: all -->
 
 **무엇인가**
-Task 는 날짜에 적어 한 사람이나 여러 사람에게 맡기는 할 일입니다 — 예: "Customer A 가 화요일에 돈 준다고 함" · "목요일 Customer B 배달".
+**Task** 는 날짜에 적어 한 사람이나 여러 사람에게 맡기는 할 일입니다 — 예: "Customer A 가 화요일에 돈 준다고 함" · "목요일 Customer B 배달".
+**공지(Notice)** 는 여러 사람에게 알리는 글입니다 — 예: "금요일 도크 문 닫음". 받은 사람은 저마다 읽고 **Got it**(확인)을 누릅니다.
 
-**누가**
+**누가 — Task**
 - 누구나 Task 를 만들고 누구에게나 맡길 수 있습니다 — 한 사람에게도, 여럿에게도.
 - 내가 만든 것과 나에게 맡겨진 것이 보입니다. 매니저 이상은 모두의 것이 보입니다.
 - 만든 사람 · 맡은 사람 누구나 · 매니저 이상이 고치고 끝낼(완료) 수 있습니다. 여럿이 맡은 Task 는 "Anyone on it can mark it done — it is done for everyone."(누구든 끝내면 모두에게 끝)
 - 맡은 사람은 누구나 사람을 더할 수 있습니다. 나는 스스로 빠질 수 있고, 다른 사람을 빼는 것은 만든 사람과 매니저 이상만 합니다.
 - 지우기는 만든 사람과 매니저 이상만.
 
-**어떻게 — 만들기**
+**누가 — 공지**
+- 누구나 공지를 올릴 수 있습니다.
+- 올린 사람은 받는 사람이 아닙니다 — 내 목록에는 오지 않습니다.
+- 고치기 · 닫기 · 다시 열기 · 지우기는 올린 사람과 매니저 이상만 합니다. 받은 사람은 **Got it** 만 누릅니다.
+
+**어떻게 — Task 만들기**
 1. 위의 **+ Task** 나 날짜 옆 작은 **+** 를 누릅니다(그 날짜가 채워집니다).
-2. 채웁니다:
+2. **Type**(종류)은 **Task** 입니다.
+3. 채웁니다:
    - **Title** — 할 일
    - **Date** — 그리고 **All day**(종일), 아니면 체크를 풀고 시각
    - **Assigned to** — 맡을 사람마다 **+ Add a person…** 을 누릅니다(처음 한도는 20 명 — admin 이 바꿀 수 있고, 그러면 목록에 "Up to n people" 이 나옵니다). 이름 옆 **×** 는 그 사람을 뺍니다
@@ -155,26 +162,69 @@ Task 는 날짜에 적어 한 사람이나 여러 사람에게 맡기는 할 일
    - **Linked to** — 무엇에 대한 일인지 하나: 손님 · 공급처 · 판매 오더 · 발주 · 손님 인보이스 · 공급처 인보이스. 종류를 고르고 · 적어서 찾고 · 맞는 것을 누릅니다
    - **Notes** — 메모
    - **Email** — **Email the people newly added** 는 창을 열 때마다 체크돼 있습니다. "Untick to add them quietly; it still shows on their calendar and My tasks (in WMS too)."(체크를 풀면 메일 없이 맡긴다 — 달력 · My tasks 에는 그대로 · WMS 에도)
-3. **Save** 를 누릅니다.
+4. **Save** 를 누릅니다.
+
+**어떻게 — 공지 올리기**
+1. 위의 **+ Task** 나 날짜 옆 작은 **+** 를 누릅니다.
+2. **Type** 에서 **Notice** 를 고릅니다("tell a group; each person presses Got it" — 여러 사람에게 알리고 저마다 Got it 을 누른다). 종류는 만들 때만 고릅니다 — 나중에 Task 를 공지로, 공지를 Task 로 바꿀 수 없습니다.
+3. 채웁니다:
+   - **Title** — 알릴 내용
+   - **Date** — 달력에서 공지가 놓이는 자리입니다. 날짜가 뒤여도 올리는 즉시 받는 사람에게 보입니다
+   - **Send to**(받는 묶음) — 묶음을 고릅니다. 묶음 뒤 숫자는 나를 뺀 사람 수입니다:
+
+     | 묶음 | 누가 드나 |
+     |---|---|
+     | **All staff** | 모든 직원 |
+     | **Toronto** | Edmonton 묶음이 아닌 사람 모두 — admin · supervisor 는 늘 여기 |
+     | **Edmonton** | Edmonton 창고에서만 일하는 사람(admin · supervisor 는 아님) |
+     | **Warehouse** | **worker** 역할인 사람(창고 직원) — 두 지점 모두 |
+     | **Office** | IMS 화면에 들어갈 수 있는 사람 모두 |
+
+     한 사람이 여러 묶음에 들 수 있습니다. 공지 하나는 묶음 하나로 보냅니다.
+   - **Readers**(받는 사람) — 묶음을 고르면 그 묶음 사람들이 이름으로 펼쳐집니다. 예: "12 people get this notice — take anyone off with ×, or add someone, before you save."(12 명이 받는다 — 저장 전에 × 로 빼거나 더할 수 있다). **×** 로 빼고, **+ Add a person…** 으로 묶음 밖 사람을 더합니다. 받는 사람 수에 한도는 없습니다. 묶음을 다시 고르면 명단이 그 묶음으로 새로 바뀝니다
+   - **Ends on**(끝나는 날) — 안 적어도 됩니다. "After this day it leaves the lists of people who have not read it."(이 날이 지나면 안 읽은 사람의 목록에서 내려간다) 오늘이나 그 뒤 날짜여야 합니다
+   - **Category** · **Linked to** · **Notes** 는 Task 와 같습니다. 알릴 글은 **Notes** 에 다 적습니다 — 잘리지 않고 다 보입니다
+   - **Email** — **Email everyone in the group** 이 체크돼 있습니다. **Readers** 명단의 사람들에게 메일이 갑니다
+4. **Save** 를 누릅니다. 알림에 예를 들어 "Notice posted to Toronto (12)" 가 나옵니다.
+
+**어떻게 — 공지 읽기(Got it)**
+1. 공지를 엽니다 — 달력에서, [Action Centre](06-action-centre.md#action-my-tasks) 의 **My tasks** 에서, WMS 의 **Tasks** 에서([WMS 에서 내 Task](04-wms.md#wms-tasks)), 또는 메일의 링크로.
+2. 읽고 **Got it** 을 누릅니다. 알림에 "Marked as read" 가 나옵니다.
+3. 내 목록에서만 내려갑니다. 다른 사람에게는 그 사람이 **Got it** 을 누를 때까지 그대로 보입니다.
 
 **어떻게 — 끝내기 · 다시 열기 · 지우기**
-1. 달력의 Task 를 누릅니다.
-2. **Mark done** 으로 끝냅니다. 끝낸 Task 는 줄이 그어집니다. **Reopen** 은 다시 엽니다.
-3. **Delete** 는 확인한 뒤 지웁니다.
+1. 달력의 Task 나 공지를 누릅니다.
+2. Task 는 **Mark done** 으로 끝냅니다. 끝낸 Task 는 줄이 그어집니다. **Reopen** 은 다시 엽니다.
+3. 공지는 **Close notice** 를 누르면 아직 안 읽은 사람 모두의 목록에서 내려갑니다("Notice closed"). **Reopen notice** 는 다시 엽니다. 모두 읽어도 공지는 저절로 닫히지 않습니다.
+4. **Delete** 는 확인한 뒤 지웁니다.
+
+**어떻게 — 누가 읽었나 보기**
+- 공지를 엽니다. 올린 사람과 매니저 이상에게는 예를 들어 "1 of 3 read · not read yet: Staff C, Staff D"(3 명 중 1 명 읽음 · 아직 안 읽은 사람), 모두 읽었으면 "everyone has read it" 이 보입니다. 창에는 "Posted by … to …"(누가 · 어느 묶음에 올렸나)와, 닫혔거나 끝났으면 "closed by …" · "ended" 도 나옵니다.
+- 달력에서 공지는 **Notice ·** 와 제목으로 보이고, 묶음과 읽은 수가 붙습니다(예: "Toronto · 1/3 read"). 내가 아직 안 읽은 공지는 **Notice** 가 굵게 보입니다.
+- 달력 아래 **Notices I posted**(내가 올린 공지)에 지난 30 일 것과 아직 열린 것이 나옵니다: **Notice** · **To**(묶음) · **Posted**(올린 날) · **Ends** · **Read**(예: **1** / 3) · **Not read yet**(모두 읽었으면 "everyone") · 열림(open) · 닫힘(closed) · 끝남(ended). 제목을 누르면 열립니다.
+
+**어떻게 — 공지 고치기**
+1. 공지를 엽니다(내가 올렸거나 매니저 이상).
+2. 제목 · 날짜 · **Ends on** · 메모를 고칩니다. **Readers** 에서 **×** 로 사람을 빼거나 **+ Add a person…** 으로 더합니다. "Each person presses Got it — it leaves only their list. People added now get an email; who has read it stays as it is."(저마다 Got it 을 누르면 그 사람 목록에서만 내려간다 · 지금 더한 사람은 메일을 받는다 · 이미 읽은 기록은 그대로)
+3. **Save** 를 누릅니다. 묶음은 올릴 때 고른 그대로 남습니다.
 
 **메일**
 다른 사람을 Task 에 더하면 IMS 가 그 사람에게 Task 링크가 든 메일을 한 통 보냅니다 — 새로 더한 사람에게만, **Email the people newly added** 가 체크돼 있을 때만. **Save** 뒤 알림에 "emailed …" 가, 체크를 풀었으면 "not emailed" 가 나옵니다. 나 자신에게 맡긴 Task 는 메일이 오지 않습니다.
+새 공지는 **Email everyone in the group** 이 체크돼 있으면 받는 사람마다 한 통씩 보냅니다. 메일에는 제목 · 날짜 · 끝나는 날 · 메모 전문과, 열어서 **Got it** 을 누르는 링크가 있습니다. 공지를 고칠 때는 새로 더한 사람에게만 메일이 갑니다.
 받는 주소가 회사 주소가 아니면 메일에는 링크만 있습니다 — 제목 · 메모 · 날짜는 IMS 안에만 있습니다.
 
 **알아 둘 것**
-- 날짜가 지난 열린 Task 는 빨갛게 보입니다.
+- 날짜가 지난 열린 Task 는 빨갛게 보입니다. 공지는 기한이 없어 빨개지지 않습니다.
+- 닫힌 공지와 **Ends on** 날이 지난 공지는 달력에서 줄이 그어집니다.
 - 남에게서 받은 Task 를 다른 사람에게 넘기면 **Save** 뒤 내 달력에서 빠집니다(내가 만들었거나 매니저 이상이면 그대로) — 알림이 알려 줍니다.
 - 매니저 이상은 위에서 **Everyone's tasks**(모두) · **My tasks**(내 것)를 고릅니다.
-- 내 열린 Task 는 [Action Centre](06-action-centre.md#action-my-tasks) 의 **My tasks** 탭과 WMS 화면 맨 위의 **Tasks** 에도 있습니다([WMS 에서 내 Task](04-wms.md#wms-tasks)).
+- 내 열린 Task 와 아직 안 읽은 공지는 [Action Centre](06-action-centre.md#action-my-tasks) 의 **My tasks** 탭과 WMS 화면 맨 위의 **Tasks** 에도 있습니다([WMS 에서 내 Task](04-wms.md#wms-tasks)). 두 곳의 빨간 숫자 모두 이것을 셉니다.
 - 매니저 이상은 **Edit list**(**Task categories**)로 분류 목록을 고칩니다. 쓰고 있는 분류는 지울 수 없습니다 — 대신 끕니다.
-- Task 는 반복되지 않습니다. 다음 날짜에는 새로 만듭니다.
+- Task 와 공지는 반복되지 않습니다. 다음 날짜에는 새로 만듭니다.
 
 <!-- SCREENSHOT: cal-tasks-1 · Assigned to · Category · Linked to 가 있는 New task 상자 -->
+<!-- SCREENSHOT: cal-tasks-2 · Send to · Readers 명단 · Ends on 이 있는 New notice 상자 -->
+<!-- SCREENSHOT: cal-tasks-3 · 달력 아래 Notices I posted -->
 
 <a id="an-start"></a>
 ## Analytics
@@ -408,4 +458,4 @@ Task 는 날짜에 적어 한 사람이나 여러 사람에게 맡기는 할 일
 **알아 둘 것**
 - 인쇄는 다크 화면에서도 늘 흰 바탕입니다.
 
-<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710 -->
+<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756 -->

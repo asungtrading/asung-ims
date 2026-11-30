@@ -172,24 +172,27 @@ Each row shows **Pickup** (date and ready times), **Orders**, **Customer**, **Ca
 
 <a id="action-my-tasks"></a>
 ## My tasks
-<!-- screen: manager-list.html · BUILD 2026-11-16 · ml v1.8 ; dashboard.html · BUILD 2026-11-17 · db v5 -->
+<!-- screen: manager-list.html · BUILD 2026-11-30 · ml v1.10 ; dashboard.html · BUILD 2026-11-30 · db v10 -->
 <!-- who: manager, sales -->
 
 **What shows here**
-Open tasks assigned to you on the [Calendar](11-calendar-analytics.md#cal-tasks): overdue and today first, then the next 30 days.
-Each row shows **When**, **Task**, **Category**, **Linked to** and **From** (who gave it to you — "me" if you made it yourself).
+- At the top, notices sent to you that you have not read yet (see [Tasks and notices](11-calendar-analytics.md#cal-tasks)). Each row shows **Posted**, **Notice** (the title and the full text), **From** and **Until** (the end date, if it has one). "Notices sent to you — press Got it once you have read one; it leaves only your list."
+- Below, open tasks assigned to you on the [Calendar](11-calendar-analytics.md#cal-tasks): overdue and today first, then the next 30 days. Each row shows **When**, **Task**, **Category**, **Linked to**, **With** (the others on it) and **From** (who gave it to you — "me" if you made it yourself).
 
 **How**
-1. Press **Done** on a row when the task is finished. The row leaves the list.
-2. Press a task's title to open it on the **Calendar** — change the date, the notes or the person there.
+1. Press **Got it** on a notice once you have read it. The row leaves your list.
+2. Press **Done** on a task when it is finished. The row leaves the list.
+3. Press a title to open it on the **Calendar** — change a task's date, notes or people there.
 
 **Good to know**
-- The red number on the tab counts your open tasks dated today or earlier. Tasks later than today are listed but not counted.
-- The tab does not depend on the branch you choose — tasks have no branch.
+- The red number on the tab counts your open tasks dated today or earlier, and the notices you have not read yet (whatever their date). Tasks later than today are listed but not counted.
+- A notice also leaves your list when the person who posted it closes it, or when its end date has passed.
+- The tab does not depend on the branch you choose — tasks and notices have no branch.
 - "No open tasks assigned to you." means there is nothing to do.
-- The **Action Centre** needs the `sales` key. Without it, you find your tasks on the **Calendar** — choose **My tasks** there if you see everyone's.
+- The **Action Centre** needs the `sales` key. Without it, you find your tasks and notices on the **Calendar** — choose **My tasks** there if you see everyone's — or under **Tasks** at the top of WMS screens, if you use WMS.
 - The list goes back about two months. A very old open task still counts in the red number — find it on the **Calendar**.
 
 <!-- SCREENSHOT: action-my-tasks-1 · My tasks with an overdue row and the Done button -->
+<!-- SCREENSHOT: action-my-tasks-2 · A notice to read with the Got it button above the tasks -->
 
-<!-- rulings: 1040, 1041, 1048, 1049, 1050, 1051, 152, 165, 240, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 1172, 1173, 1176, 1283, 1293, 1295 -->
+<!-- rulings: 1040, 1041, 1048, 1049, 1050, 1051, 152, 165, 240, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 1172, 1173, 1176, 1283, 1293, 1295, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756 -->
