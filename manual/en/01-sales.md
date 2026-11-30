@@ -68,7 +68,7 @@ Before a new order, when a customer calls with a change, or when a new customer 
 
 <a id="sales-new-order"></a>
 ## Start a new sales order
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
 <!-- who: sales -->
 
 **What it is**
@@ -93,7 +93,7 @@ When a customer orders by phone, by email or in person.
 **The top of the draft**
 "Tax, price tier, discount and addresses are copied from the customer. You can change them on the draft."
 - **Warehouse**, **Order date**, **Required by**, **Reference** (the customer's PO number), **Payment term**, **Price tier**, **Customer discount %**, **Order discount %**, **Coupon**, **Carrier**, **Tax rule**, **Comments** and **Shipping notes** — click a value to change it.
-- **Ship to…** changes the delivery address for this order only. **Saved address** lists the customer's addresses — pick one to fill the fields, change anything you need, then press **Save**.
+- **More ▾** › **Ship to…** changes the delivery address for this order only. **Saved address** lists the customer's addresses — pick one to fill the fields, change anything you need, then press **Save**.
 - After the warehouse finalizes the order, the ship-to is changed in the Ship & invoice window instead — see [Change the ship-to of a packed order](#sales-change-ship-to).
 - **Tax rule** starts as **Auto — from ship-to province**.
 
@@ -105,7 +105,7 @@ When a customer orders by phone, by email or in person.
 
 <a id="sales-add-lines"></a>
 ## Add lines
-<!-- screen: so.html · BUILD 2026-11-02 · so v5z4 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales -->
 
 **What it is**
@@ -144,7 +144,7 @@ Lines are the products on the order. You can pick them one by one, or paste many
 - On a confirmed order it reads **free now** (for example "free now TO 0 · ED 4"): stock left after every reservation, this order's included. It is colored only on lines still waiting (backorder or preorder) — green where that many are free.
 
 **Clear lines…**
-Press **Clear lines…** to remove every line of a draft at once. The window says how many lines go. Charges stay, and a coupon stays and applies again when lines come back. Press **Remove … lines** to do it.
+Press **More ▾** › **Clear lines…** (under the line) to remove every line of a draft at once. The window says how many lines go. Charges stay, and a coupon stays and applies again when lines come back. Press **Remove … lines** to do it.
 
 **Service orders**
 On a **Service** draft, press **Add a service**. Choose the **Service**, type **Quantity** and **Unit price**, add a **Description** if you want, and press **Save**. The **Amount** is quantity × unit price.
@@ -156,7 +156,7 @@ On a **Service** draft, press **Add a service**. Choose the **Service**, type **
 
 <a id="sales-discounts-deals"></a>
 ## Discounts, deals and surcharges
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales -->
 
 **What it is**
@@ -175,13 +175,13 @@ Customer A has a customer discount of 10%. A deal gives 15% on product X. The li
 - Type a % in **Order discount %** to set it by hand. It beats rules and coupons. If a rule later gives more, IMS says "A discount rule now gives more than the order discount % set by hand — clear Order discount % to go back to the rules."
 
 **Reprice**
-1. Press **Reprice** to requote every system line with today's rules — order date, tier, customer discount, deals.
+1. Press **More ▾** › **Reprice** to requote every system line with today's rules — order date, tier, customer discount, deals.
 2. Lines with a manual price or discount stay as they are.
-3. When deals change after the order was made, the button shows as **Reprice ●**. The list filter **Draft — reprice suggested** finds those orders.
+3. When deals change after the order was made, the button shows as **Reprice ●** at the front, outside **More ▾**. The list filter **Draft — reprice suggested** finds those orders.
 
 **Surcharges**
 A surcharge (for example a US tariff) is charged per unit on top of the price and shows as its own line on the invoice.
-1. Press **+** in a line's **Surcharge** cell, or tick several lines and press **Set surcharge…**.
+1. Press **+** in a line's **Surcharge** cell, or tick several lines and press **More ▾** › **Set surcharge…**.
 2. Type a **Name**, choose **Charge as**: **% of the unit price** or **$ per unit**, and the amount.
 3. Press **Save on picked lines**. **Clear on picked lines** takes it off.
 
@@ -208,7 +208,7 @@ Some customers have a **price list**: prices agreed with them, SKU by SKU (see [
 - On a draft, price-list lines follow the list: when you change the quantity, press **↺**, merge lines or press **Reprice**, the line takes the list price in force.
 - When the list changes, or a list is put on or taken off the customer, the customer's drafts show **Reprice ●**.
 - **Reprice** moves tier-price lines to the list price, and lines that left the list back to the tier price. Lines priced by hand stay as they are — use **Apply price list…** for those.
-- After **Confirm**, the order keeps its prices. To use the new list prices on a confirmed order, a manager takes it back to draft first with **Unconfirm** (see [Take an order back](#sales-undo)), then press **Reprice**.
+- After **Confirm**, the order keeps its prices. To use the new list prices on a confirmed order, a manager takes it back to draft first with **Unconfirm** (see [Take an order back](#sales-undo)), then press **Reprice** (in **More ▾**, or **Reprice ●** at the front).
 
 **Apply price list… — move lines to the list**
 Use it when a draft already has lines with prices or discounts typed by hand, or lines made before the list was put on the customer.
@@ -227,7 +227,7 @@ Use it when a draft already has lines with prices or discounts typed by hand, or
 
 <a id="sales-coupons"></a>
 ## Use a coupon
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales -->
 
 **What it is**
@@ -260,7 +260,7 @@ A coupon is a code that gives an order discount. Each coupon belongs to one cust
 - Coupons are made on the **Discount Rules** screen — see [Coupons](07-settings.md#set-coupons).
 <a id="sales-confirm"></a>
 ## Confirm an order
-<!-- screen: so.html · BUILD 2026-10-25 · so cf words v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales, manager -->
 
 **What it is**
@@ -307,7 +307,7 @@ SO-99001 for Customer A asks for 30 of product X. The warehouse has 18 free.
 
 <a id="sales-release"></a>
 ## Send an order to the warehouse
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -324,7 +324,7 @@ Point at it to see why:
 
 **Hold — Managers and above**
 A hold releases the order's reserved stock for other orders and keeps the order waiting.
-1. On a confirmed order with reserved stock, press **Hold**.
+1. On a confirmed order with reserved stock, press **More ▾** › **Hold**.
 2. IMS asks: "Put SO-99001 on hold? Reserved stock is released for other orders; the lines stay on the order. Release the hold later to reserve again." Press OK.
 3. To end the hold, press **Release hold**. IMS reserves again as far as stock allows. The window **Hold released — SO-99001** shows the result. Whatever is short becomes a backorder order.
 
@@ -336,26 +336,27 @@ A hold releases the order's reserved stock for other orders and keeps the order 
 
 <a id="sales-undo"></a>
 ## Take an order back
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales, office, manager -->
 
 **What it is**
 Each step can be taken back one step at a time: from the warehouse to **Confirmed**, and from **Confirmed** to **Draft**.
+The buttons on this page are in **More ▾**, under the line (see [Lists and details](00-getting-started.md#start-list-detail)).
 
 **Recall from WMS**
-1. On an order that is **Released to WMS**, press **Recall from WMS**.
+1. On an order that is **Released to WMS**, press **More ▾** › **Recall from WMS**.
 2. IMS asks: "Recall SO-99001 from the warehouse? It goes back to Confirmed and leaves the WMS Split screen." Press OK.
 - Once the warehouse starts (**Working**), the button is grey: "The warehouse is working on it — ask the warehouse manager to send it back first" (see [WMS Admin](04-wms.md#wms-admin)).
 
 **Delete draft**
-1. On a draft, press **Delete draft**.
+1. On a draft, press **More ▾** › **Delete draft**.
 2. IMS asks: "Delete draft SO-99001? It has never been confirmed, so it disappears — the number is not reused." Press OK.
 - Only a draft that was never confirmed can be deleted. A draft that was confirmed once and then unconfirmed has no **Delete draft** — a manager presses **Cancel order…** instead, so the order stays on record (see [Cancel an order](#sales-cancel)).
 
 **Unconfirm — Managers and above**
 - A manager can unconfirm only orders of the locations ticked for them in Staff (no location ticked = every location). Supervisors and admins can unconfirm any order.
 - Another location's order: "Order SO-99001 is in (its location) — you can unconfirm only orders of your locations (ask a supervisor) — nothing was saved".
-1. On a confirmed order still in IMS, press **Unconfirm**.
+1. On a confirmed order still in IMS, press **More ▾** › **Unconfirm**.
 2. IMS asks: "Unconfirm SO-99001? Reserved stock is released and split-off backorder/preorder orders come back into this one (manager — orders of your locations)." Press OK.
 3. The order is a draft again. Its backorder and pre-order orders from that confirmation (for example SO-99001a) are back inside it. Backorder lines it had taken over from older orders are reopened, and IMS says how many.
 - A coupon used by the order can be used again.
@@ -372,19 +373,19 @@ Each step can be taken back one step at a time: from the warehouse to **Confirme
 | Split order … was changed after the split | It is no longer possible — cancel or change the orders instead. |
 
 **Counter orders — Managers and above**
-Press **Reopen as draft**. "Reserved stock is released."
+Press **More ▾** › **Reopen as draft**. "Reserved stock is released."
 
 **Watch out**
 - To close an order for good, see [Cancel an order](#sales-cancel).
 
 <a id="sales-divide-merge"></a>
 ## Divide or merge orders
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales, office -->
 
 **Divide — Managers and above**
 Use it when part of an order should go on its own — for example Customer A wants 10 of the 30 boxes now and the rest next week.
-1. On a confirmed order, press **Divide…**.
+1. On a confirmed order, press **More ▾** › **Divide…**.
 2. In **Move**, type how much of each line goes to the new order — a whole line or part of it.
 3. Press **Check**, read the result, then press **Divide**. IMS shows "New order: …".
 - The reserved stock goes with the lines. The new order keeps the same header (customer, terms, addresses).
@@ -392,7 +393,7 @@ Use it when part of an order should go on its own — for example Customer A wan
 
 **Merge**
 Use it when the customer sent several orders that should ship as one.
-1. On a draft, press **Merge…**. The window lists the warehouse orders of the same customer, warehouse and currency that are still draft or confirmed.
+1. On a draft, press **More ▾** › **Merge…**. The window lists the warehouse orders of the same customer, warehouse and currency that are still draft or confirmed.
 2. Tick two or more and press **Preview**.
 3. Read **Orders**, **Header from**, **Order date** and the lines, then press **Merge**. A **new draft** opens.
 
@@ -412,7 +413,7 @@ What a merge does:
 - A manager can change the warehouse only of orders in the locations ticked for them in Staff (no location ticked = every location). Supervisors and admins can change the warehouse of any order.
 - Another location's order — IMS says no when you press **Preview**: "Order SO-99001 is in (its location) — you can only change the warehouse of orders in your locations (ask a supervisor) — nothing was saved".
 - After the move the order belongs to the new warehouse. A manager who does not have that location ticked cannot move it back — ask a supervisor.
-1. On a confirmed order that has not gone to the warehouse, press **Change warehouse…**.
+1. On a confirmed order that has not gone to the warehouse, press **More ▾** › **Change warehouse…**.
 2. Choose **Move to** and press **Preview**, then **Change warehouse**.
 - "Reservations here are released and taken again in the new warehouse. Whatever it does not have becomes a backorder order."
 
@@ -480,7 +481,7 @@ Arrival emails to customers, one run per branch on each scheduled morning. **Onl
 
 <a id="sales-charges"></a>
 ## Shipping fees and other charges
-<!-- screen: so.html · BUILD 2026-11-14 · so svc v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: office -->
 
 **What it is**
@@ -490,7 +491,7 @@ A charge is an amount-only line on the order — freight, a packing fee and so o
 Freight is usually added at **Ship & invoice**, when you know the real cost. Add it earlier when the customer agreed a price in advance.
 
 **How**
-1. On a draft, press **Add a charge**.
+1. On a draft, press **More ▾** › **Add a charge**. On a service order draft the button is at the front.
 2. **Name** starts as "Freight". Change it if this is another kind of charge.
 3. Type the **Amount** (0 or more).
 4. **Discount**: **none**, **%** or **$**, and the number.
@@ -498,7 +499,7 @@ Freight is usually added at **Ship & invoice**, when you know the real cost. Add
 6. Press **Save**. **✎** changes a charge, **✕** removes it.
 
 **After packing — needs the master key too**
-On a **Finalized** order, a person who works on sales orders **and** has the master key can still press **Add a charge** (for example a packing fee). "The charge goes on the invoice when you Ship & invoice — the Ship & invoice window shows it."
+On a **Finalized** order, a person who works on sales orders **and** has the master key can still press **More ▾** › **Add a charge** (for example a packing fee). "The charge goes on the invoice when you Ship & invoice — the Ship & invoice window shows it."
 
 **Good to know**
 - Before **Ship & invoice**, freight on a warehouse order shows the tag **estimate**: "Before Ship & invoice the freight is an estimate — Ship & invoice updates this line with the actual freight".
@@ -518,7 +519,7 @@ Service lines — final-sale items and the lines of a service order — are not 
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice
-<!-- screen: so.html · BUILD 2026-11-26 · so rm v3b -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: office -->
 
 **What it is**
@@ -561,6 +562,9 @@ As soon as a **Finalized** order is ready to go. Usually the warehouse has alrea
 - Items taken off with **Take off…** must be out of the box first — **Ship & invoice** waits until the warehouse marks their put back done.
 - Payments already taken for an order attach themselves to its invoice.
 - If something in the window changes after **Preview**, press **Preview** again.
+- Under the preview, **Applied automatically when the invoice is issued** shows what the invoice will take by itself: **Prepaid for this order**, **Credit used** and **Money on account used**, then **Amount due** — the same amounts the invoice gets. When the orders make several invoices, each has its own line (**Invoice 1**, **Invoice 2** …). "Nothing is applied automatically" means the whole amount stays due.
+- A credit note that goes back to a card through Shopify is not used: "⚠ Credit CR-99001 (…) is not used on this invoice automatically — it goes back to the card through Shopify." See [Credit notes](#sales-credits).
+- **Last PROFORMA**: when a Ship Ready (PROFORMA) was emailed to the customer, the **Freight** box shows its freight. "The invoice freight follows the PROFORMA the customer was sent. The new quote is only for booking." When there is a new quote too, choose **Use PROFORMA freight** (the default) or **Use new quote** — each shows its amount, and the one in use has ✓. When the PROFORMA cannot be used, the box says why — for example "the ship-to changed after it was sent — not used" or "the email failed — not used".
 - The Freight box also shows the Freightcom pickup and delivery status — see [Freightcom — quote, book and label](04-wms.md#wms-freightcom). After the order ships, the order still shows the delivery status under **Carrier**. All bookings: [Freightcom — shipment board](#sales-freightcom).
 
 **The customer wants to take items off before shipping**
@@ -570,7 +574,7 @@ Press **Take off…** first — see [Take items off a packed order](#sales-take-
 
 <a id="sales-take-off"></a>
 ## Take items off a packed order
-<!-- screen: so.html · BUILD 2026-11-26 · so rm v3b -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales -->
 
 **What it is**
@@ -611,7 +615,7 @@ Only on a **Finalized** order. Before the warehouse starts (**Confirmed**), chan
 
 <a id="sales-change-ship-to"></a>
 ## Change the ship-to of a packed order
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: office -->
 
 **What it is**
@@ -650,7 +654,7 @@ SO-99001 for Customer A is finalized and booked to Toronto. Customer A now wants
 
 <a id="sales-pickup"></a>
 ## Pickup orders and tracking
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: office, warehouse -->
 
 **What it is**
@@ -663,7 +667,7 @@ An order shipped with the carrier **Pickup** waits for the customer. Its tag is 
 - On a web order, Shopify is told too — no email to the customer.
 
 **How — fix a carrier or tracking number**
-1. On a shipped order sent by a carrier, press **Fix tracking…**.
+1. On a shipped order sent by a carrier, press **More ▾** › **Fix tracking…**.
 2. Change **Carrier** or **Tracking number** (several boxes: separate with commas).
 3. Press **Preview**, then **Save**.
 - On a web order, Shopify is updated too — no email to the customer.
@@ -674,7 +678,7 @@ An order shipped with the carrier **Pickup** waits for the customer. Its tag is 
 
 <a id="sales-print-email"></a>
 ## Print and email
-<!-- screen: so.html · BUILD 2026-11-14 · so svc v1 ; so-invoices.html · BUILD 2026-11-21 · inv pl v1 ; ims-doc.js · doc v7 ; customers.html · BUILD 2026-11-12 · cs v8e -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7 ; customers.html · BUILD 2026-11-12 · cs v8e -->
 <!-- who: office -->
 
 **What it is**
@@ -682,14 +686,14 @@ Each document prints with the layout in use, or goes by email with its PDF attac
 
 | Document | Where | Buttons |
 |---|---|---|
-| Sales order | An open order with no invoice yet | **Print order** · **Email order…** |
+| Sales order | An open order with no invoice yet | **Print ▾** › **Order** · **More ▾** › **Email order…** |
 | Ship Ready (PROFORMA) | Inside the **Ship & invoice** window, after **Preview** | **Ship Ready (proforma)** · **Email Ship Ready…** |
-| Invoice | After **Ship & invoice**, and on **Sales Invoices** | **Print invoice** · **Email invoice…** / **Email to customer…** |
-| Delivery receipt | **Sales Invoices** | **Print delivery receipt** |
-| Packing list | **Sales Invoices** (orders that ship by carrier or freight) | **Print packing list** — and it rides on the invoice email (below) |
+| Invoice | The **Ship & invoice** result, and **Sales Invoices** | **Print invoice** · **Email invoice…** in the result / **Print ▾** › **Invoice** · **Email to customer…** on **Sales Invoices** |
+| Delivery receipt | **Sales Invoices** | **Print ▾** › **Delivery receipt** |
+| Packing list | **Sales Invoices** (orders that ship by carrier or freight) | **Print ▾** › **Packing list** — and it rides on the invoice email (below) |
 
 **How — print**
-1. Press the print button. The document opens ready to print or to save as PDF.
+1. Open **Print ▾** and pick the document (in the **Ship & invoice** window and its result the buttons stand on their own). The document opens ready to print or to save as PDF.
 
 **How — email**
 1. Press the email button. The window shows who it is **From**, and **To**, **Subject** and **Message** filled in. **To** already holds every contact with **Include in email** ticked — on the bill-to customer and on the store the document is for (see [Find or add a customer](#sales-customers)).
@@ -714,8 +718,8 @@ The packing list shows each pallet and box of the invoice and what is in it. It 
 - If the packing list cannot be made, IMS tries again. On the third try the invoice goes alone, and the email's history on **Sales ▾** › **Emails** says "packing list failed — …" with the reason.
 - In the email the invoice comes first, then the packing list.
 
-**Print packing list**
-On **Sales Invoices**, press **Print packing list**. It prints the same sheet the invoice email carries, with the layout in use. For an order that does not ship by carrier or freight, IMS says why (for example "Pickup order — no packing list is attached.") and nothing prints. Invoices from before IMS have no button.
+**Print the packing list**
+On **Sales Invoices**, press **Print ▾** › **Packing list**. It prints the same sheet the invoice email carries, with the layout in use. For an order that does not ship by carrier or freight, IMS says why (for example "Pickup order — no packing list is attached.") and nothing prints. Invoices from before IMS have no **Print ▾**.
 
 **Attachment names**
 The customer gets each document named by its kind and number:
@@ -754,6 +758,8 @@ When a customer's **Final invoice emails** is **automatic** (see [Find or add a 
 - A document sent as two emails shows both in the **Emails** section, marked **email 1 of 2** and **email 2 of 2** with the name it was addressed to.
 - Automatic invoice emails follow the same rules: every contact with **Include in email**, and two emails for a store billed to another customer.
 - Every document email is also listed on **Sales ▾** › **Emails** — see [Sent document emails](#sales-emails).
+- On **Sales Orders**, next to the order number (in the list and on the order), a tag shows the last PROFORMA and invoice email: **proforma sent** · **invoice sent**, or **sending**, **failed**, **unknown** ("unknown — check the mail log"). Point at it to see when, to whom and by whom.
+- The order's **Email** line shows the customer's main email (and the bill-to's, when it is another one). "— no email on file —" means there is none — add a contact in [Customers](#sales-customers).
 - The delivery receipt is for local deliveries — the driver gets it signed. It is not emailed.
 
 <a id="sales-emails"></a>
@@ -794,7 +800,7 @@ To check that a customer got a document, to find what was attached, or to deal w
 
 **Cancel invoice… — Managers and above**
 Cancel only when the whole document is wrong. For part of it, make a credit note instead.
-1. Press **Cancel invoice…**.
+1. Press **More ▾** › **Cancel invoice…** (under the line).
 2. IMS asks: "Cancel invoice 99001? Its orders go back to shipped and wait for a new invoice." Type the reason (required) and press OK.
 3. The orders show **Invoice cancelled**. The goods stay shipped.
 
@@ -820,14 +826,14 @@ Deposits and money on account that attached themselves when the invoice was issu
 
 <a id="sales-payments"></a>
 ## Customer payments and deposits
-<!-- screen: so-payments.html · BUILD 2026-11-03 · pay pd v1 ; so.html · BUILD 2026-11-03 · so pd v1 -->
+<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: accounting, office -->
 
 **What it is**
 A payment is money the customer gave us. IMS keeps where it went: to an invoice, held for an order, or on the customer's account.
 
 **How — a deposit before the invoice**
-1. On a draft order, press **Take a deposit…**. On a confirmed or finalized order with no invoice yet, press **Take a payment…**.
+1. On a draft order, press **More ▾** › **Take a deposit…**. On a confirmed or finalized order with no invoice yet, press **Take a payment…**.
 2. "No invoice yet — the payment is recorded against this order and attaches itself when the invoice is issued."
 3. Choose **Method**, type **Amount**, **Paid on**, **Reference** (card slip, cheque number …) and **Note** if needed.
 4. **Account** can stay on "Default for this method and branch".
@@ -850,9 +856,20 @@ Customer A pays $500.00 on account. The next invoice 99001 is $188.77. When it i
 - A payment dated after today shows **post-dated**. It counts as paid as soon as it is recorded.
 - A refund's date (**Refunded on**) can only be today or earlier.
 
+**Correct a payment — Managers and above**
+Use it when the payment is real but something on it is wrong — the amount, method, date, reference, branch, account or note.
+1. Open the payment on **Customer Payments** and press **More ▾** › **Correct payment…**. "Change only what is wrong. A new payment replaces this one (this one is voided with your reason) and goes back on the same invoices. QuickBooks gets the void and the new payment."
+2. Change the wrong fields: **Method**, **Amount**, **Paid on**, **Reference**, **Branch**, **Account**, **Note**. **Branch** and **Account** start on "(current)". When you change the method, the account goes back to the default for the new method — pick one if it should be different.
+3. Type the **Reason** (required — for example "it was an e-Transfer, not a cheque") and press **Correct payment**.
+4. **Payment corrected** shows the new payment and, for each invoice, **Now** and **Was**. Press **Open the new payment**.
+- A smaller amount leaves invoices owing again: "⚠ The new amount is smaller — still owed again: …". A bigger amount keeps the extra as money on account.
+- The new payment shows **Corrected from**, the old one **Replaced by**.
+- "A wrong customer or currency cannot be corrected — void it and record a new payment." Refunds have no **Correct payment…**.
+
 **Managers and above**
 - **Refund…** (on **Customer Payments**): "A refund first pays off credit notes owed to the customer, then money on account. It cannot be more than both together." Press **Record refund**.
-- **Void payment…**: for a payment entered by mistake. "Everything it paid or covered is released — nothing is deleted." A reason is required.
+- **Correct payment…** and **Void payment…** are in the payment's **More ▾** (see **Correct a payment** below).
+- **Void payment…** (under the line): for a payment that should not be there at all. "Everything it paid or covered is released — nothing is deleted." A reason is required.
 - **detach** on an invoice's payment line takes that payment off the invoice. The money goes back on account.
 
 **Payment tags**
@@ -860,19 +877,19 @@ On the **Sales Orders** list each invoiced order shows **unpaid**, **partly paid
 
 **Good to know**
 - The **Customer Payments** filter: **Active**, **Not attached — money on account**, **Held for orders**, **Refunds**, **Voided**, **All**.
-- A payment has no status to change. A wrong payment is voided, not edited.
-- Money the customer had with us before IMS shows with the method **Carried over (before IMS)**. It cannot be entered by hand and has no **Void payment…**.
+- A payment has no status to change. A mistake on a real payment is fixed with **Correct payment…**; a payment that should not be there is voided.
+- Money the customer had with us before IMS shows with the method **Carried over (before IMS)**. It cannot be entered by hand and has no **Correct payment…** or **Void payment…**.
 
 <a id="sales-credits"></a>
 ## Credit notes
-<!-- screen: so-credits.html · BUILD 2026-11-14 · cr svc v1 -->
+<!-- screen: so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-invoices.html · BUILD 2026-11-27 · inv split v1 -->
 <!-- who: accounting, office -->
 
 **What it is**
 A credit note gives money back to the customer for an invoice — for goods that come back, a price that was too high, freight, or a mistake. It can also put goods back in stock. Credit numbers look like `CR-99001`.
 
 **How — Managers and above**
-1. On **Sales Invoices**, open the invoice and press **Raise a credit note…** (or **+ New credit note** on **Credit Notes** and search the invoice).
+1. On **Sales Invoices**, open the invoice and press **More ▾** › **Raise a credit note…** (or **+ New credit note** on **Credit Notes** and search the invoice).
 2. **Credit note**: choose the **Reason** — **Customer return**, **Damaged**, **Billing error**, **Price adjustment** or **Other** (Other needs a **Note**). Check **Credit date** and **Goods come back to** (the branch).
 3. **Products**: type **Return** for each line. **Can return** shows how much is left to credit.
 4. **Back to stock**: **to bin** puts the goods back. The bin box starts with "the bin the product sits in now (usual bin first)". Or choose **not restocked** (**Damaged**, **Not returned**, **Other**) to keep them out of stock.
@@ -917,9 +934,21 @@ Money you give a customer that is not for goods — a sponsorship, a goodwill ge
 - Credits attach themselves to the customer's next invoice when it is issued.
 - To attach by hand: open the credit, press **Attach to invoices…**, **Fill oldest first** or type amounts, then **Attach**.
 - To pay it out as money: **Refund on Customer Payments →** (managers and above).
+- A credit for a web order paid by card on Shopify goes back to the card instead — see **Refund to card (Shopify)** below. Its **More ▾** › **Refund another way (Customer Payments) →** is only for when Shopify cannot refund it (for example an order older than 60 days).
+
+**Refund to card (Shopify) — Managers and above**
+"The customer paid by card on Shopify, so the money goes back the same way." The credit shows a **Refund to card (Shopify)** card with how much can go back now.
+1. Open the credit note and press **Refund to card (Shopify)…**.
+2. Type the amount (up to what the window shows) and press OK.
+3. IMS asks: "Send … back to the card through Shopify? … IMS sends it within about a minute and Shopify emails the customer. Once sent it cannot be taken back. Until then you can withdraw it here." Press OK. "Queued — IMS sends it to Shopify within about a minute".
+4. The card lists the refund with its status: **Waiting to send**, **Sending to Shopify…**, **Refunded**, **Shopify refused**, **Not sent**, **Withdrawn**. Before it is sent, **withdraw** stops it; a failed one has **Retry** ("IMS first checks Shopify for this refund and only sends it if it is not there").
+- "A refund is in progress — this credit cannot be attached or refunded another way until it finishes."
+- "This credit is not used on the customer's next invoice automatically — it goes back to the card." The **Ship & invoice** preview says so too.
+- **Refunded directly in Shopify already?** The card lists "Refunds made directly in Shopify for this customer's order". If one of them is the money for this credit note, press **this is the refund for this credit** on it. "Nothing is sent — IMS records that this money already went back to the card." **unlink** undoes the IMS record only (a reason is needed).
+- ⚠ While such a refund is not linked, the card warns "This order already has a refund made directly in Shopify (below). If that is the money for this credit note, link it — do not send a new one, or the customer is refunded twice." — and **Refund to card (Shopify)…** is no longer blue.
 
 **Managers and above**
-- **Cancel credit note…**: "Returned stock goes back out of the bins it came into. It must not be attached to anything first." A reason is required.
+- **More ▾** › **Cancel credit note…** (under the line): "Returned stock goes back out of the bins it came into. It must not be attached to anything first." A reason is required.
 - **detach** takes a credit off an invoice.
 - **Set tax rule…**: shows only on a credit note raised on an invoice carried over from before IMS without a tax rule (before 2026-11-14). The credit shows "⚠ No tax rule — … QuickBooks cannot take it until a tax rule is set. The amounts do not change." Press **Set tax rule…**, pick one of the 0 percent rules and press **Set tax rule**. The amounts do not change, and once set it cannot be changed here. Then on [QuickBooks — send invoices and credit notes](#sales-quickbooks) press **Retry** on that credit — its attachments follow by themselves.
 
@@ -928,7 +957,7 @@ Money you give a customer that is not for goods — a sponsorship, a goodwill ge
 - On a credit raised from an IMS invoice, the **Other adjustment** line also uses that invoice's tax rate.
 - A credit note cannot be tax only: "A tax-only credit note is not allowed — credit the invoice in full and issue a corrected invoice instead". If the tax was wrong, credit the whole invoice, issue a new one, and refund the difference.
 - An invoice with an issued credit note cannot be cancelled — cancel the credit note first.
-- **Print credit note** and **Email to customer…** work like the invoice (see [Print and email](#sales-print-email)).
+- **Print ▾** › **Credit note** and **Email to customer…** work like the invoice (see [Print and email](#sales-print-email)).
 
 <!-- SCREENSHOT: sales-credits-1 · New credit note window: Products with Return and Back to stock, Restocking fee unticked -->
 
@@ -1081,7 +1110,7 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 <a id="sales-web-orders"></a>
 ## Web orders
-<!-- screen: shopify-orders.html · BUILD 2026-11-20 · wo dup v1 ; so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: shopify-orders.html · BUILD 2026-11-20 · wo dup v1 ; so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: office -->
 
 **What it is**
@@ -1133,7 +1162,7 @@ A web order's sales order has the tag **Shopify** and a card with the Shopify de
 
 <a id="sales-web-order-changes"></a>
 ## Changing a web order
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 ; shopify-orders.html · BUILD 2026-11-01 · wo v4f -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; shopify-orders.html · BUILD 2026-11-01 · wo v4f -->
 <!-- who: office, sales -->
 
 **What it is**
@@ -1162,17 +1191,18 @@ Customer A ordered 10 of SKU-99001 on the web shop and now wants 6. Open SO-9900
 **Watch out**
 - Do not add the extra items to the original sales order by hand. They would ship from IMS without being in the Shopify order.
 - The Shopify discount stays on the web lines; a quantity change keeps the same discount.
+- Money back on a web order paid by card goes from a credit note with **Refund to card (Shopify)…** — see [Credit notes](#sales-credits).
 
 <a id="sales-cancel"></a>
 ## Cancel an order
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales, manager -->
 
 **What it is**
 Cancelling closes an order for good and keeps it on record. It is for a confirmed order, or a draft that was confirmed once before. A draft that was never confirmed is not cancelled — use **Delete draft** (see [Take an order back](#sales-undo)).
 
 **How — Managers and above**
-1. On a confirmed order still in IMS — or a draft that was confirmed before — press **Cancel order…**.
+1. On a confirmed order still in IMS — or a draft that was confirmed before — press **More ▾** › **Cancel order…** (under the line).
 2. Type the **Reason** (required) and press **Check**.
 3. Read the result: "Orders that will be cancelled (split-off orders go with it)". For example SO-99001 and SO-99001a go together.
 4. If the order had taken over backorders from older orders, choose **Reopen** or **Keep closed**. You must choose one.
@@ -1189,7 +1219,7 @@ Cancelling closes an order for good and keeps it on record. It is for a confirme
 
 <a id="sales-statuses"></a>
 ## What each status means
-<!-- screen: so.html · BUILD 2026-11-26 · so rm v3b -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: all -->
 
 **Status — badge and filter**
@@ -1215,7 +1245,7 @@ Other filters: **Open** — the default, at the top: everything not finished, le
 **Tags next to the badge**
 - **unpaid** · **partly paid** · **paid** · **overdue Nd** — see [Customer payments and deposits](#sales-payments)
 - **waiting for pickup** · **picked up** — see [Pickup orders and tracking](#sales-pickup)
-- **reprice** — prices may be out of date; open the order and press **Reprice**
+- **reprice** — prices may be out of date; open the order and press **Reprice ●**
 - **split** — the order was split off another one
 - **Shopify** — a web order · **Counter** · **Service** · **POS** — the channel (see [POS](05-pos.md#pos-start))
 
@@ -1227,9 +1257,12 @@ A fulfilled order shows how long it took from the day it was made to the day it 
 - In the **Ship & invoice** preview, the first row under the heading is **Total · N lines** with **Ordered**, **Ships** and **Short**.
 - Printed documents (sales order, Ship Ready, invoice, delivery receipt) show a total row under the product table: the quantity total, and the single-unit total when it differs. An invoice with several orders also shows a total for each order. Credit notes do not.
 
+**History**
+At the bottom of an order, press **Show history**: who confirmed, moved, split, merged, released, shipped or cancelled the order, and when — document emails too. "Recorded from 2026-11-20 — earlier steps of this order are not in this list. System = Shopify, scheduled jobs and other automatic steps."
+
 <a id="sales-csv"></a>
 ## CSV downloads
-<!-- screen: so.html · BUILD 2026-10-25 · so cf words v1 ; so-invoices.html · BUILD 2026-10-22 · inv csv v5 ; so-payments.html · BUILD 2026-10-22 · pay csv v2 ; so-credits.html · BUILD 2026-10-25 · cr v5a ; so-backorders.html · BUILD 2026-10-25 · bo cf words v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-10-25 · bo cf words v1 -->
 <!-- who: office, accounting -->
 
 **What it is**
@@ -1237,10 +1270,10 @@ Most sales screens can download a spreadsheet (CSV).
 
 | Screen | Wide list | One document |
 |---|---|---|
-| Sales Orders | **↓ CSV ▾** › **Orders** · **Lines** | **↓ Lines CSV** |
-| Sales Invoices | **↓ CSV** · **↓ Lines CSV** | **↓ Invoice CSV** |
-| Customer Payments | **↓ CSV** | **↓ Payment CSV** |
-| Credit Notes | **↓ CSV** | **↓ Credit CSV** |
+| Sales Orders | **↓ CSV ▾** › **Orders** · **Lines** | **More ▾** › **↓ Lines CSV** |
+| Sales Invoices | **↓ CSV** · **↓ Lines CSV** | **More ▾** › **↓ Invoice CSV** |
+| Customer Payments | **↓ CSV** | **More ▾** › **↓ Payment CSV** |
+| Credit Notes | **↓ CSV** | **More ▾** › **↓ Credit CSV** |
 | Backorders | **↓ CSV** | — |
 
 - The sales order lines CSVs have the columns **Customer note** (printed) and **Internal comment** (not printed).
@@ -1248,12 +1281,13 @@ Most sales screens can download a spreadsheet (CSV).
 **How**
 1. Set the filters and search on the wide list.
 2. Press **↓ CSV**. Every row that matches the filters downloads — all pages, not only the one on screen.
-3. On one document, the CSV button downloads that document only.
+3. On one document, the CSV button in **More ▾** downloads that document only.
 
 **Good to know**
 - Barcodes and SKUs open in Excel as text, exactly as they are — long numbers do not turn into 1.23E+12 and leading zeros stay.
 - The GP columns (gross profit) appear in **↓ Lines CSV** only for people with the `cost` key.
 - On **Sales Orders**, one button **↓ CSV ▾** gives both: **Orders** (one row per order) and **Lines** (one row per order line — up to 500 orders). The **Status** column says what the badge on screen says — a confirmed order shows **Backorder**, **Pre-order**, **On hold** or **Backorder ended** when it has that tag.
+- **Orders** splits each order's money like the invoice list: **Lines**, **Order discount**, **Freight & charges**, **Surcharge**, **Before tax**, **Tax**, **Total incl. tax**, **Currency**.
 - These files are for internal use. Send customers the printed documents (see [Print and email](#sales-print-email)).
 
 <!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711 -->

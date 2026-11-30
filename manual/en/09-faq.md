@@ -45,7 +45,7 @@ IMS shows **not used** and the reason — for example a bigger discount already 
 When an order is divided or split, its order discount is locked at what the customer first ordered (see [Discounts, deals and surcharges](01-sales.md#sales-discounts-deals)).
 
 ### Why can't I cancel an order that is at the warehouse?
-Recall it first, or ask the warehouse to send it back, then cancel. Only managers and above see **Cancel order…** (see [Cancel an order](01-sales.md#sales-cancel)).
+Recall it first, or ask the warehouse to send it back, then cancel. Only managers and above see **More ▾** › **Cancel order…** (see [Cancel an order](01-sales.md#sales-cancel)).
 
 ### Why can't I merge these orders?
 An order with an open backorder cannot be merged. Proceed the backorder first (see [Divide or merge orders](01-sales.md#sales-divide-merge)).
@@ -57,7 +57,7 @@ Not with a charge — "A charge cannot be negative — money back is a credit no
 Ship & invoice as usual, then a manager makes a credit note for what was taken off, back to the bin where it sits (see [Ship & invoice](01-sales.md#sales-ship-invoice)).
 
 ### An issued invoice has the wrong price. How do I fix it?
-If only the price was too high, make a credit note with the reason **Price adjustment** — the customer keeps the goods. If the whole invoice is wrong, managers and above **Cancel invoice…** and **Reissue…** (see [Credit notes](01-sales.md#sales-credits) and [Sales invoices](01-sales.md#sales-invoices)).
+If only the price was too high, make a credit note with the reason **Price adjustment** — the customer keeps the goods. If the whole invoice is wrong, managers and above use **More ▾** › **Cancel invoice…**, then **Reissue…** (see [Credit notes](01-sales.md#sales-credits) and [Sales invoices](01-sales.md#sales-invoices)).
 
 ### Who books Freightcom — the warehouse or the office?
 The warehouse, as a rule, on **Fulfillment** before it finalizes. The office books at **Ship & invoice** when the warehouse could not, when the quote was wrong, or when the ship-to changed. **Book** and **Cancel booking** need the **Freight booking** key. Whoever books puts the label on (see [Freightcom — quote, book and label](04-wms.md#wms-freightcom)).

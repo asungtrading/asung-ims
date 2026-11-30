@@ -45,7 +45,7 @@ IMS 가 **not used** 와 까닭을 보입니다 — 예: 더 큰 할인이 이�
 오더를 나누거나 쪼개면 오더 할인은 처음 주문한 때의 값으로 고정됩니다([할인 · 딜 · 추가 요금](01-sales.md#sales-discounts-deals)).
 
 ### 창고에 간 오더는 왜 취소가 안 되나요?
-먼저 회수하거나 창고에 돌려 달라고 한 뒤 취소합니다. **Cancel order…** 는 매니저 이상에게만 보입니다([오더 취소](01-sales.md#sales-cancel)).
+먼저 회수하거나 창고에 돌려 달라고 한 뒤 취소합니다. **More ▾** › **Cancel order…** 는 매니저 이상에게만 보입니다([오더 취소](01-sales.md#sales-cancel)).
 
 ### 오더를 왜 못 합치나요?
 열린 백오더가 있는 오더는 합칠 수 없습니다. 백오더를 먼저 진행합니다([오더 나누기 · 합치기](01-sales.md#sales-divide-merge)).
@@ -57,7 +57,7 @@ charge 로는 안 됩니다 — "A charge cannot be negative — money back is a
 평소대로 Ship & invoice 를 하고, 매니저가 뺀 수량으로 크레딧 노트를 만들어 지금 그 bin 으로 되돌립니다([Ship & invoice(출고 + 인보이스)](01-sales.md#sales-ship-invoice)).
 
 ### 발행한 인보이스의 가격이 틀렸어요.
-가격만 높았으면 사유 **Price adjustment** 로 크레딧 노트를 만듭니다 — 고객은 물건을 그대로 가집니다. 인보이스 전체가 틀렸으면 매니저 이상이 **Cancel invoice…** 와 **Reissue…** 를 합니다([크레딧 노트](01-sales.md#sales-credits) · [판매 인보이스](01-sales.md#sales-invoices)).
+가격만 높았으면 사유 **Price adjustment** 로 크레딧 노트를 만듭니다 — 고객은 물건을 그대로 가집니다. 인보이스 전체가 틀렸으면 매니저 이상이 **More ▾** › **Cancel invoice…** 를 한 뒤 **Reissue…** 를 합니다([크레딧 노트](01-sales.md#sales-credits) · [판매 인보이스](01-sales.md#sales-invoices)).
 
 ### Freightcom 예약은 창고가 하나요, 오피스가 하나요?
 보통은 창고가 **Fulfillment** 에서 Finalize 전에 합니다. 창고가 못 했거나 견적이 틀렸을 때, 배송지가 바뀌었을 때는 오피스가 **Ship & invoice** 에서 합니다. **Book** · **Cancel booking** 은 **Freight booking** 권한이 있어야 합니다. 라벨은 예약한 사람이 붙입니다([Freightcom — 견적 · 예약 · 라벨](04-wms.md#wms-freightcom)).

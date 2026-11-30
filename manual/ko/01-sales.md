@@ -68,7 +68,7 @@
 
 <a id="sales-new-order"></a>
 ## 새 판매 오더
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -93,7 +93,7 @@
 **초안 윗부분**
 "Tax, price tier, discount and addresses are copied from the customer. You can change them on the draft."(세금 · 가격 등급 · 할인 · 주소는 고객에게서 복사되고, 초안에서 바꿀 수 있다)
 - **Warehouse** · **Order date** · **Required by** · **Reference**(고객의 PO 번호) · **Payment term** · **Price tier** · **Customer discount %** · **Order discount %** · **Coupon** · **Carrier** · **Tax rule** · **Comments** · **Shipping notes** — 값을 누르면 바꿀 수 있습니다.
-- **Ship to…** 는 이 오더의 배송 주소만 바꿉니다. **Saved address** 에 고객의 주소가 나옵니다 — 하나를 고르면 칸이 채워지고, 필요한 것을 고친 뒤 **Save** 를 누릅니다.
+- **More ▾** › **Ship to…** 는 이 오더의 배송 주소만 바꿉니다. **Saved address** 에 고객의 주소가 나옵니다 — 하나를 고르면 칸이 채워지고, 필요한 것을 고친 뒤 **Save** 를 누릅니다.
 - 창고가 Finalize 한 뒤에는 Ship & invoice 창에서 배송지를 바꿉니다 — [팩된 오더의 배송지 바꾸기](#sales-change-ship-to)
 - **Tax rule** 은 **Auto — from ship-to province**(배송지 주에서 자동)로 시작합니다.
 
@@ -105,7 +105,7 @@
 
 <a id="sales-add-lines"></a>
 ## 라인 넣기
-<!-- screen: so.html · BUILD 2026-11-02 · so v5z4 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -144,7 +144,7 @@
 - 확정된 오더에서는 **free now** 로 보입니다(예 "free now TO 0 · ED 4"): 이 오더 것까지 모든 예약을 뺀 남은 재고. 색은 아직 기다리는 줄(백오더 · 프리오더)에만 — 그만큼 남아 있으면 초록.
 
 **Clear lines…**
-**Clear lines…** 는 초안의 모든 라인을 한 번에 지웁니다. 창이 몇 라인이 지워지는지 알려 줍니다. 비용 라인은 남고, 쿠폰도 남아서 라인이 다시 들어오면 다시 걸립니다. **Remove … lines** 를 누르면 지웁니다.
+**More ▾** › **Clear lines…**(구분선 아래)는 초안의 모든 라인을 한 번에 지웁니다. 창이 몇 라인이 지워지는지 알려 줍니다. 비용 라인은 남고, 쿠폰도 남아서 라인이 다시 들어오면 다시 걸립니다. **Remove … lines** 를 누르면 지웁니다.
 
 **서비스 오더**
 **Service** 초안에서 **Add a service** 를 누릅니다. **Service** 를 고르고 **Quantity** · **Unit price** 를 적고, 원하면 **Description** 을 적은 뒤 **Save** 를 누릅니다. **Amount** 는 수량 × 단가입니다.
@@ -156,7 +156,7 @@
 
 <a id="sales-discounts-deals"></a>
 ## 할인 · 딜 · 추가 요금
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -175,13 +175,13 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 - **Order discount %** 에 % 를 적으면 손으로 정한 오더 할인이 됩니다. 규칙과 쿠폰보다 앞섭니다. 나중에 규칙이 더 많이 주게 되면 "A discount rule now gives more than the order discount % set by hand — clear Order discount % to go back to the rules." 가 나옵니다.
 
 **Reprice**
-1. **Reprice** 를 누르면 시스템 라인을 오늘 규칙으로 다시 계산합니다 — 오더 날짜 · 등급 · 고객 할인 · 딜
+1. **More ▾** › **Reprice** 를 누르면 시스템 라인을 오늘 규칙으로 다시 계산합니다 — 오더 날짜 · 등급 · 고객 할인 · 딜
 2. 손으로 정한 가격이나 할인 라인은 그대로 둡니다.
-3. 오더를 만든 뒤 딜이 바뀌면 단추가 **Reprice ●** 로 보입니다. 목록 필터 **Draft — reprice suggested** 로 그런 오더를 찾습니다.
+3. 오더를 만든 뒤 딜이 바뀌면 단추가 **More ▾** 밖 앞쪽에 **Reprice ●** 로 보입니다. 목록 필터 **Draft — reprice suggested** 로 그런 오더를 찾습니다.
 
 **추가 요금(Surcharge)**
 추가 요금(예: 미국 관세)은 가격 위에 개당 붙고, 인보이스에 따로 한 라인으로 나옵니다.
-1. 라인의 **Surcharge** 칸에서 **+** 를 누르거나, 여러 라인을 체크하고 **Set surcharge…** 를 누릅니다.
+1. 라인의 **Surcharge** 칸에서 **+** 를 누르거나, 여러 라인을 체크하고 **More ▾** › **Set surcharge…** 를 누릅니다.
 2. **Name** 을 적고 **Charge as** 에서 **% of the unit price**(단가의 %) 또는 **$ per unit**(개당 $)을 고르고 금액을 적습니다.
 3. **Save on picked lines** 를 누릅니다. **Clear on picked lines** 는 떼어 냅니다.
 
@@ -208,7 +208,7 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 - 초안에서는 가격표 라인이 가격표를 따라갑니다: 수량을 바꾸거나 **↺** 를 누르거나 라인을 합치거나 **Reprice** 를 누르면 그때의 가격표 가격이 됩니다.
 - 가격표가 바뀌거나 고객에 가격표를 붙이거나 떼면, 그 고객의 초안에 **Reprice ●** 가 보입니다.
 - **Reprice** 는 등급 가격 라인을 가격표 가격으로, 가격표에서 빠진 라인은 등급 가격으로 옮깁니다. 손으로 정한 라인은 그대로 둡니다 — 그런 라인은 **Apply price list…** 로 옮깁니다.
-- **Confirm** 뒤의 오더는 가격을 그대로 지킵니다. 확정한 오더에 새 가격표 가격을 쓰려면 매니저가 먼저 **Unconfirm** 으로 초안에 돌리고([오더 되돌리기](#sales-undo)) **Reprice** 를 누릅니다.
+- **Confirm** 뒤의 오더는 가격을 그대로 지킵니다. 확정한 오더에 새 가격표 가격을 쓰려면 매니저가 먼저 **Unconfirm** 으로 초안에 돌리고([오더 되돌리기](#sales-undo)) **Reprice**(**More ▾** 안 · **Reprice ●** 이면 앞쪽)를 누릅니다.
 
 **Apply price list… — 라인을 가격표로 옮기기**
 초안에 손으로 적은 가격이나 할인 라인, 또는 가격표를 붙이기 전에 넣은 라인이 이미 있을 때 씁니다.
@@ -227,7 +227,7 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 
 <a id="sales-coupons"></a>
 ## 쿠폰 쓰기
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -260,7 +260,7 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 - 쿠폰은 **Discount Rules** 화면에서 만듭니다 — [쿠폰](07-settings.md#set-coupons)을 보세요.
 <a id="sales-confirm"></a>
 ## 오더 확정
-<!-- screen: so.html · BUILD 2026-10-25 · so cf words v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales, manager -->
 
 **무엇인가**
@@ -307,7 +307,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-release"></a>
 ## 창고로 보내기
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -324,7 +324,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 **보류(Hold) — 매니저 이상**
 보류는 오더가 확보한 재고를 다른 오더에 풀어 주고, 오더는 기다리게 합니다.
-1. 재고가 확보된 확정 오더에서 **Hold** 를 누릅니다.
+1. 재고가 확보된 확정 오더에서 **More ▾** › **Hold** 를 누릅니다.
 2. "Put SO-99001 on hold? Reserved stock is released for other orders; the lines stay on the order. Release the hold later to reserve again." 에 OK 를 누릅니다.
 3. 보류를 끝내려면 **Release hold** 를 누릅니다. 재고가 되는 만큼 다시 확보합니다. **Hold released — SO-99001** 창이 결과를 보여 줍니다. 모자란 것은 백오더 오더가 됩니다.
 
@@ -336,26 +336,27 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-undo"></a>
 ## 오더 되돌리기
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales, office, manager -->
 
 **무엇인가**
 한 번에 한 단계씩 되돌립니다: 창고에서 **Confirmed** 로, **Confirmed** 에서 **Draft** 로.
+이 절의 단추는 **More ▾** 의 구분선 아래에 있습니다([목록과 상세](00-getting-started.md#start-list-detail)).
 
 **Recall from WMS**
-1. **Released to WMS** 인 오더에서 **Recall from WMS** 를 누릅니다.
+1. **Released to WMS** 인 오더에서 **More ▾** › **Recall from WMS** 를 누릅니다.
 2. "Recall SO-99001 from the warehouse? It goes back to Confirmed and leaves the WMS Split screen." 에 OK 를 누릅니다.
 - 창고가 일을 시작하면(**Working**) 단추가 회색입니다: "The warehouse is working on it — ask the warehouse manager to send it back first"(창고 매니저에게 먼저 돌려 달라고 하라 · [WMS Admin](04-wms.md#wms-admin))
 
 **Delete draft**
-1. 초안에서 **Delete draft** 를 누릅니다.
+1. 초안에서 **More ▾** › **Delete draft** 를 누릅니다.
 2. "Delete draft SO-99001? It has never been confirmed, so it disappears — the number is not reused." 에 OK 를 누릅니다.
 - 한 번도 확정하지 않은 초안만 지울 수 있습니다. 한 번 확정했다가 Unconfirm 으로 돌아온 초안에는 **Delete draft** 가 없습니다 — 매니저가 **Cancel order…** 로 취소해 기록에 남깁니다([오더 취소](#sales-cancel)).
 
 **Unconfirm — manager 이상**
 - manager 는 Staff 에서 그 사람에게 Location 을 체크한 창고의 오더만 풀 수 있습니다(체크가 없으면 모든 창고). supervisor · admin 은 모든 오더를 풀 수 있습니다.
 - 다른 창고 오더면: "Order SO-99001 is in (its location) — you can unconfirm only orders of your locations (ask a supervisor) — nothing was saved"
-1. IMS 안에 있는 확정 오더에서 **Unconfirm** 을 누릅니다.
+1. IMS 안에 있는 확정 오더에서 **More ▾** › **Unconfirm** 을 누릅니다.
 2. "Unconfirm SO-99001? Reserved stock is released and split-off backorder/preorder orders come back into this one (manager — orders of your locations)." 에 OK 를 누릅니다.
 3. 오더가 다시 초안이 됩니다. 그 확정 때 나뉜 백오더 · 프리오더 오더(예: SO-99001a)가 이 오더 안으로 돌아옵니다. 이 오더가 예전 오더에서 이어받았던 백오더 라인은 다시 열리고, IMS 가 몇 라인인지 알려 줍니다.
 - 이 오더가 쓴 쿠폰은 다시 쓸 수 있습니다.
@@ -372,19 +373,19 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 | Split order … was changed after the split | 더는 할 수 없습니다 — 오더를 취소하거나 고칩니다 |
 
 **Counter 오더 — 매니저 이상**
-**Reopen as draft** 를 누릅니다. "Reserved stock is released."(확보한 재고가 풀린다)
+**More ▾** › **Reopen as draft** 를 누릅니다. "Reserved stock is released."(확보한 재고가 풀린다)
 
 **조심할 것**
 - 오더를 아주 닫으려면 [오더 취소](#sales-cancel)를 봅니다.
 
 <a id="sales-divide-merge"></a>
 ## 오더 나누기 · 합치기
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales, office -->
 
 **나누기(Divide) — 매니저 이상**
 오더 일부를 따로 보내야 할 때 씁니다 — 예: Customer A 가 30 박스 중 10 박스는 지금, 나머지는 다음 주에 받고 싶어 할 때
-1. 확정 오더에서 **Divide…** 를 누릅니다.
+1. 확정 오더에서 **More ▾** › **Divide…** 를 누릅니다.
 2. **Move** 에 라인마다 새 오더로 옮길 수량을 적습니다 — 라인 전체도, 일부도 됩니다.
 3. **Check** 로 결과를 읽고 **Divide** 를 누릅니다. "New order: …"(새 오더)가 나옵니다.
 - 확보한 재고는 라인을 따라갑니다. 새 오더는 같은 머리(고객 · 조건 · 주소)를 가집니다.
@@ -392,7 +393,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 **합치기(Merge)**
 고객이 여러 번 보낸 오더를 한 번에 보내야 할 때 씁니다.
-1. 초안에서 **Merge…** 를 누릅니다. 같은 고객 · 같은 창고 · 같은 통화의 Warehouse 오더 중 초안이나 확정 상태인 것이 나옵니다.
+1. 초안에서 **More ▾** › **Merge…** 를 누릅니다. 같은 고객 · 같은 창고 · 같은 통화의 Warehouse 오더 중 초안이나 확정 상태인 것이 나옵니다.
 2. 둘 이상 체크하고 **Preview** 를 누릅니다.
 3. **Orders** · **Header from** · **Order date** 와 라인을 읽고 **Merge** 를 누릅니다. **새 초안**이 열립니다.
 
@@ -412,7 +413,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - 매니저는 Staff 에서 그 사람에게 Location 을 체크한 창고의 오더만 창고를 바꿀 수 있습니다(체크가 없으면 모든 창고). supervisor · admin 은 모든 오더의 창고를 바꿀 수 있습니다.
 - 다른 창고 오더면 **Preview** 를 누를 때 거절됩니다: "Order SO-99001 is in (its location) — you can only change the warehouse of orders in your locations (ask a supervisor) — nothing was saved"
 - 옮긴 뒤에는 새 창고의 오더입니다. 그 창고에 Location 체크가 없는 매니저는 다시 되돌릴 수 없습니다 — supervisor 에게 부탁합니다.
-1. 아직 창고로 가지 않은 확정 오더에서 **Change warehouse…** 를 누릅니다.
+1. 아직 창고로 가지 않은 확정 오더에서 **More ▾** › **Change warehouse…** 를 누릅니다.
 2. **Move to** 를 고르고 **Preview** 를 누른 뒤 **Change warehouse** 를 누릅니다.
 - "Reservations here are released and taken again in the new warehouse. Whatever it does not have becomes a backorder order."(여기 확보한 것은 풀고 새 창고에서 다시 확보 · 없는 것은 백오더 오더)
 
@@ -480,7 +481,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-charges"></a>
 ## 운임과 그 밖의 비용
-<!-- screen: so.html · BUILD 2026-11-14 · so svc v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -490,7 +491,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 운임은 보통 실제 금액을 아는 **Ship & invoice** 때 넣습니다. 고객과 미리 금액을 정했으면 먼저 넣어도 됩니다.
 
 **어떻게**
-1. 초안에서 **Add a charge** 를 누릅니다.
+1. 초안에서 **More ▾** › **Add a charge** 를 누릅니다. 서비스 오더 초안에서는 단추가 앞에 있습니다.
 2. **Name** 은 "Freight" 로 시작합니다. 다른 비용이면 바꿉니다.
 3. **Amount**(금액)를 적습니다(0 이상).
 4. **Discount**: **none** · **%** · **$** 와 숫자
@@ -498,7 +499,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 6. **Save** 를 누릅니다. **✎** 는 비용을 고치고, **✕** 는 지웁니다.
 
 **팩이 끝난 뒤 — master 권한도 필요**
-**Finalized** 오더에서도, 판매 오더를 다루면서 **master 권한도 있는** 사람은 **Add a charge** 를 누를 수 있습니다(예: 포장비). "The charge goes on the invoice when you Ship & invoice — the Ship & invoice window shows it."(Ship & invoice 때 인보이스에 실린다)
+**Finalized** 오더에서도, 판매 오더를 다루면서 **master 권한도 있는** 사람은 **More ▾** › **Add a charge** 를 누를 수 있습니다(예: 포장비). "The charge goes on the invoice when you Ship & invoice — the Ship & invoice window shows it."(Ship & invoice 때 인보이스에 실린다)
 
 **알아 둘 것**
 - **Ship & invoice** 전에는 Warehouse 오더의 운임에 **estimate**(견적) 표시가 붙습니다: "Before Ship & invoice the freight is an estimate — Ship & invoice updates this line with the actual freight"
@@ -518,7 +519,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice(출고 + 인보이스)
-<!-- screen: so.html · BUILD 2026-11-26 · so rm v3b -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -561,6 +562,9 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - **Take off…** 로 뺀 물건은 먼저 박스에서 나와야 합니다 — 창고가 Put back 을 Done 할 때까지 **Ship & invoice** 는 기다립니다.
 - 오더에 이미 받은 결제는 그 인보이스에 저절로 붙습니다.
 - **Preview** 뒤에 창의 무엇을 바꾸면 **Preview** 를 다시 누릅니다.
+- 미리 보기 아래 **Applied automatically when the invoice is issued**(발행 때 저절로 붙는 것)에 인보이스가 스스로 가져갈 돈이 보입니다: **Prepaid for this order**(이 오더 선수금) · **Credit used**(크레딧) · **Money on account used**(계정의 돈), 그리고 **Amount due** — 인보이스가 받을 금액과 같습니다. 오더들이 인보이스 여럿이 되면 줄도 따로입니다(**Invoice 1** · **Invoice 2** …). "Nothing is applied automatically" 면 전액이 남습니다.
+- Shopify 로 카드에 돌려줄 크레딧 노트는 쓰이지 않습니다: "⚠ Credit CR-99001 (…) is not used on this invoice automatically — it goes back to the card through Shopify." [크레딧 노트](#sales-credits)를 보세요.
+- **Last PROFORMA**: 고객에게 Ship Ready(PROFORMA)를 메일로 보냈으면 **Freight** 칸에 그 운임이 나옵니다. "The invoice freight follows the PROFORMA the customer was sent. The new quote is only for booking."(인보이스 운임은 고객이 받은 PROFORMA 를 따른다 · 새 견적은 예약용) 새 견적도 있으면 **Use PROFORMA freight**(기본) 또는 **Use new quote** 를 고릅니다 — 단추에 금액이 있고 쓰는 쪽에 ✓ 가 붙습니다. PROFORMA 를 쓸 수 없으면 까닭이 나옵니다 — 예: "the ship-to changed after it was sent — not used"(보낸 뒤 배송지가 바뀜) · "the email failed — not used"(메일 실패).
 - **Freight** 칸에는 Freightcom 픽업과 배송 상태도 나옵니다 — [Freightcom — 견적 · 예약 · 라벨](04-wms.md#wms-freightcom). 출고한 뒤에도 오더의 **Carrier** 아래에 배송 상태가 나옵니다. 모든 예약은 [Freightcom — 쉽먼트 보드](#sales-freightcom).
 
 **출고 전에 고객이 일부를 빼 달라고 할 때**
@@ -570,7 +574,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-take-off"></a>
 ## 팩된 오더에서 물건 빼기(Take off)
-<!-- screen: so.html · BUILD 2026-11-26 · so rm v3b -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales -->
 
 **무엇인가**
@@ -611,7 +615,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-change-ship-to"></a>
 ## 팩된 오더의 배송지 바꾸기
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -650,7 +654,7 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 
 <a id="sales-pickup"></a>
 ## 픽업 오더와 추적번호
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: office, warehouse -->
 
 **무엇인가**
@@ -663,7 +667,7 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 - 웹 오더면 Shopify 에도 알립니다 — 고객에게 메일은 가지 않습니다.
 
 **어떻게 — 운송사 · 송장 번호 고치기**
-1. 운송 회사로 보낸 출고 오더에서 **Fix tracking…** 을 누릅니다.
+1. 운송 회사로 보낸 출고 오더에서 **More ▾** › **Fix tracking…** 을 누릅니다.
 2. **Carrier** 나 **Tracking number** 를 고칩니다(박스가 여럿이면 쉼표로 나눔).
 3. **Preview** 뒤 **Save** 를 누릅니다.
 - 웹 오더면 Shopify 도 고쳐집니다 — 고객에게 메일은 가지 않습니다.
@@ -674,7 +678,7 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 
 <a id="sales-print-email"></a>
 ## 인쇄와 메일
-<!-- screen: so.html · BUILD 2026-11-14 · so svc v1 ; so-invoices.html · BUILD 2026-11-21 · inv pl v1 ; ims-doc.js · doc v7 ; customers.html · BUILD 2026-11-12 · cs v8e -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; ims-doc.js · doc v7 ; customers.html · BUILD 2026-11-12 · cs v8e -->
 <!-- who: office -->
 
 **무엇인가**
@@ -682,14 +686,14 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 
 | 문서 | 어디서 | 단추 |
 |---|---|---|
-| 판매 오더 | 인보이스가 아직 없는 열린 오더 | **Print order** · **Email order…** |
+| 판매 오더 | 인보이스가 아직 없는 열린 오더 | **Print ▾** › **Order** · **More ▾** › **Email order…** |
 | Ship Ready(PROFORMA) | **Ship & invoice** 창 안 · **Preview** 뒤 | **Ship Ready (proforma)** · **Email Ship Ready…** |
-| 인보이스 | **Ship & invoice** 뒤, 그리고 **Sales Invoices** | **Print invoice** · **Email invoice…** / **Email to customer…** |
-| 배송 영수증 | **Sales Invoices** | **Print delivery receipt** |
-| 팩킹 리스트 | **Sales Invoices**(택배 · 화물로 나가는 오더) | **Print packing list** — 그리고 인보이스 메일에 붙어 나갑니다(아래) |
+| 인보이스 | **Ship & invoice** 결과, 그리고 **Sales Invoices** | 결과 창의 **Print invoice** · **Email invoice…** / **Sales Invoices** 의 **Print ▾** › **Invoice** · **Email to customer…** |
+| 배송 영수증 | **Sales Invoices** | **Print ▾** › **Delivery receipt** |
+| 팩킹 리스트 | **Sales Invoices**(택배 · 화물로 나가는 오더) | **Print ▾** › **Packing list** — 그리고 인보이스 메일에 붙어 나갑니다(아래) |
 
 **어떻게 — 인쇄**
-1. 인쇄 단추를 누릅니다. 문서가 인쇄하거나 PDF 로 저장할 수 있게 열립니다.
+1. **Print ▾** 를 펼쳐 문서를 고릅니다(**Ship & invoice** 창과 그 결과 창에서는 단추가 따로 있습니다). 문서가 인쇄하거나 PDF 로 저장할 수 있게 열립니다.
 
 **어떻게 — 메일**
 1. 메일 단추를 누릅니다. 창에 보내는 사람(**From**)과 **To** · **Subject** · **Message** 가 채워져 나옵니다. **To** 에는 **Include in email** 이 켜진 연락처가 모두 들어 있습니다 — 청구처 고객과 그 문서의 매장 둘 다([고객 찾기 · 더하기](#sales-customers)).
@@ -714,8 +718,8 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 - 팩킹 리스트를 못 만들면 IMS 가 다시 해 봅니다. 세 번째에는 인보이스만 보내고, **Sales ▾** › **Emails** 의 그 메일 기록에 "packing list failed — …"(팩킹 리스트 실패 — 까닭)가 남습니다.
 - 메일에는 인보이스가 먼저, 그다음 팩킹 리스트가 붙습니다.
 
-**Print packing list**
-**Sales Invoices** 에서 **Print packing list** 를 누릅니다. 인보이스 메일에 붙는 것과 같은 장을 쓰는 양식으로 찍습니다. 택배 · 화물로 나가지 않는 오더면 IMS 가 까닭을 말하고(예: "Pickup order — no packing list is attached." — 픽업 오더라 팩킹 리스트 없음) 아무것도 찍지 않습니다. IMS 이전 인보이스에는 단추가 없습니다.
+**팩킹 리스트 인쇄**
+**Sales Invoices** 에서 **Print ▾** › **Packing list** 를 누릅니다. 인보이스 메일에 붙는 것과 같은 장을 쓰는 양식으로 찍습니다. 택배 · 화물로 나가지 않는 오더면 IMS 가 까닭을 말하고(예: "Pickup order — no packing list is attached." — 픽업 오더라 팩킹 리스트 없음) 아무것도 찍지 않습니다. IMS 이전 인보이스에는 **Print ▾** 가 없습니다.
 
 **첨부 이름**
 손님은 문서를 「종류 + 번호」 이름으로 받습니다:
@@ -754,6 +758,8 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 - 두 통으로 나간 문서는 **Emails** 칸에 둘 다 보이고, **email 1 of 2** · **email 2 of 2** 와 받는 이름이 붙습니다.
 - 자동 인보이스 메일도 같은 규칙입니다: **Include in email** 이 켜진 연락처 모두 · 다른 고객에게 청구되는 매장이면 두 통.
 - 모든 문서 메일은 **Sales ▾** › **Emails** 에도 보입니다 — [보낸 문서 메일](#sales-emails)
+- **Sales Orders** 의 오더 번호 옆(목록과 오더 상세)에 마지막 PROFORMA · 인보이스 메일 꼬리표가 붙습니다: **proforma sent** · **invoice sent**, 또는 **sending** · **failed** · **unknown**("unknown — check the mail log" · 메일 기록을 확인). 마우스를 올리면 언제 · 누구에게 · 누가 보냈는지 보입니다.
+- 오더의 **Email** 줄에 고객의 대표 이메일이 보입니다(청구처가 다르면 그 이메일도). "— no email on file —" 는 이메일이 없다는 뜻입니다 — [고객](#sales-customers)에서 연락처를 더합니다.
 - 팩킹 리스트가 붙어야 하는데 없이 나간 인보이스 메일은 기록에 까닭이 남습니다: "packing list not attached — no layout in use" 또는 "packing list failed — …"(위 **인보이스 메일의 팩킹 리스트**)
 - 배송 영수증은 지역 배송용입니다 — 기사가 서명을 받습니다. 메일로 보내지 않습니다.
 
@@ -794,7 +800,7 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 
 **Cancel invoice… — 매니저 이상**
 문서 전체가 틀렸을 때만 취소합니다. 일부만 틀렸으면 크레딧 노트를 만듭니다.
-1. **Cancel invoice…** 를 누릅니다.
+1. **More ▾** › **Cancel invoice…**(구분선 아래)를 누릅니다.
 2. "Cancel invoice 99001? Its orders go back to shipped and wait for a new invoice." 에 까닭을 적고(필수) OK 를 누릅니다.
 3. 오더가 **Invoice cancelled** 로 보입니다. 물건은 나간 그대로입니다.
 
@@ -820,14 +826,14 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 
 <a id="sales-payments"></a>
 ## 고객 결제와 선수금
-<!-- screen: so-payments.html · BUILD 2026-11-03 · pay pd v1 ; so.html · BUILD 2026-11-03 · so pd v1 -->
+<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: accounting, office -->
 
 **무엇인가**
 결제는 고객이 우리에게 준 돈입니다. IMS 는 그 돈이 어디로 갔는지 적어 둡니다: 인보이스로, 오더를 위해 맡아 둔 돈으로, 또는 고객 계정(잔액)으로.
 
 **어떻게 — 인보이스 전 선수금**
-1. 초안 오더에서 **Take a deposit…** 을 누릅니다. 인보이스가 아직 없는 확정 · Finalized 오더에서는 **Take a payment…** 를 누릅니다.
+1. 초안 오더에서 **More ▾** › **Take a deposit…** 을 누릅니다. 인보이스가 아직 없는 확정 · Finalized 오더에서는 **Take a payment…** 를 누릅니다.
 2. "No invoice yet — the payment is recorded against this order and attaches itself when the invoice is issued."(인보이스가 생기면 저절로 붙는다)
 3. **Method**(방법)를 고르고 **Amount** · **Paid on** · **Reference**(카드 영수증 · 수표 번호 등) · 필요하면 **Note** 를 적습니다.
 4. **Account** 는 "Default for this method and branch"(방법과 브랜치의 기본) 그대로 두어도 됩니다.
@@ -850,9 +856,20 @@ Customer A 가 계정에 $500.00 을 냅니다. 다음 인보이스 99001 은 $1
 - 오늘 뒤 날짜의 결제에는 **post-dated** 가 붙습니다. 적은 순간부터 받은 돈으로 셉니다.
 - 환불 날짜(**Refunded on**)는 오늘이나 그 앞만 됩니다.
 
+**결제 고치기 — 매니저 이상**
+결제는 맞는데 그 안의 무엇이 틀렸을 때 씁니다 — 금액 · 수단 · 날짜 · 참조 · 지점 · 계정 · 메모.
+1. **Customer Payments** 에서 결제를 열고 **More ▾** › **Correct payment…** 를 누릅니다. "Change only what is wrong. A new payment replaces this one (this one is voided with your reason) and goes back on the same invoices. QuickBooks gets the void and the new payment."(틀린 것만 고친다 · 새 결제가 이 결제를 바꾸고(이 결제는 사유와 함께 Void) 같은 인보이스에 다시 붙는다 · QuickBooks 에는 Void 와 새 결제가 간다)
+2. 틀린 칸을 고칩니다: **Method** · **Amount** · **Paid on** · **Reference** · **Branch** · **Account** · **Note**. **Branch** · **Account** 는 "(current)"(지금 그대로)에서 시작합니다. 수단을 바꾸면 계정이 새 수단의 기본으로 돌아갑니다 — 다른 계정이어야 하면 고릅니다.
+3. **Reason**(필수 — 예: "it was an e-Transfer, not a cheque")을 적고 **Correct payment** 를 누릅니다.
+4. **Payment corrected** 창에 새 결제와 인보이스마다 **Now**(지금) · **Was**(전)가 나옵니다. **Open the new payment** 를 누릅니다.
+- 금액이 줄면 인보이스가 다시 남습니다: "⚠ The new amount is smaller — still owed again: …". 금액이 늘면 더한 만큼은 계정의 돈(money on account)으로 남습니다.
+- 새 결제에는 **Corrected from**, 옛 결제에는 **Replaced by** 가 보입니다.
+- "A wrong customer or currency cannot be corrected — void it and record a new payment."(고객 · 통화가 틀렸으면 Void 하고 새로 적는다) 환불에는 **Correct payment…** 가 없습니다.
+
 **매니저 이상**
 - **Refund…**(**Customer Payments** 에서): "A refund first pays off credit notes owed to the customer, then money on account. It cannot be more than both together."(먼저 고객에게 줄 크레딧, 그다음 계정의 돈에서 · 둘을 합친 것보다 많을 수 없다) **Record refund** 를 누릅니다.
-- **Void payment…**: 잘못 넣은 결제에 씁니다. "Everything it paid or covered is released — nothing is deleted."(그 결제가 갚은 것은 모두 풀리고, 지워지지는 않는다) 까닭이 필수입니다.
+- **Correct payment…** · **Void payment…** 는 결제의 **More ▾** 에 있습니다(아래 **결제 고치기**).
+- **Void payment…**(구분선 아래): 아예 없어야 할 결제에 씁니다. "Everything it paid or covered is released — nothing is deleted."(그 결제가 갚은 것은 모두 풀리고, 지워지지는 않는다) 까닭이 필수입니다.
 - 인보이스의 결제 라인에 있는 **detach** 는 그 결제를 인보이스에서 뗍니다. 돈은 계정으로 돌아갑니다.
 
 **결제 태그**
@@ -860,19 +877,19 @@ Customer A 가 계정에 $500.00 을 냅니다. 다음 인보이스 99001 은 $1
 
 **알아 둘 것**
 - **Customer Payments** 필터: **Active** · **Not attached — money on account**(안 붙은 계정의 돈) · **Held for orders** · **Refunds** · **Voided** · **All**
-- 결제에는 바꿀 상태가 없습니다. 잘못된 결제는 고치지 않고 Void 합니다.
-- IMS 이전부터 고객이 맡겨 둔 돈은 수단이 **Carried over (before IMS)** 로 나옵니다. 손으로 만들 수 없고 **Void payment…** 도 없습니다.
+- 결제에는 바꿀 상태가 없습니다. 실제 결제의 실수는 **Correct payment…** 로 고치고, 없어야 할 결제는 Void 합니다.
+- IMS 이전부터 고객이 맡겨 둔 돈은 수단이 **Carried over (before IMS)** 로 나옵니다. 손으로 만들 수 없고 **Correct payment…** · **Void payment…** 도 없습니다.
 
 <a id="sales-credits"></a>
 ## 크레딧 노트
-<!-- screen: so-credits.html · BUILD 2026-11-14 · cr svc v1 -->
+<!-- screen: so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-invoices.html · BUILD 2026-11-27 · inv split v1 -->
 <!-- who: accounting, office -->
 
 **무엇인가**
 크레딧 노트는 인보이스에 대해 고객에게 돈을 돌려줍니다 — 돌아온 물건, 너무 높았던 가격, 운임, 실수. 물건을 재고로 되돌릴 수도 있습니다. 크레딧 번호는 `CR-99001` 같은 꼴입니다.
 
 **어떻게 — 매니저 이상**
-1. **Sales Invoices** 에서 인보이스를 열고 **Raise a credit note…** 를 누릅니다(또는 **Credit Notes** 의 **+ New credit note** 에서 인보이스를 찾습니다).
+1. **Sales Invoices** 에서 인보이스를 열고 **More ▾** › **Raise a credit note…** 를 누릅니다(또는 **Credit Notes** 의 **+ New credit note** 에서 인보이스를 찾습니다).
 2. **Credit note**: **Reason** 을 고릅니다 — **Customer return** · **Damaged** · **Billing error** · **Price adjustment** · **Other**(Other 는 **Note** 필수). **Credit date** 와 **Goods come back to**(돌아올 브랜치)를 확인합니다.
 3. **Products**: 라인마다 **Return**(돌려받을 수량)을 적습니다. **Can return** 이 아직 크레딧할 수 있는 수량입니다.
 4. **Back to stock**: **to bin** 이면 물건이 재고로 돌아갑니다. bin 칸에는 "the bin the product sits in now (usual bin first)"(지금 그 제품의 bin · 평소 bin 먼저)가 미리 채워집니다. 재고에 넣지 않으려면 **not restocked**(**Damaged** · **Not returned** · **Other**)를 고릅니다.
@@ -917,9 +934,21 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 - 크레딧은 고객의 다음 인보이스가 발행될 때 저절로 붙습니다.
 - 손으로 붙이려면: 크레딧을 열고 **Attach to invoices…** → **Fill oldest first**(오래된 것부터) 또는 금액을 적고 → **Attach**
 - 돈으로 돌려주려면: **Refund on Customer Payments →**(매니저 이상)
+- Shopify 에서 카드로 낸 웹 오더의 크레딧은 카드로 돌려줍니다 — 아래 **Refund to card (Shopify)**. **More ▾** › **Refund another way (Customer Payments) →** 는 Shopify 가 환불할 수 없을 때만 씁니다(예: 60 일이 넘은 오더).
+
+**Refund to card (Shopify) — 매니저 이상**
+"The customer paid by card on Shopify, so the money goes back the same way."(고객이 Shopify 에서 카드로 냈으니 같은 길로 돌려준다) 크레딧에 **Refund to card (Shopify)** 카드가 나오고, 지금 돌려줄 수 있는 금액이 보입니다.
+1. 크레딧 노트를 열고 **Refund to card (Shopify)…** 를 누릅니다.
+2. 금액(창에 나온 금액까지)을 적고 OK 를 누릅니다.
+3. IMS 가 묻습니다: "Send … back to the card through Shopify? … IMS sends it within about a minute and Shopify emails the customer. Once sent it cannot be taken back. Until then you can withdraw it here."(1 분 안팎에 보내고 Shopify 가 고객에게 메일한다 · 보낸 뒤에는 되돌릴 수 없다 · 그 전에는 여기서 거둘 수 있다) OK 를 누릅니다. "Queued — IMS sends it to Shopify within about a minute".
+4. 카드에 환불과 상태가 나옵니다: **Waiting to send** · **Sending to Shopify…** · **Refunded** · **Shopify refused** · **Not sent** · **Withdrawn**. 보내기 전에는 **withdraw** 로 멈추고, 실패한 것에는 **Retry** 가 있습니다("IMS first checks Shopify for this refund and only sends it if it is not there" — 먼저 Shopify 에 그 환불이 있는지 보고 없을 때만 보낸다).
+- "A refund is in progress — this credit cannot be attached or refunded another way until it finishes."(환불이 끝날 때까지 붙이거나 다른 길로 환불할 수 없다)
+- "This credit is not used on the customer's next invoice automatically — it goes back to the card."(다음 인보이스에 저절로 붙지 않고 카드로 간다) **Ship & invoice** 미리 보기도 그렇게 말합니다.
+- **Shopify 에서 이미 직접 환불했나요?** 카드에 "Refunds made directly in Shopify for this customer's order"(이 고객 오더에 Shopify 에서 직접 한 환불)가 나옵니다. 그중 하나가 이 크레딧의 돈이면 그 줄의 **this is the refund for this credit** 를 누릅니다. "Nothing is sent — IMS records that this money already went back to the card."(아무것도 보내지 않고 이미 카드로 갔다고 기록만 한다) **unlink** 는 IMS 기록만 되돌립니다(까닭 필수).
+- ⚠ 그런 환불이 이어지지 않은 동안 카드가 경고합니다: "This order already has a refund made directly in Shopify (below). If that is the money for this credit note, link it — do not send a new one, or the customer is refunded twice."(두 번 환불하지 않게 이어 붙인다) — 그리고 **Refund to card (Shopify)…** 가 파란 단추가 아닙니다.
 
 **매니저 이상**
-- **Cancel credit note…**: "Returned stock goes back out of the bins it came into. It must not be attached to anything first."(돌아온 재고는 들어온 bin 에서 다시 나간다 · 먼저 아무 데도 붙어 있지 않아야 한다) 까닭이 필수입니다.
+- **More ▾** › **Cancel credit note…**(구분선 아래): "Returned stock goes back out of the bins it came into. It must not be attached to anything first."(돌아온 재고는 들어온 bin 에서 다시 나간다 · 먼저 아무 데도 붙어 있지 않아야 한다) 까닭이 필수입니다.
 - **detach** 는 인보이스에서 크레딧을 뗍니다.
 - **Set tax rule…**: IMS 이전에서 넘어온 인보이스에서 세금 규칙 없이 나간 크레딧 노트(2026-11-14 전)에만 보입니다. 크레딧 머리에 "⚠ No tax rule — … QuickBooks cannot take it until a tax rule is set. The amounts do not change."(세금 규칙을 정하기 전엔 QuickBooks 가 받지 못한다 · 금액은 그대로) 가 뜹니다. **Set tax rule…** 을 누르고 0 % 규칙 가운데 하나를 골라 **Set tax rule** 을 누릅니다. 금액은 바뀌지 않고, 한 번 정하면 여기서 바꿀 수 없습니다. 그 뒤 [QuickBooks — 인보이스 · 크레딧 노트 보내기](#sales-quickbooks)에서 그 크레딧을 **Retry** 합니다 — 붙임은 저절로 따라갑니다.
 
@@ -928,7 +957,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 - IMS 인보이스에서 낸 크레딧의 **Other adjustment** 줄도 그 인보이스의 세율을 씁니다.
 - 세금만 크레딧할 수 없습니다: "A tax-only credit note is not allowed — credit the invoice in full and issue a corrected invoice instead". 세금이 틀렸으면 인보이스 전액을 크레딧하고, 새 인보이스를 발행하고, 차액을 환불합니다.
 - 발행된 크레딧 노트가 있는 인보이스는 취소할 수 없습니다 — 크레딧 노트를 먼저 취소합니다.
-- **Print credit note** · **Email to customer…** 는 인보이스와 같습니다([인쇄와 메일](#sales-print-email)).
+- **Print ▾** › **Credit note** · **Email to customer…** 는 인보이스와 같습니다([인쇄와 메일](#sales-print-email)).
 
 <!-- SCREENSHOT: sales-credits-1 · 새 크레딧 노트 창: Products 의 Return · Back to stock · 꺼진 Restocking fee -->
 
@@ -1081,7 +1110,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-web-orders"></a>
 ## 웹 오더
-<!-- screen: shopify-orders.html · BUILD 2026-11-20 · wo dup v1 ; so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: shopify-orders.html · BUILD 2026-11-20 · wo dup v1 ; so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1133,7 +1162,7 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 
 <a id="sales-web-order-changes"></a>
 ## 웹 오더 고치기
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 ; shopify-orders.html · BUILD 2026-11-01 · wo v4f -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; shopify-orders.html · BUILD 2026-11-01 · wo v4f -->
 <!-- who: office, sales -->
 
 **무엇인가**
@@ -1162,17 +1191,18 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 **조심할 것**
 - 더 원하는 제품을 원래 판매 오더에 손으로 넣지 않습니다. Shopify 오더에는 없는 채로 IMS 에서만 나가게 됩니다.
 - 웹 라인의 Shopify 할인은 그대로 남습니다. 수량을 바꿔도 할인은 같습니다.
+- 카드로 낸 웹 오더의 돈은 크레딧 노트의 **Refund to card (Shopify)…** 로 돌려줍니다 — [크레딧 노트](#sales-credits).
 
 <a id="sales-cancel"></a>
 ## 오더 취소
-<!-- screen: so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: sales, manager -->
 
 **무엇인가**
 취소는 오더를 아주 닫고 기록에 남깁니다. 확정 오더, 또는 한 번 확정된 적이 있는 초안에 씁니다. 한 번도 확정하지 않은 초안은 취소하지 않고 **Delete draft** 를 씁니다([오더 되돌리기](#sales-undo)).
 
 **어떻게 — 매니저 이상**
-1. IMS 안에 있는 확정 오더 — 또는 한 번 확정된 적이 있는 초안 — 에서 **Cancel order…** 를 누릅니다.
+1. IMS 안에 있는 확정 오더 — 또는 한 번 확정된 적이 있는 초안 — 에서 **More ▾** › **Cancel order…**(구분선 아래)를 누릅니다.
 2. **Reason**(까닭 · 필수)을 적고 **Check** 를 누릅니다.
 3. 결과를 읽습니다: "Orders that will be cancelled (split-off orders go with it)"(나뉜 오더도 함께 취소) — 예: SO-99001 과 SO-99001a 가 함께
 4. 이 오더가 예전 오더의 백오더를 이어받았다면 **Reopen** 이나 **Keep closed** 를 고릅니다. 꼭 하나를 골라야 합니다.
@@ -1189,7 +1219,7 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 
 <a id="sales-statuses"></a>
 ## 상태의 뜻
-<!-- screen: so.html · BUILD 2026-11-26 · so rm v3b -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
 <!-- who: all -->
 
 **상태 — 배지와 필터**
@@ -1215,7 +1245,7 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 **배지 옆 꼬리표**
 - **unpaid** · **partly paid** · **paid** · **overdue Nd** — [고객 결제와 선수금](#sales-payments)
 - **waiting for pickup** · **picked up** — [픽업 오더와 추적번호](#sales-pickup)
-- **reprice** — 가격이 낡았을 수 있다 · 오더를 열고 **Reprice**
+- **reprice** — 가격이 낡았을 수 있다 · 오더를 열고 **Reprice ●**
 - **split** — 다른 오더에서 나뉜 오더
 - **Shopify** — 웹 오더 · **Counter** · **Service** · **POS** — 채널([POS](05-pos.md#pos-start))
 
@@ -1227,9 +1257,12 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 - **Ship & invoice** 미리 보기의 머리 아래 첫 줄이 **Total · N lines** 입니다(**Ordered** · **Ships** · **Short**).
 - 인쇄 문서(판매 오더 · Ship Ready · 인보이스 · 배송 영수증)는 제품 표 아래에 합계 줄이 있습니다: 수량 합 · 다르면 낱개 합. 오더가 여럿인 인보이스는 오더마다도 합이 나옵니다. 크레딧 노트에는 없습니다.
 
+**History**
+오더 맨 아래에서 **Show history** 를 누르면 누가 언제 확정 · 이동 · 분할 · 합치기 · 릴리스 · 출고 · 취소했는지 보입니다 — 문서 메일도. "Recorded from 2026-11-20 — earlier steps of this order are not in this list. System = Shopify, scheduled jobs and other automatic steps."(2026-11-20 부터 기록 · 그 앞 단계는 없다 · System = Shopify · 예약 작업 · 다른 자동 단계)
+
 <a id="sales-csv"></a>
 ## CSV 내려받기
-<!-- screen: so.html · BUILD 2026-10-25 · so cf words v1 ; so-invoices.html · BUILD 2026-10-22 · inv csv v5 ; so-payments.html · BUILD 2026-10-22 · pay csv v2 ; so-credits.html · BUILD 2026-10-25 · cr v5a ; so-backorders.html · BUILD 2026-10-25 · bo cf words v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-10-25 · bo cf words v1 -->
 <!-- who: office, accounting -->
 
 **무엇인가**
@@ -1237,10 +1270,10 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 
 | 화면 | 넓은 목록 | 문서 하나 |
 |---|---|---|
-| Sales Orders | **↓ CSV ▾** › **Orders** · **Lines** | **↓ Lines CSV** |
-| Sales Invoices | **↓ CSV** · **↓ Lines CSV** | **↓ Invoice CSV** |
-| Customer Payments | **↓ CSV** | **↓ Payment CSV** |
-| Credit Notes | **↓ CSV** | **↓ Credit CSV** |
+| Sales Orders | **↓ CSV ▾** › **Orders** · **Lines** | **More ▾** › **↓ Lines CSV** |
+| Sales Invoices | **↓ CSV** · **↓ Lines CSV** | **More ▾** › **↓ Invoice CSV** |
+| Customer Payments | **↓ CSV** | **More ▾** › **↓ Payment CSV** |
+| Credit Notes | **↓ CSV** | **More ▾** › **↓ Credit CSV** |
 | Backorders | **↓ CSV** | — |
 
 - 판매 오더 라인 CSV 에는 **Customer note**(인쇄되는 고객 메모)와 **Internal comment**(인쇄 안 됨) 칸이 있습니다.
@@ -1248,12 +1281,13 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 **어떻게**
 1. 넓은 목록에서 필터와 검색을 맞춥니다.
 2. **↓ CSV** 를 누릅니다. 필터에 맞는 행이 모두 내려받아집니다 — 화면의 한 페이지만이 아닙니다.
-3. 문서 하나의 CSV 단추는 그 문서만 내려받습니다.
+3. 문서 하나의 CSV 단추(**More ▾** 안)는 그 문서만 내려받습니다.
 
 **알아 둘 것**
 - 바코드와 SKU 는 엑셀에서 글자 그대로 열립니다 — 긴 숫자가 1.23E+12 로 바뀌지 않고 앞의 0 도 남습니다.
 - GP(매출 이익) 칸은 `cost` 권한이 있는 사람의 **↓ Lines CSV** 에만 나옵니다.
 - **Sales Orders** 는 단추 하나 **↓ CSV ▾** 에서 둘을 고릅니다: **Orders**(오더마다 한 줄) · **Lines**(오더 줄마다 한 줄 — 500 오더까지). **Status** 칸은 화면 칩과 같은 글입니다 — 확정 오더에 그 꼬리표가 있으면 **Backorder** · **Pre-order** · **On hold** · **Backorder ended**.
+- **Orders** 는 오더의 돈을 인보이스 목록처럼 나눕니다: **Lines** · **Order discount** · **Freight & charges** · **Surcharge** · **Before tax** · **Tax** · **Total incl. tax** · **Currency**.
 - 이 파일은 내부용입니다. 고객에게는 인쇄 문서를 보냅니다([인쇄와 메일](#sales-print-email)).
 
 <!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711 -->

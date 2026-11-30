@@ -432,7 +432,7 @@ To go back to an older layout, press **Use this version** on the older version. 
 **Packing list**
 - **Packing list** is one of the kinds under **Document**. Its preview number is an **Invoice no.**.
 - The only switch is **Barcode column**. There is no **Email subject** or **Email message**: "A packing list has no email of its own — it rides on the invoice email of a carrier or freight order. Picked up and delivered orders get none." (see [Print and email](01-sales.md#sales-print-email)).
-- The layout in use is the switch: while no packing-list layout is in use, no invoice email carries one and **Print packing list** prints nothing. Upload and **Use this version** last, when everything else is ready.
+- The layout in use is the switch: while no packing-list layout is in use, no invoice email carries one and **Print ▾** › **Packing list** prints nothing. Upload and **Use this version** last, when everything else is ready.
 - The preview on this screen shows the sheet inside the window, without page margins. The printed and emailed sheet uses the page size and margins set in the layout.
 
 **Watch out**

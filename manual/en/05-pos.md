@@ -224,7 +224,7 @@ A draft that was never confirmed can be deleted — for example a sale started b
 2. IMS asks "Delete draft …? It has never been confirmed, so it disappears — the number is not reused." Press **OK**.
 - A confirmed sale has no **Delete draft** and no **✕**. If IMS refuses, it says why.
 - A sale that was confirmed once and then reopened has no **Delete draft** and no **✕** either. It shows as "draft — reopened (was confirmed · cancel, not delete)", and the number at the top reads "· reopened". A manager cancels it instead (below).
-- **Delete draft** on **Sales Orders** does the same thing.
+- **More ▾** › **Delete draft** on **Sales Orders** does the same thing.
 
 **Cancel a sale — manager**
 A confirmed sale, or a sale that was confirmed once and reopened, is cancelled — not deleted. A manager or higher sees **Cancel sale…** at the top.

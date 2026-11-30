@@ -224,7 +224,7 @@ B급은 포장이 상한 같은 제품입니다. B급 bin 에 자기 가격을 �
 2. "Delete draft …? It has never been confirmed, so it disappears — the number is not reused."(확정한 적이 없어 사라진다 — 번호는 다시 쓰지 않는다)를 묻습니다. **OK** 를 누릅니다.
 - 확정된 판매에는 **Delete draft** 도 **✕** 도 없습니다. IMS 가 거절하면 까닭을 알려 줍니다.
 - 한 번 확정했다가 다시 연 판매에도 **Delete draft** · **✕** 가 없습니다. 목록에는 "draft — reopened (was confirmed · cancel, not delete)"(초안 — 다시 엶 · 확정된 적 있음 · 지우지 말고 취소)로, 위쪽 번호 옆에는 "· reopened" 로 나옵니다. 매니저가 취소합니다(아래).
-- **Sales Orders** 의 **Delete draft** 와 같은 일입니다.
+- **Sales Orders** 의 **More ▾** › **Delete draft** 와 같은 일입니다.
 
 **판매 취소 — 매니저**
 확정된 판매, 또는 한 번 확정했다가 다시 연 판매는 지우지 않고 취소합니다. 매니저 이상에게 위쪽 **Cancel sale…** 이 보입니다.

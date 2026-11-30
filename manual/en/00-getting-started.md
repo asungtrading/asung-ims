@@ -173,7 +173,7 @@ The screen changes at once and the list stays open, so you can see the result.
 
 <a id="start-list-detail"></a>
 ## Lists and details
-<!-- screen: so.html · BUILD 2026-10-22 · so csv v3 ; customers.html · BUILD 2026-10-23 · cs v6 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; customers.html · BUILD 2026-10-23 · cs v6 -->
 <!-- who: all -->
 
 **What it is**
@@ -188,6 +188,12 @@ Many screens — for example **Sales Orders**, **Sales Invoices**, **Customer Pa
 3. Click another row in the narrow list to open that one instead.
 4. Press **☰ List** at the top of the detail to hide or show the narrow list. Hide it when you need more room.
 5. Press **‹ All orders** (on other screens: **‹ All invoices**, **‹ All payments**, **‹ All credit notes**, **‹ All customers**, **‹ All deals**) to go back to the wide list.
+
+**Buttons at the top of a detail**
+- The buttons used most stand at the front. **Print ▾** holds the papers you can print or save as PDF. **More ▾** holds the rest: the ones used now and then on top, and under a line the ones that stop, take back or delete something.
+- Press **Print ▾** or **More ▾** to open it, and press outside to close it. Only one opens at a time.
+- A button that does not apply to this record is left out or grey, in the menus too. A menu with nothing in it does not show — **Customer Payments** has no **Print ▾**.
+- The chapters write a button in a menu like this: **More ▾** › **Cancel order…**.
 
 **Good to know**
 - Links between screens open the right one directly. For example, an order's invoice number opens that invoice on **Sales Invoices**.
