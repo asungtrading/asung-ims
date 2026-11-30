@@ -287,7 +287,7 @@
      · Not paid 칸은 빨간 테두리(Caleb 11-16) — Overdue 는 빨간 테두리 + 붉은 바탕으로 갈린다 */
 /* [db v5 · 2026-11-17 · 대화 Claude · 판정 1302] Day 보기 맨 위에 「그날 매출」 — analytics 열쇠가 있는 사람만(imsAuth.canView('analytics') · 창구 an_daily(그날, 그날) 의 an_gate 가 한 번 더 막는다)
      · 순매출 · 오더 · 평균 · 지난해 같은 날 · 원가 권한이면 GP % · 운임 등 더한 세금 전 합계 · 지점 고르기는 판매 지점만 넘긴다(그 밖이면 전체) */
-const DB_BUILD = "2026-11-30 · db v9";   // 대화 Claude — db v9(판정 1736 ~ 1750 · asung-wms task-notice-1 20261130170000 · 계약 scratch/task-notice-1/contract.md): Task 창에 Type(Task · Notice) — 새 Notice 는 묶음(cal_task_staff.audiences · label (나를 뺀 수)) · Ends on · 받는 사람 칩 대신 묶음 · 고칠 때는 읽는 사람 칩(더하기 · 빼기 · 상한 없음 1741) · 읽음 n / m · 안 읽은 이름(read) · Got it(cal_task_read · can.read) · Close notice / Reopen(can.complete) · 달력 칸 · Day 목록에 「Notice ·」 와 묶음 · 읽음 · 끝난 공지는 줄 긋기 · 달력 아래 「Notices I posted」(cal_task_notices.posted · 1748) ← 대화 Claude — db v8(판정 1710 · asung-wms task-mail-1 20261126194000): Task 창 Notes 아래 「Email the people」 체크(기본 켬 · 창을 열 때마다 켬 · 그 저장 한 번에만) — 끄면 cal_task_save p.notify = false(새로 더해진 담당에게 맡김 메일 없음 · 담당 · 달력 · My tasks 는 그대로) · 켜면 notify 를 보내지 않는다(옛과 같음) · 저장 알림 「not emailed」(mail.skipped notify_off) ← db v7(cal-3 · 판정 1636 ~ 1639 · asung-wms 20261125152255): Task 담당 여럿 — 창의 담당 칸 = 이름 칩 + 「+ Add a person…」(cal_task_save assignee_ids · 1 명 이상 · 상한 = cal_task_staff.max_assignees) · 칩의 × = 남 빼기는 can.remove_others(만든 사람 ∨ manager) 일 때만, 아니면 나 · 이번에 더한 사람만(1637) · 달력 · Day 보기의 「내 것」 = t.mine · 칸 꼬리 = 나 아닌 담당(둘까지 + 「+N」) · Day 보기는 담당 모두 · 저장 알림 = mails 의 queued 이름들 · 「손에서 떠남」 = !mine ∧ 만든 사람 아님 · 완료한 사람(done by) 그대로 ← db v6(판정 1567 · asung-wms cal-dep-1 20261123200000): 공급처 선급금 — 달 칸에 「Deposit sent」(cal_month.deposit_days · 아직 안 붙인 몫이 있으면 unapplied) · 「Paid by deposit」(deposit_applied_days · 현금 Paid out 과 따로 — 돈을 두 번 세지 않는다) · 그날 목록 kind deposit(보낸 선급금) · paid 목록의 kind deposit 줄 = 「by deposit DEP-…」(누르면 그 인보이스 · 비용 청구서) · Day 보기에 Supplier deposits sent · 열쇠 = purchasing(창구가 거른다)
+const DB_BUILD = "2026-11-30 · db v10";   // 대화 Claude — db v10(판정 1755 · 1756 · asung-wms task-notice-2 20261130180000 · 계약 scratch/task-notice-2/contract.md): 새 공지 — 묶음(Send to)을 고르면 그 묶음의 명단(cal_task_staff.audiences[].ids → staff 이름)이 Readers 칩으로 펼쳐지고, 올리기 전에 × 로 빼거나 「+ Add a person…」 으로 더한 뒤 Save(audience + assignee_ids · 1755) · Toronto / Edmonton 수는 일하는 지점 기준(1756 · DB) · 공지의 더하기 목록에서 나는 뺌 · 공지는 20 명 상한을 안 탐(더하기 handler 도) ← 대화 Claude — db v9(판정 1736 ~ 1750 · asung-wms task-notice-1 20261130170000 · 계약 scratch/task-notice-1/contract.md): Task 창에 Type(Task · Notice) — 새 Notice 는 묶음(cal_task_staff.audiences · label (나를 뺀 수)) · Ends on · 받는 사람 칩 대신 묶음 · 고칠 때는 읽는 사람 칩(더하기 · 빼기 · 상한 없음 1741) · 읽음 n / m · 안 읽은 이름(read) · Got it(cal_task_read · can.read) · Close notice / Reopen(can.complete) · 달력 칸 · Day 목록에 「Notice ·」 와 묶음 · 읽음 · 끝난 공지는 줄 긋기 · 달력 아래 「Notices I posted」(cal_task_notices.posted · 1748) ← 대화 Claude — db v8(판정 1710 · asung-wms task-mail-1 20261126194000): Task 창 Notes 아래 「Email the people」 체크(기본 켬 · 창을 열 때마다 켬 · 그 저장 한 번에만) — 끄면 cal_task_save p.notify = false(새로 더해진 담당에게 맡김 메일 없음 · 담당 · 달력 · My tasks 는 그대로) · 켜면 notify 를 보내지 않는다(옛과 같음) · 저장 알림 「not emailed」(mail.skipped notify_off) ← db v7(cal-3 · 판정 1636 ~ 1639 · asung-wms 20261125152255): Task 담당 여럿 — 창의 담당 칸 = 이름 칩 + 「+ Add a person…」(cal_task_save assignee_ids · 1 명 이상 · 상한 = cal_task_staff.max_assignees) · 칩의 × = 남 빼기는 can.remove_others(만든 사람 ∨ manager) 일 때만, 아니면 나 · 이번에 더한 사람만(1637) · 달력 · Day 보기의 「내 것」 = t.mine · 칸 꼬리 = 나 아닌 담당(둘까지 + 「+N」) · Day 보기는 담당 모두 · 저장 알림 = mails 의 queued 이름들 · 「손에서 떠남」 = !mine ∧ 만든 사람 아님 · 완료한 사람(done by) 그대로 ← db v6(판정 1567 · asung-wms cal-dep-1 20261123200000): 공급처 선급금 — 달 칸에 「Deposit sent」(cal_month.deposit_days · 아직 안 붙인 몫이 있으면 unapplied) · 「Paid by deposit」(deposit_applied_days · 현금 Paid out 과 따로 — 돈을 두 번 세지 않는다) · 그날 목록 kind deposit(보낸 선급금) · paid 목록의 kind deposit 줄 = 「by deposit DEP-…」(누르면 그 인보이스 · 비용 청구서) · Day 보기에 Supplier deposits sent · 열쇠 = purchasing(창구가 거른다)
 console.log("dashboard.html build:", DB_BUILD);
 
 let sb = null, me = null, canAR = false, canAP = false;
@@ -725,14 +725,15 @@ function renderWho(ro){   // db v7 — 칩 · × · 더하기 · 안내(판정 1
       ? `<span class="wc">${esc(x.name)}${x.id === meId ? " (me)" : ""}<button type="button" data-rm="${i}" title="Take ${esc(x.name)} off this task">×</button></span>`
       : `<span class="wc ro">${esc(x.name)}${x.id === meId ? " (me)" : ""}</span>`).join("");
   $("tkWhoList").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { who.splice(Number(b.dataset.rm), 1); renderWho(ro); });
-  const left = staff.filter(z => !who.some(x => x.id === z.id));
+  const left = staff.filter(z => !who.some(x => x.id === z.id) && !(tkKind() === "notice" && z.id === meId));   // db v10 — 공지 받는 사람에 나는 없다(1743)
   const cap = tkKind() === "notice" ? Infinity : staffMax;   // db v9 · 1741 — 공지는 상한 없음
   const full = who.length >= cap;
   $("tkWhoAdd").hidden = !!ro;
   $("tkWhoAdd").disabled = !!ro || full || !left.length;
   $("tkWhoAdd").innerHTML = `<option value="">${full ? "Up to " + staffMax + " people" : left.length ? "+ Add a person…" : "Everyone is on it"}</option>` +
     left.map(z => `<option value="${esc(z.id)}">${esc(z.name)}${z.id === meId ? " (me)" : ""}</option>`).join("");
-  $("tkWhoNote").textContent = ro ? "" : tkKind() === "notice" ? "Each person presses Got it — it leaves only their list. People added now get an email; who has read it stays as it is."
+  $("tkWhoNote").textContent = ro ? "" : tkKind() === "notice" && !editing ? `${who.length} ${who.length === 1 ? "person gets" : "people get"} this notice — take anyone off with ×, or add someone, before you save.`
+    : tkKind() === "notice" ? "Each person presses Got it — it leaves only their list. People added now get an email; who has read it stays as it is."
     : who.length > 1
     ? "Anyone on it can mark it done — it is done for everyone." + (canRemoveOthers ? "" : " You can add people or take yourself off.")
     : "";
@@ -823,7 +824,7 @@ function applyKind(){
     if(cur) $("tkAud").value = cur;
   }
   $("tkEndsL").hidden = $("tkEndsRow").hidden = !n;
-  $("tkWhoL").hidden = $("tkWhoBox").hidden = n && fresh;
+  $("tkWhoL").hidden = $("tkWhoBox").hidden = n && fresh && !$("tkAud").value;   // db v10 — 묶음을 고르면 명단이 보인다
   $("tkWhoL").textContent = n ? "Readers" : "Assigned to";
   $("tkName").placeholder = n ? "What people need to know" : "What needs doing";
   $("tkTitle").textContent = t ? (n ? (t.can.edit ? "Edit notice" : "Notice") : (t.can.edit ? "Edit task" : "Task")) : (n ? "New notice" : "New task");
@@ -860,8 +861,9 @@ async function saveTask(){
   if(nk){
     p.kind = "notice"; p.ends_on = $("tkEnds").value || null;
     if(!editing){
-      delete p.assignee_ids; p.audience = $("tkAud").value;
+      p.audience = $("tkAud").value;   // db v10 · 1755 — 묶음(이름표) + 고친 명단
       if(!p.audience){ tkMsg("Pick the group to send the notice to."); return; }
+      if(!who.length){ tkMsg("A notice needs at least one person to read it."); return; }
       if(!p.ends_on) delete p.ends_on;
     } else {
       p.audience = editing.audience;
@@ -939,7 +941,13 @@ imsAuth.start({ changePw: true }, async (client, meData) => {
   $("tkSave").onclick = saveTask;
   $("tkStatus").onclick = setStatus;
   $("tkGotIt").onclick = gotIt;   // db v9
-  $("tkKindT").onchange = $("tkKindN").onchange = () => { if(!editing){ if($("tkKindT").checked && !who.length){ fillSelects(null); } applyKind(); } };
+  $("tkKindT").onchange = $("tkKindN").onchange = () => { if(!editing){ if($("tkKindT").checked) fillSelects(null); else { who = []; $("tkAud").value = ""; } applyKind(); } };   // db v10
+  $("tkAud").onchange = () => {   // db v10 · 1755 — 묶음의 명단을 칩으로
+    const a = audiences.find(x => x.key === $("tkAud").value);
+    who = ((a && a.ids) || []).map(id => { const z = staff.find(x => x.id === id); return z ? { id: z.id, name: z.name, fresh: true } : null; }).filter(Boolean)
+      .sort((x, y) => String(x.name).localeCompare(String(y.name)));
+    applyKind(); renderWho(false);
+  };
   $("tkDel").onclick = delTask;
   $("tkAllDay").onchange = () => { $("tkTime").hidden = $("tkAllDay").checked; };
   $("tkLinkKind").onchange = () => { picked = null; $("tkLinkQ").value = ""; showPicked(); if($("tkLinkKind").value) $("tkLinkQ").focus(); };
@@ -954,7 +962,7 @@ imsAuth.start({ changePw: true }, async (client, meData) => {
   };
   $("tkWhoAdd").onchange = e => {   // db v7 — 담당 더하기
     const z = staff.find(x => x.id === e.target.value);
-    if(z && !who.some(x => x.id === z.id) && who.length < staffMax) who.push({ id: z.id, name: z.name, fresh: true });
+    if(z && !who.some(x => x.id === z.id) && (tkKind() === "notice" || who.length < staffMax)) who.push({ id: z.id, name: z.name, fresh: true });   // db v10 — 공지는 상한 없음
     renderWho(false);
   };
   $("tkWho").onchange = e => { tkWho = e.target.value; if(view === "day") renderDay(lastData, ymd(cur), seq); else renderCal(lastData, range().from, range().to); };
