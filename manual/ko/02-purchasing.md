@@ -4,7 +4,7 @@
 
 <a id="purch-suppliers"></a>
 ## 공급처 찾기 · 더하기
-<!-- screen: suppliers.html · BUILD 2026-11-15 · sup v5 -->
+<!-- screen: suppliers.html · BUILD 2026-11-21 · sup dep v1 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -44,7 +44,7 @@
 
 <a id="purch-reorder"></a>
 ## 무엇을 주문할지 정하기(Reorder Planner)
-<!-- screen: purchasing.html · BUILD 2026-11-15 · pur v4 -->
+<!-- screen: purchasing.html · BUILD 2026-11-16 · pur v5 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -94,7 +94,7 @@
 
 <a id="purch-new-po"></a>
 ## PO 시작하기
-<!-- screen: po.html · BUILD 2026-11-01 · po sup v1 -->
+<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b -->
 <!-- who: office -->
 
 **무엇인가**
@@ -109,19 +109,24 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
   - **Paste lines** — 한 줄에 하나씩: SKU, 수량, 가격(선택). "Tab, comma or two spaces — any of them works." "A price you give is the unit price before the PO discount."(적은 가격은 PO 할인 전 단가) **Check** 뒤 **Add lines**
   - 가격 없이 붙여 넣은 라인은 보통 가격(고정가, 없으면 최근가)을 받습니다. `cost` 권한이 없으면 0 이 됩니다: "Without a price, a line gets 0 — fill the price in by hand (supplier costs need the cost permission)."(가격이 없으면 0 — 손으로 적는다 · 공급처 단가는 원가 권한이 있어야 본다) 이 공급처 줄이 없는 제품은 Check 에서 "no link — price 0" 으로 나옵니다.
 5. 윗부분을 확인합니다: **Order date** · **Required by** · **Payment term** · **Ship to** · **Currency** · **Tax rule** · **Note**(내부 메모)
-6. **Add a discount** 는 PO 전체에 할인을 더합니다(**Name** · **Percent**).
+6. **More ▾** › **Add a discount** 는 PO 전체에 할인을 더합니다: **Name** · **Kind** · 값. **Kind** 는 **Percent**(비율) 또는 **Fixed amount**(고정 금액)입니다.
+  - **Percent** — "It applies to every goods line at once. Percent rows multiply with each other — 17% and 1% together come to 17.83%, not 18%."(모든 물건 라인에 한 번에 걸린다 · % 줄끼리는 곱한다 — 17% 와 1% 는 18% 가 아니라 17.83%)
+  - **Fixed amount** — "The amount comes off once, after any percent rows, and stays the same whatever arrives. Enter the figure printed by the supplier — in this document's currency."(금액은 % 줄 뒤에 한 번 빠지고, 얼마가 오든 그대로다 · 공급처가 찍은 숫자를 이 문서의 통화로 적는다) 센트까지 적습니다(소수 둘째 자리까지).
 
 **알아 둘 것**
 - 라인마다 **Supplier SKU** · **Qty** · **Unit price** · **Amount** · **Received** · **Remaining** 이 보입니다. **✕** 는 라인을 지웁니다.
-- 할인이 여럿이면 더하지 않고 차례로 걸립니다.
+- 할인이 여럿이면 더하지 않습니다: % 줄끼리 곱하고, 고정 금액은 그 뒤 한 번 빠집니다.
+- 할인이 물건보다 커지면 IMS 는 저장하되 알립니다: "The discounts now add up to more than the goods on this document. It was saved — check the amount."(할인 합이 물건보다 크다 · 저장했으니 금액을 확인하라)
 - purchasing 이 **read** 인 사람은 PO 를 볼 수만 있고 저장은 되지 않습니다.
 
 **조심할 것**
-- 초안은 지울 수 있습니다(**Delete**). "The number … is not given to another order — it stays empty."(그 번호는 다른 오더에 주지 않고 빈 채로 둔다)
+- 초안은 지울 수 있습니다(**More ▾** › **Delete** · 선 아래). "The number … is not given to another order — it stays empty."(그 번호는 다른 오더에 주지 않고 빈 채로 둔다)
+
+구매 화면에는 **Print ▾** 가 없습니다 — 나머지는 **More ▾** 에 있습니다([목록과 상세](00-getting-started.md#start-list-detail)).
 
 <a id="purch-confirm"></a>
 ## PO 확정하고 보내기
-<!-- screen: po.html · BUILD 2026-11-01 · po sup v1 -->
+<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b -->
 <!-- who: office -->
 
 **무엇인가**
@@ -129,32 +134,33 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
 
 **어떻게**
 1. 초안에서 **Confirm** 을 누르고 OK 를 누릅니다. 상태가 **Ordered** 가 됩니다 — "Confirmed — waiting for the supplier to send"(공급처가 보내기를 기다림)
-2. **↓ PO CSV** 를 누릅니다. 스프레드시트가 내려받아집니다: PO · 공급처 · 주문일 · 필요일 · 통화 · 결제 조건, 그리고 라인마다 **Line** · **SKU** · **Supplier SKU** · **Barcode** · **Product** · **Qty** · **Unit price** · **Amount**, 할인과 합계
+2. **More ▾** › **↓ PO CSV** 를 누릅니다. 스프레드시트가 내려받아집니다: PO · 공급처 · 주문일 · 필요일 · 통화 · 결제 조건, 그리고 라인마다 **Line** · **SKU** · **Supplier SKU** · **Barcode** · **Product** · **Qty** · **Unit price** · **Amount**, 할인과 합계
 3. 그 파일을 메일에 붙여 공급처에 보냅니다. IMS 가 메일을 보내지는 않습니다.
 
 **알아 둘 것**
-- **↓ PO CSV** 는 확정된 뒤에 나옵니다(초안 · 취소된 PO 에는 없음).
+- **↓ PO CSV** 는 확정된 뒤 **More ▾** 에 있습니다(초안 · 취소된 PO 에는 없음).
+- 확정된 PO 의 앞 단추는 **Create an invoice** · **Receive** · **Pay**(줄 돈이 있을 때)입니다. 확정 뒤 라인 고치기 — **Add a line** · **Paste lines** · **Add a discount** — 는 **More ▾** 에 있습니다.
 - 내부 **Note** 는 파일에 들어가지 않습니다.
 - 엑셀에서 SKU 와 바코드는 글자 그대로 열립니다.
 
 **조심할 것**
-- 보낸 뒤 라인을 바꾸면 **↓ PO CSV** 를 다시 내려받아 새 파일을 보냅니다.
+- 보낸 뒤 라인을 바꾸면 **More ▾** › **↓ PO CSV** 를 다시 내려받아 새 파일을 보냅니다.
 
 <!-- SCREENSHOT: purch-confirm-1 · Ordered 상태의 확정 PO 와 ↓ PO CSV 단추 -->
 
 <a id="purch-invoice"></a>
 ## 공급처 인보이스 넣기
-<!-- screen: invoices.html · BUILD 2026-11-26 · inv cred v2a ; po.html · BUILD 2026-10-25 · po csv v1 -->
+<!-- screen: invoices.html · BUILD 2026-11-26 · inv cred v2a ; po.html · BUILD 2026-11-24 · po amt v1b -->
 <!-- who: accounting, office -->
 
 **무엇인가**
 공급처 인보이스가 오면 PO 에 대해 넣습니다. 확정하면 줄 돈이 장부에 오르고 — **창고가 그 물건을 받을 수 있게 됩니다.**
 
 **어떻게**
-1. PO 를 열고 **Create an invoice** 를 누릅니다.
+1. PO 를 열고 **Create an invoice** 를 누릅니다(확정 PO 에서는 앞에, 초안 PO 에서는 **More ▾** 에).
 2. **Number**("as printed on the document" — 문서에 찍힌 번호 · 예: 99001) · **Document date** · **Due date** · **Printed total**(인쇄된 합계 · 모르면 비움)을 적습니다. **Due date**(지급 기한)는 결제 조건에서 채워집니다(문서 날짜 + 조건의 날 수). 인보이스에 다른 날짜가 있을 때만 고칩니다 — 적은 날짜를 IMS 가 지킵니다.
 3. 라인마다 **On this invoice** 가 **Left to bill**(남은 청구 수량)로 시작합니다. 인보이스가 청구한 수량으로 바꿉니다. **Check** 뒤 **Create** 를 누릅니다.
-4. 인보이스가 **Purchase Invoices & Credits** 에 초안으로 열립니다. **Add a line** · **Add a discount** · **Add lines from a PO** 를 쓸 수 있습니다.
+4. 인보이스가 **Purchase Invoices & Credits** 에 초안으로 열립니다. **Add a line** · **Add lines from a PO** 는 앞에 있습니다. **More ▾** › **Add a discount** 는 PO 와 같이 **Percent** 또는 **Fixed amount** 할인을 더합니다([PO 시작하기](#purch-new-po)).
 5. **Confirm** 을 누르고 OK 를 누릅니다.
 
 **Confirm 이 하는 일**
@@ -166,17 +172,36 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
 **Printed total(인쇄 합계)**
 **Printed total** 이 비었거나 우리 계산과 다르면 IMS 가 먼저 알립니다("⚠ No printed total" · "⚠ The printed total does not match … difference …"). 라인을 확인하거나, OK 로 그대로 확정합니다.
 
+**PO 의 고정 금액 할인**
+- **Create an invoice** 는 PO 의 고정 금액을 그대로, % 줄과 함께 옮깁니다.
+- 한 번만 옮깁니다. 같은 PO 의 다른 인보이스(초안이든 확정이든)에 이미 있으면 빠집니다 — "the amount discount was not copied — it is already on invoice … of this PO"(그 PO 의 인보이스 …에 이미 있어 옮기지 않았다)
+- **Add lines from a PO** 는 할인을 옮기지 않습니다. 그 PO 에 고정 금액이 있으면 알립니다: "this PO has an amount discount that was not copied — add it here by hand if the supplier printed it on this invoice"(옮기지 않은 금액 할인이 있다 · 공급처가 이 인보이스에 찍었으면 손으로 넣는다)
+- **Confirm** 이 나머지를 새 오더로 나누면 그 오더에는 % 할인만 따라갑니다: "The amount discount stays on the original order — the split-off order got the percent discounts only … If the supplier will take it off a later delivery, move it there by hand."(금액 할인은 원래 오더에 남는다 · 나중 배송에서 빼 준다면 손으로 옮긴다)
+
 **알아 둘 것**
-- **Reopen** 은 확정된 인보이스를 초안으로 돌립니다. "Quantities that confirming split off go back onto their original order."(확정 때 나뉜 수량은 원래 오더로 돌아간다)
+- **More ▾** › **Reopen**(선 아래)은 확정된 인보이스를 초안으로 돌립니다. "Quantities that confirming split off go back onto their original order."(확정 때 나뉜 수량은 원래 오더로 돌아간다)
 - 결제 조건에 조기 결제 할인이 있으면 할인이 열려 있는 동안 지급 기한 옆 칩이 보입니다. 예: "Pay by 2026-11-19 → save 142.71 · 10 days left"(이 날까지 내면 142.71 절약 · 10 일 남음). 3 일 이하면 주황입니다. 지급 기한은 따로입니다 — 전액을 내야 하는 날입니다.
 - **Confirm** 은 다음 때 경고하지만 막지 않습니다: "There is no due date and the payment term gives none — QuickBooks will use the document date as the due date."(기한도 조건도 없음 — QuickBooks 는 문서 날짜를 기한으로 씀) · "The due date differs from the payment term (document date + the term's net days). Check it is the date the money is owed — not the early-pay discount date."(기한이 조건과 다름 — 할인 기한이 아니라 돈을 낼 날인지 확인)
-- **Cancel invoice…** 는 인보이스를 취소합니다 — 화면을 나가는 단추가 아닙니다. 나갈 때는 목록으로 갑니다. 확정 인보이스를 고치려면 **Reopen** → 고침 → 다시 **Confirm** 입니다.
+- **More ▾** › **Cancel invoice…**(선 아래)는 인보이스를 취소합니다 — 화면을 나가는 단추가 아닙니다. 나갈 때는 목록으로 갑니다. 확정 인보이스를 고치려면 **Reopen** → 고침 → 다시 **Confirm** 입니다.
 - 창고가 그 인보이스로 받기 시작하면 **Reopen** · **Cancel invoice…** 가 회색입니다: "The warehouse has received against this invoice — correct it with a credit note"([공급처 크레딧](#purch-credits))
+- 확정된 인보이스의 앞 단추는 **Pay**(파랑 · 줄 돈이 있을 때) · **Apply deposit…**(공급처 선급금이 남았을 때 — [공급처 선급금](#purch-deposits))입니다. **More ▾** 에 **Create a credit note** · **Mark settled outside IMS…** · **Change due date…** · **Edit invoice details…** 가 있고, 선 아래에 **Reopen** · **Cancel invoice…** 가 있습니다.
 - 라인을 **billed here but settled elsewhere**(여기 청구됐지만 다른 데서 정산)로 표시할 수 있습니다 — 예: 인보이스에 실렸지만 따로 내는 운임
 - **Tax by rule** — 인보이스 줄에는 Tax 칸이 없습니다. 세금은 세금 규칙마다 할인 뒤 소계에 한 번 매기고(공급처 인보이스가 찍는 모양과 같다) 머리 아래 한 줄로 보입니다.
 - 인보이스가 QuickBooks Bill 로 갈 때 charge · other 줄은 [QuickBooks matching — 공급처 인보이스 줄](07-settings.md#set-qbo-supplier-lines)에서 정한 계정으로 가고, 다른 데서 정산하는 줄(not payable)은 빠집니다.
 - 창고 쪽: [PO · 트랜스퍼 받기](04-wms.md#wms-receiving)
 - 라인의 **Qty diff**: 입고에서 정리된 차이는 회색 "settled at receiving (RCV-…, 사유)" — 크레딧이 필요 없습니다. 아직 남은 몫만 빨강이고, 크레딧을 받아야 할 모자람은 "… credit due" 로 나옵니다.
+
+**확정된 인보이스 · 비용의 지급 기한 바꾸기**
+공급처가 기한을 늘려 줬거나 기한이 틀렸을 때. 구매(purchasing) 쓰기만 있으면 됩니다 — QuickBooks 권한은 필요 없습니다.
+1. 확정된 인보이스나 비용을 열고 **More ▾** › **Change due date…** 를 누릅니다.
+2. **New due date**(새 기한)를 고르고 **Why**(필수 — 예: "supplier extended the terms by email")를 적습니다.
+3. **Change due date** 를 누릅니다.
+- "Only the due date changes — amounts, lines and tax stay as they are."(기한만 바뀐다 · 금액 · 라인 · 세금은 그대로)
+- "If this document is already in QuickBooks, a job to change the bill's due date there is queued (Sales → QuickBooks → Send)."(이미 QuickBooks 에 간 문서면 그쪽 Bill 의 기한을 바꾸는 일감이 쌓인다) **Integrations ▾** › **QuickBooks** 의 **Bill due date** 줄입니다([QuickBooks](01-sales.md#sales-quickbooks)).
+- 창의 **Earlier changes** 에 지난 바꿈 10 개 — 날짜 · 옛 → 새 · 누가 · 왜
+- 창을 연 사이 다른 사람이 기한을 바꿨으면 IMS 가 거절합니다. 문서를 다시 열고 다시 합니다.
+- 크레딧 노트 · 초안 · 취소된 문서에는 **Change due date…** 가 없습니다. 초안은 **Due date** 를 평소처럼 고칩니다.
+- **Change due date…** 는 기한만 바꿉니다. **Edit invoice details…**(아래)는 번호 · 문서 날짜 · 메모까지 바꾸고, 인보이스에만 있고, QuickBooks 권한도 있어야 합니다.
 
 **확정된 인보이스의 머리 고치기**
 번호나 날짜를 잘못 넣은 확정 공급처 인보이스 — 예: 공급처의 진짜 인보이스가 오기 전에 입고하며 우리가 넣은 번호
@@ -184,7 +209,7 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
 2. **Invoice number** · **Document date** · **Due date** · **Note** 를 고칩니다. **Due date** 를 비우면 결제 조건으로 셉니다.
 3. **Why**(필수)를 적고 **Check** 를 누릅니다. 바뀔 것을 읽고 **Save** 를 누릅니다.
 - "Only the number, document date, due date and note change — amounts, lines, exchange rate and cost stay as they are."(번호 · 문서 날짜 · 기한 · 메모만 · 금액 · 라인 · 환율 · 원가는 그대로)
-- "The number and date can be changed only until the bill goes to QuickBooks; after that only the due date and note."(번호 · 날짜는 Bill 이 QuickBooks 로 가기 전까지만 · 그 뒤는 기한 · 메모만) QuickBooks 로 간 뒤 바꾼 기한은 QuickBooks 에서 **Send** 할 일감으로 기다립니다.
+- "The number and date can be changed only until the bill goes to QuickBooks; after that only the due date and note."(번호 · 날짜는 Bill 이 QuickBooks 로 가기 전까지만 · 그 뒤는 기한 · 메모만) QuickBooks 로 간 뒤 바꾼 기한은 QuickBooks 화면에서 **Send** 할 **Bill due date** 줄로 기다립니다.
 - 창 아래 **Earlier changes** 에 지난 고침 10 개 — 누가 · 언제 · 왜
 - 크레딧 노트 · 비용 청구서 · 초안에는 이 창이 없습니다 — 초안은 평소처럼 고칩니다.
 
@@ -192,7 +217,7 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
 
 <a id="purch-documents"></a>
 ## 공급처 서류 올리기
-<!-- screen: po.html · BUILD 2026-11-01 · po sup v1 ; charges.html · BUILD 2026-11-09 · chg kind v1 ; ims-podocs.js · BUILD 2026-10-24 · podocs v1 -->
+<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; charges.html · BUILD 2026-11-23 · chg due v1 ; ims-podocs.js · BUILD 2026-10-24 · podocs v1 -->
 <!-- who: office, accounting -->
 
 **무엇인가**
@@ -213,14 +238,14 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 
 <a id="purch-charges"></a>
 ## 운임 · 관세 · 그 밖의 비용
-<!-- screen: charges.html · BUILD 2026-11-09 · chg kind v1 -->
+<!-- screen: charges.html · BUILD 2026-11-23 · chg due v1 -->
 <!-- who: accounting, office -->
 
 **무엇인가**
 비용(Charge)은 공급처가 아닌 곳의 빌입니다 — 운임 · 관세 · 통관 수수료. 컨테이너 하나에 여러 PO 의 물건이 들어 있으니 비용 하나를 여러 PO 에 나눕니다. 비용의 세금 전 금액이 그 물건의 원가에 얹힙니다.
 
 **어떻게**
-1. PO 에서 **Add a charge** 를 누르거나, **Purchasing ▾** › **Charges** 에서 **New charge** 를 누릅니다.
+1. PO 에서 **More ▾** › **Add a charge** 를 누르거나, **Purchasing ▾** › **Charges** 에서 **New charge** 를 누릅니다.
 2. **Kind**(**Freight** · **Duty** · **Brokerage** · **Other**) · **Billed by** · **Number** · **Charge date** · **Due date** · **Currency** · **Before tax** · **Tax** · **Tax rule** 을 적습니다.
 3. 비용이 걸치는 PO 마다 **Add a purchase order** 를 누릅니다. PO 마다 몫을 적거나, **Spread by amount** 로 오더 금액 비율대로 전체를 나눕니다.
 4. 다른 통화의 비용이면 환율(CAD per …)을 적습니다.
@@ -232,10 +257,12 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 - 몫은 적은 순간 고정됩니다. PO 가 나중에 바뀌어도 몫은 저절로 움직이지 않습니다.
 - CBSA 청구서 한 장은 **Kind** **Duty** 로 씁니다. 그러면 금액 칸이 **Duty (before tax)**(관세) · **GST on import**(청구서의 GST 그대로)로 바뀝니다.
 - GST 만 있는 CBSA 청구서: **Duty (before tax)** 0 · GST 는 청구서 숫자 그대로. "Duty (before tax) is required — type 0 if the bill has no duty."(관세가 없으면 0 을 적는다)
+- 초안에서는 아직 할 일을 주황 글로 알립니다: "No purchase order is on this charge yet — press Add a purchase order"(아직 PO 가 없다 · Add a purchase order 를 누른다) · "Part of the amount before tax is not split onto a purchase order yet"(세금 전 금액 일부가 아직 PO 에 나뉘지 않았다)
+- 확정된 비용의 앞 단추는 **Pay** · **Apply deposit…** 입니다. **More ▾** 에 **Mark settled outside IMS…** · **Change due date…**([지급 기한 바꾸기](#purch-invoice))가 있고, 선 아래에 **Reopen** · **Cancel** 이 있습니다.
 - **Kind** 는 초안(draft) 비용에서만 바꿀 수 있습니다 — 상세에서 고릅니다. 아니면 "Kind can only be changed on a draft charge — Reopen it, change Kind, then confirm again"(초안에서만 · Reopen 뒤 바꾸고 다시 확정) · "This charge is cancelled — Restore it first, then change Kind"(취소된 비용 · Restore 먼저) · 원가에 얹힌 뒤에는 "Kind cannot be changed; to correct it, enter an offsetting charge"(상쇄 비용으로 바로잡는다)가 나옵니다.
 
 **조심할 것**
-- 몫의 합이 비용과 맞을 때까지 Confirm 이 거절됩니다.
+- 몫의 합이 비용과 맞을 때까지 **Confirm** 이 회색입니다 — "The split has to add up to the total first"(나눔이 합계와 먼저 맞아야 한다)
 - Confirm 하려면 PO 가 하나 이상 있어야 합니다 — 관세 0 청구서도 그 물건의 PO 를 넣습니다.
 - **Spread by amount** 는 모든 몫을 덮어씁니다 — "including ones you typed"(직접 적은 것까지)
 
@@ -285,7 +312,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 공급처 크레딧 노트는 우리가 줄 돈을 줄입니다 — 오지 않은 물건이나 틀린 가격
 
 **어떻게**
-1. 공급처 인보이스를 열고 **Create a credit note** 를 누릅니다. 창이 열리자마자 미리 보기가 나옵니다 — 아직 아무것도 저장되지 않습니다. "Lines start at what is still owed as not received."(줄은 아직 받지 못한 몫으로 시작한다)
+1. 공급처 인보이스를 열고 **More ▾** › **Create a credit note** 를 누릅니다. 창이 열리자마자 미리 보기가 나옵니다 — 아직 아무것도 저장되지 않습니다. "Lines start at what is still owed as not received."(줄은 아직 받지 못한 몫으로 시작한다)
 2. 입고에서 크레딧 없이 정리된 라인 · 아직 오는 라인 · 아직 안 받은 라인 · 이미 크레딧된 라인은 회색으로 까닭과 함께 나오고 빠집니다.
 3. 남은 것이 없으면 크게 알려 줍니다: **Nothing to credit — settled at receiving** · **Nothing to credit yet** — 창을 닫습니다. 가격 차이 크레딧이면 초안을 만들어 라인을 손으로 넣습니다.
 4. **Credit date** 와, 알면 **Printed total** 을 적습니다. **Number** 는 "assigned when created"(만들 때 매김)입니다. **Create draft** 를 누릅니다.
@@ -297,6 +324,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 - 확정한 크레딧은 재고 원가를 바꿀 수 있습니다. IMS 가 얼마인지("Stock cost changed on … lines"), 무엇이 물건 도착을 기다리는지 알려 줍니다.
 - 크레딧 노트는 지울 수 없습니다. 취소합니다([취소 · 되살리기 · 지우기](#purch-undo)).
 - 필터 **Credit due only** 는 아직 다 쓰지 않은 크레딧을 보여 줍니다.
+- 크레딧 노트의 할인은 **Percent** 만 됩니다 — **Fixed amount** 는 나오지 않습니다.
 - 같은 인보이스의 다른 초안 크레딧은 셈에 넣지 않습니다 — **Create draft** 를 또 누르면 같은 라인으로 시작합니다. 이미 있는 초안을 엽니다. 확정은 그중 하나만 됩니다.
 - 입고에서 정리된 라인에도 **Price difference** 크레딧은 됩니다.
 - 취소된 크레딧은 번호를 그대로 둡니다 · 다음 것은 "-2"
@@ -304,7 +332,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 
 <a id="purch-payments"></a>
 ## 공급처 결제
-<!-- screen: payments.html · BUILD 2026-11-09 · pay rate v1 ; invoices.html · BUILD 2026-11-21 · inv out v1 ; charges.html · BUILD 2026-11-21 · chg out v1 -->
+<!-- screen: payments.html · BUILD 2026-11-09 · pay rate v1 ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 -->
 <!-- who: accounting -->
 
 **무엇인가**
@@ -334,7 +362,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 공급처 인보이스나 비용의 일부가 이미 QuickBooks 에서 손으로 정산됐을 수 있습니다 — 예: 선급금에서 분개(journal entry)로. 그 금액을 여기 적어 IMS 의 남은 금액을 맞춥니다. IMS 의 결제가 아니고, "Nothing is sent to QuickBooks."(QuickBooks 로 아무것도 보내지 않는다) IMS 에 적은 선급금은 이것이 아니라 **Apply deposit** 으로 씁니다 — [공급처 선급금](#purch-deposits)
 - 누가: QuickBooks 권한(write)이 있는 사람만 적거나 취소합니다 — "Only someone with the QuickBooks key can add or void these." 기록은 그 문서를 열 수 있는 사람 모두에게 보입니다.
 - 언제: 확정됐고 남은 금액이 있는 인보이스 · 비용. 크레딧 노트는 안 됩니다.
-1. 인보이스나 비용을 열고 **Mark settled outside IMS…** 를 누릅니다. "Balance now … Up to that amount can be marked."(지금 남은 금액까지 적을 수 있다)
+1. 인보이스나 비용을 열고 **More ▾** › **Mark settled outside IMS…** 를 누릅니다. "Balance now … Up to that amount can be marked."(지금 남은 금액까지 적을 수 있다)
 2. **Amount**(금액) · **Settled date**(정산일 · 미래 안 됨) · **QuickBooks JE #**(분개 번호) · **Note**(무엇을 정산했나 · 예: 어느 선급금) — 모두 필수입니다.
 3. **Check** 를 누릅니다. 전후 남은 금액이 보입니다. "This JE # is already on another record of this document — check it is not entered twice."(같은 분개 번호가 이 문서에 이미 있다 · 두 번 적지 않았는지 확인)가 보이면 겹쳐 적은 것이 아닌지 봅니다(막지는 않는다 · 분개 하나를 나눠 적을 수 있다).
 4. **Save** 를 누릅니다. 문서에 **Settled outside** 로, 아래 **Settled outside IMS** 기록 표에 보입니다. 목록에는 **Outside** 칸에 보입니다. 나머지는 평소대로 IMS 에서 Pay 합니다.
@@ -345,7 +373,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 
 <a id="purch-deposits"></a>
 ## 공급처 선급금
-<!-- screen: suppliers.html · BUILD 2026-11-21 · sup dep v1 ; invoices.html · BUILD 2026-11-21 · inv dep v1 ; charges.html · BUILD 2026-11-21 · chg dep v1 ; qbo-send.html · BUILD 2026-11-21 · qs dep v1 -->
+<!-- screen: suppliers.html · BUILD 2026-11-21 · sup dep v1 ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 ; qbo-send.html · BUILD 2026-11-23 · qs due v1a -->
 <!-- who: accounting -->
 
 **무엇인가**
@@ -384,7 +412,7 @@ PO 는 "A marker only — it does not move money."(표시일 뿐 · 돈을 옮�
 |---|---|
 | 선급금을 냈고 QuickBooks 에 아직 없다 | **+ Record deposit**(**IMS sends it to QuickBooks**) → 보내기 → Bill 이 오면 **Apply deposit…** |
 | 선급금을 냈고 이미 QuickBooks 에 있다(전에 거기에 적음) | **+ Record deposit**(**Already in QuickBooks — do not send** · **QuickBooks ref**) → Bill 이 오면 **Apply deposit…**(상계는 IMS 가 보낸다) |
-| QuickBooks 에서 분개(journal entry)로 이미 이 Bill 과 상계했다 | 선급금을 적거나 적용하지 않습니다. **Mark settled outside IMS…** 에 분개 번호(JE #)로 적습니다([공급처 결제](#purch-payments)) — 아무것도 안 보냅니다 |
+| QuickBooks 에서 분개(journal entry)로 이미 이 Bill 과 상계했다 | 선급금을 적거나 적용하지 않습니다. **More ▾** › **Mark settled outside IMS…** 에 분개 번호(JE #)로 적습니다([공급처 결제](#purch-payments)) — 아무것도 안 보냅니다 |
 
 "If this deposit was already offset in QuickBooks by a journal entry, close here and use Settled outside IMS instead — otherwise it is offset twice."(QuickBooks 에서 분개로 이미 상계했으면 여기서 닫고 Settled outside IMS 를 쓴다 · 아니면 두 번 상계된다)
 
@@ -425,13 +453,13 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 
 <a id="purch-undo"></a>
 ## 취소 · 되살리기 · 지우기
-<!-- screen: po.html · BUILD 2026-11-01 · po sup v1 ; invoices.html · BUILD 2026-11-11 · inv tax v4 ; charges.html · BUILD 2026-11-09 · chg kind v1 -->
+<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 -->
 <!-- who: office -->
 
 **PO**
-- **Cancel PO**: "It stays on the list with a cancelled tag and its lines are kept. You can restore it later."(취소 표시로 목록에 남고 라인도 남는다 · 나중에 되살릴 수 있다)
-- **Restore**: "It goes back to the state it was in before it was cancelled."
-- **Delete** — 한 번도 확정하지 않은 PO 만: "The order and its lines disappear for good."(아주 사라진다)
+- **More ▾** › **Cancel PO**(선 아래): "It stays on the list with a cancelled tag and its lines are kept. You can restore it later."(취소 표시로 목록에 남고 라인도 남는다 · 나중에 되살릴 수 있다)
+- **Restore**(취소된 PO 의 앞 단추): "It goes back to the state it was in before it was cancelled."
+- **More ▾** › **Delete**(선 아래) — 한 번도 확정하지 않은 PO 만: "The order and its lines disappear for good."(아주 사라진다)
 
 **IMS 가 거절할 때**
 
@@ -445,8 +473,9 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 | has … split document(s) pointing at it | 나뉜 오더를 먼저 정리한다 |
 
 **인보이스 · 크레딧 · 비용**
-- **Cancel**: "It stays on the list with a cancelled tag and drops out of the money."(취소 표시로 남고 돈에서 빠진다) **Restore** 로 되살립니다.
-- **Delete** — 한 번도 확정하지 않은 인보이스: "The number becomes free for this supplier again."(그 번호를 이 공급처에 다시 쓸 수 있다) 크레딧 노트는 지울 수 없습니다.
+- **Cancel** — **More ▾** › **Cancel invoice…** 또는 **Cancel credit note…**(비용은 **Cancel**) · 선 아래: "It stays on the list with a cancelled tag and drops out of the money."(취소 표시로 남고 돈에서 빠진다) 앞 단추 **Restore** 로 되살립니다.
+- **Reopen**(**More ▾** · 선 아래)은 확정된 인보이스나 비용을 초안으로 돌립니다.
+- **Delete**(**More ▾** · 선 아래) — 한 번도 확정하지 않은 인보이스: "The number becomes free for this supplier again."(그 번호를 이 공급처에 다시 쓸 수 있다) 크레딧 노트는 지울 수 없습니다.
 - 서류(PDF)를 올린 초안 비용 · PO · 인보이스는 지금은 서류를 빼도 지울 수 없습니다 — 대신 **Cancel** 합니다. 취소한 비용의 번호는 같은 청구처에 다시 쓸 수 없습니다.
 - 창고가 그 인보이스로 받기 시작한 뒤에는 다시 열거나 취소할 수 없습니다 — 크레딧 노트를 씁니다.
 - 취소한 크레딧 노트의 **Restore** 는 거부될 수 있습니다: **Not received** 라인이 입고에서 크레딧 없이 정리된 라인(**Substituted** · **We counted it wrong**)에 있을 때, 또는 확정으로 돌아가면 아직 모자란 것보다 많이 크레딧하게 될 때(예: 그사이 다른 크레딧이 채웠다). IMS 가 크레딧 · 라인 · 입고 번호를 알려 줍니다.
@@ -456,7 +485,7 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 
 <a id="purch-statuses"></a>
 ## 상태의 뜻
-<!-- screen: po.html · BUILD 2026-11-01 · po sup v1 ; invoices.html · BUILD 2026-10-22 · inv printed v2 ; charges.html · BUILD 2026-10-24 · chg docs v1 -->
+<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 -->
 <!-- who: all -->
 
 **PO**
@@ -476,15 +505,15 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 
 **인보이스 · 크레딧 · 비용 · 입고**
 **Draft** · **Confirmed** · **Cancelled**
-필터: 인보이스 — **Invoices** · **Credits** · **Unpaid only** · **Credit due only** · 비용 — **All kinds** · **Not fully allocated**
+필터: 인보이스 — **Invoices** · **Credits** · **Unpaid only** · **Credit due only** · 비용 — **All kinds** · **Unpaid only** · **Not fully allocated**
 
 <a id="purch-csv"></a>
 ## CSV 내려받기
-<!-- screen: po.html · BUILD 2026-11-01 · po sup v1 ; purchasing.html · BUILD 2026-10-26 · pur v1d -->
+<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; purchasing.html · BUILD 2026-11-16 · pur v5 -->
 <!-- who: office, accounting -->
 
-- 확정한 PO 의 **↓ PO CSV** — 공급처에 보내는 파일([PO 확정하고 보내기](#purch-confirm))
+- 확정한 PO 의 **More ▾** › **↓ PO CSV** — 공급처에 보내는 파일([PO 확정하고 보내기](#purch-confirm))
 - **Reorder Planner** 의 **↓ CSV**(주문 목록 · 전체 제품 — 공급처 하나 또는 전체) · **↓ Dead Stock CSV** · **↓ Forecast CSV**
 - 엑셀에서 SKU 와 바코드는 글자 그대로 열립니다.
 
-<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273 -->
+<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760 -->

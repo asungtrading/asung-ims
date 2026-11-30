@@ -82,11 +82,11 @@ Something moved after the day was marked — a payment added, corrected or voide
 ### How do I undo a supplier payment?
 A payment has no cancelled state. **Delete** is "the only way to undo one" — what it settled goes back to being owed (see [Pay suppliers](02-purchasing.md#purch-payments)).
 
-### Why is Confirm refused on a charge?
-Confirm is refused until the shares add up to the charge (see [Freight, duty and other charges](02-purchasing.md#purch-charges)).
+### Why is Confirm greyed out on a charge?
+**Confirm** stays grey until the shares add up to the charge — "The split has to add up to the total first" (see [Freight, duty and other charges](02-purchasing.md#purch-charges)).
 
 ### I changed lines after sending the PO. Now what?
-Download **↓ PO CSV** again and send the new file (see [Confirm a PO and send it](02-purchasing.md#purch-confirm)).
+Download **More ▾** › **↓ PO CSV** again and send the new file (see [Confirm a PO and send it](02-purchasing.md#purch-confirm)).
 
 ### I deleted a draft PO. Is its number used again?
 No — "The number … is not given to another order — it stays empty." (see [Start a PO](02-purchasing.md#purch-new-po)).
@@ -118,7 +118,7 @@ A set cannot become a combo, and a combo cannot have sets (see [Add a new produc
 A SKU added to another family moves out of the old one — you are asked to confirm first (see [Families](03-inventory.md#stock-families)).
 
 ### Less arrived on a transfer than was sent. What now?
-Someone with the Stock adjustments key presses **Settle in transit** and chooses **Lost** or **Returned to sender** (see [Transfers between warehouses](03-inventory.md#stock-transfers)).
+Someone with the Stock adjustments key presses **More ▾** › **Settle in transit** and chooses **Lost** or **Returned to sender** (see [Transfers between warehouses](03-inventory.md#stock-transfers)).
 
 ### What is "Sold without stock"?
 A sale that took more than the books showed — the goods were there, the count was not. Count the shelf, fix the stock, then a manager marks it checked (see [Sold without stock](06-action-centre.md#action-sold-short)).

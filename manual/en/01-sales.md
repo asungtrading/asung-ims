@@ -963,7 +963,7 @@ Money you give a customer that is not for goods — a sponsorship, a goodwill ge
 
 <a id="sales-quickbooks"></a>
 ## QuickBooks — send invoices and credit notes
-<!-- screen: qbo-send.html · BUILD 2026-11-09 · qs sup v2 ; 2026-11-10 · qs v4 hide ; 2026-11-21 · qs dep v1 -->
+<!-- screen: qbo-send.html · BUILD 2026-11-23 · qs due v1a -->
 <!-- who: accounting -->
 
 **What it is**
@@ -996,7 +996,8 @@ Tick the rows (or **Select all on this page**) and press **Send selected**. IMS 
 - **Carried-over money (before the cut-over)** shows the rows for money a customer paid before go-live that IMS applies to a new invoice (see below).
 
 **Supplier bills, credits and payments**
-- The kinds **Supplier bills and credits** (rows **Supplier**, **Supplier bill**, **Supplier credit**, **Delete bill by hand**) and **Supplier payments** (rows **Supplier payment**, **Void supplier payment**) hold what IMS sends for suppliers. None of them go by themselves — press **Preview**, then **Send**.
+- The kinds **Supplier bills and credits** (rows **Supplier**, **Supplier bill**, **Supplier credit**, **Delete bill by hand**, **Bill due date**) and **Supplier payments** (rows **Supplier payment**, **Void supplier payment**) hold what IMS sends for suppliers. None of them go by themselves — press **Preview**, then **Send**.
+- **Bill due date**: made when the due date of a supplier invoice or charge that is already in QuickBooks is changed in IMS (see [Change the due date](02-purchasing.md#purch-invoice)). **Preview** says "Change the due date only." — "No amount, line or tax is sent." Press **Send**. "if QuickBooks then reports a different total, line count or tax, the job is marked to check that bill in QuickBooks."
 - **Preview** of a supplier payment shows the supplier, how it was paid, the account the money left, whether a cheque is printed, the A/P account, the amount, the exchange rate and the bills it pays. QuickBooks accounts, suppliers and A/P show as QuickBooks numbers (#).
 - A supplier payment in USD needs its exchange rate first (CAD per 1 USD — the MTFX rate of the day the money was bought). Type it on the payment in **Purchasing ▾** › **Supplier Payments** (see [Pay suppliers](02-purchasing.md#purch-payments)); the row is sent again after that. Do not copy the bill's rate: the bill keeps the invoice rate and QuickBooks books the difference as exchange gain or loss.
 - A payment with an early-payment discount goes in one **Send**: the discount is created in QuickBooks first as a supplier credit (row **Early-pay discount credit**) and applied in the same payment. The payment **Preview** shows it as a **discount credit** line ("created first, in the same send") and the totals **Bills**, **Early-pay discount** and **Paid**.

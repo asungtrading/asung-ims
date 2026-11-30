@@ -314,7 +314,7 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 
 <a id="stock-transfers"></a>
 ## 창고 간 트랜스퍼
-<!-- screen: transfers.html · BUILD 2026-11-02 · tf combo v1 -->
+<!-- screen: transfers.html · BUILD 2026-11-21 · tf am v1 -->
 <!-- who: office, warehouse -->
 
 **무엇인가**
@@ -328,7 +328,7 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 5. 도착 창고가 **Receiving** 에서 세고 끝내면 — **received**([PO · 트랜스퍼 받기](04-wms.md#wms-receiving)). 오피스 확정은 없습니다.
 
 **맞지 않을 때 — Stock adjustments 권한 필요**
-- **덜 왔다**: **Settle in transit** 을 누릅니다. 라인마다 **Lost**(잃음) 또는 **Returned to sender**(출발 창고 bin 으로 돌아감)를 고르고 **Save settlement** 를 누릅니다.
+- **덜 왔다**: **More ▾** › **Settle in transit**(선 아래)을 누릅니다. 라인마다 **Lost**(잃음) 또는 **Returned to sender**(출발 창고 bin 으로 돌아감)를 고르고 **Save settlement** 를 누릅니다.
 - **보낸 것보다 많이 왔다**: 도착 창고는 보낸 만큼만 받았습니다. **Decide** 를 누르고 **… sent more**(출발 창고가 더 보냄) 또는 **Found at …**(도착 창고에서 찾음)을 고른 뒤 **Save decision** 을 누릅니다. "These may go into the books at cost 0."
 
 **트랜스퍼에 콤보 넣기**
@@ -343,9 +343,9 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 
 **알아 둘 것**
 - 픽커가 다 찾지 못했으면 픽한 만큼만 떠납니다. 나머지는 이 트랜스퍼에서 닫힙니다 — 새 트랜스퍼를 만듭니다.
-- **Add freight charge** 는 운임을 도착한 물건의 원가에 얹습니다.
-- **Shipping details** 에 **Carrier**(운송사) · **Tracking (PRO) number**(운송장 번호) · **Expected arrival**(도착 예정일)을 적습니다. 받는 창고가 받을 때 봅니다. 창고가 트랜스퍼를 Finalize 할 때 넣을 수도 있습니다. 받기가 끝나기 전까지 고칠 수 있습니다. 목록의 **Shipping** 칸에 보입니다.
-- 보내기 전: **Back to draft** · **Delete draft** · **Cancel transfer** · 보낸 뒤: **Recall from warehouse**
+- **More ▾** › **Add freight charge**(확정 뒤)는 운임을 도착한 물건의 원가에 얹습니다.
+- **Shipping details** 에 **Carrier**(운송사) · **Tracking (PRO) number**(운송장 번호) · **Expected arrival**(도착 예정일)을 적습니다. 받는 창고가 받을 때 봅니다. 창고가 트랜스퍼를 Finalize 할 때 넣을 수도 있습니다. 받기가 끝나기 전까지 고칠 수 있습니다. 목록의 **Shipping** 칸에 보입니다. 창고에 넘긴 뒤에는 앞 단추, 그 전에는 **More ▾** 에 있습니다.
+- 앞 단추는 초안에서 **Add line** · **Paste lines** · **Confirm**, 확정 뒤 **Release to WMS** 입니다. **More ▾** 선 아래: 보내기 전 **Back to draft** · **Delete draft** · **Cancel transfer** · 보낸 뒤 픽을 시작하기 전까지 **Recall from warehouse**
 
 <!-- SCREENSHOT: stock-transfers-1 · in transit 트랜스퍼와 Settle in transit -->
 
@@ -369,7 +369,7 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 
 <a id="stock-statuses"></a>
 ## 상태의 뜻
-<!-- screen: transfers.html · BUILD 2026-11-02 · tf combo v1 ; stock-adjustments.html · BUILD 2026-11-11 · adj nb v1a ; stock-moves.html · BUILD 2026-11-02 · sm pad v1 -->
+<!-- screen: transfers.html · BUILD 2026-11-21 · tf am v1 ; stock-adjustments.html · BUILD 2026-11-11 · adj nb v1a ; stock-moves.html · BUILD 2026-11-02 · sm pad v1 -->
 <!-- who: all -->
 
 **트랜스퍼**(오피스 화면)
@@ -398,4 +398,4 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 - [재고 찾기](#stock-availability)의 **↓ CSV** 는 필터에 맞는 제품을 모두 내려받습니다.
 - **Product Sheet** 는 반대 방향입니다: 엑셀에서 표로 붙여 넣습니다([Product Sheet](#stock-sheet)).
 
-<!-- rulings: 49, 50, 53, 83, 145, 176, 194, 200, 202, 204, 205, 206, 209, 210, 247, 257, 258, 885, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 567, 578, 629, 631, 632, 637, 638, 642, 644, 645, 646, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 735, 759, 762, 763, 899, 908, 1111, 1170, 1171, 1172, 1173, 1177, 1179, 1186, 1187, 1188, 1232 -->
+<!-- rulings: 49, 50, 53, 83, 145, 176, 194, 200, 202, 204, 205, 206, 209, 210, 247, 257, 258, 885, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 567, 578, 629, 631, 632, 637, 638, 642, 644, 645, 646, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 735, 759, 762, 763, 899, 908, 1111, 1170, 1171, 1172, 1173, 1177, 1179, 1186, 1187, 1188, 1232, 1514, 1759 -->

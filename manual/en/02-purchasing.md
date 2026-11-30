@@ -4,7 +4,7 @@
 
 <a id="purch-suppliers"></a>
 ## Find or add a supplier
-<!-- screen: suppliers.html · BUILD 2026-11-15 · sup v5 -->
+<!-- screen: suppliers.html · BUILD 2026-11-21 · sup dep v1 -->
 <!-- who: office -->
 
 **What it is**
@@ -44,7 +44,7 @@
 
 <a id="purch-reorder"></a>
 ## Decide what to order (Reorder Planner)
-<!-- screen: purchasing.html · BUILD 2026-11-15 · pur v4 -->
+<!-- screen: purchasing.html · BUILD 2026-11-16 · pur v5 -->
 <!-- who: office -->
 
 **What it is**
@@ -94,7 +94,7 @@ Everything comes from IMS — there is nothing to connect and no Google sign-in.
 
 <a id="purch-new-po"></a>
 ## Start a PO
-<!-- screen: po.html · BUILD 2026-11-01 · po sup v1 -->
+<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b -->
 <!-- who: office -->
 
 **What it is**
@@ -109,19 +109,24 @@ A purchase order (PO) is what we order from one supplier. It starts as a **Draft
    - **Paste lines** — one per row: SKU, quantity, price (optional). "Tab, comma or two spaces — any of them works." "A price you give is the unit price before the PO discount." Press **Check**, then **Add lines**.
    - A pasted line without a price gets the usual price (fixed, then latest). Without the `cost` key it gets 0 instead: "Without a price, a line gets 0 — fill the price in by hand (supplier costs need the cost permission)." The check shows such a line as "no link — price 0" when the product has no row for this supplier.
 5. Check the top: **Order date**, **Required by**, **Payment term**, **Ship to**, **Currency**, **Tax rule** and **Note** (internal).
-6. **Add a discount** adds a discount for the whole PO (**Name**, **Percent**).
+6. **More ▾** › **Add a discount** adds a discount for the whole PO: **Name**, **Kind** and the value. **Kind** is **Percent** or **Fixed amount**.
+   - **Percent** — "It applies to every goods line at once. Percent rows multiply with each other — 17% and 1% together come to 17.83%, not 18%."
+   - **Fixed amount** — "The amount comes off once, after any percent rows, and stays the same whatever arrives. Enter the figure printed by the supplier — in this document's currency." Type it to the cent (two decimals at most).
 
 **Good to know**
 - Each line shows **Supplier SKU**, **Qty**, **Unit price**, **Amount**, **Received** and **Remaining**. **✕** removes a line.
-- Several discounts are not added together — they apply one after the other.
+- Several discounts are not added together: the percent rows multiply, then a fixed amount comes off once.
+- If the discounts come to more than the goods, IMS saves them but says "The discounts now add up to more than the goods on this document. It was saved — check the amount."
 - A person with purchasing at **read** can look at POs but cannot save anything.
 
 **Watch out**
-- A draft can be deleted (**Delete**). "The number … is not given to another order — it stays empty."
+- A draft can be deleted (**More ▾** › **Delete**, under the line). "The number … is not given to another order — it stays empty."
+
+Purchasing screens have no **Print ▾** — the rest is in **More ▾** (see [Lists and details](00-getting-started.md#start-list-detail)).
 
 <a id="purch-confirm"></a>
 ## Confirm a PO and send it
-<!-- screen: po.html · BUILD 2026-11-01 · po sup v1 -->
+<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b -->
 <!-- who: office -->
 
 **What it is**
@@ -129,32 +134,33 @@ A purchase order (PO) is what we order from one supplier. It starts as a **Draft
 
 **How**
 1. On a draft, press **Confirm** and OK. The status becomes **Ordered** — "Confirmed — waiting for the supplier to send".
-2. Press **↓ PO CSV**. A spreadsheet downloads with the PO, supplier, order date, required date, currency and payment term, then each line: **Line**, **SKU**, **Supplier SKU**, **Barcode**, **Product**, **Qty**, **Unit price**, **Amount**, and the discounts and totals.
+2. Press **More ▾** › **↓ PO CSV**. A spreadsheet downloads with the PO, supplier, order date, required date, currency and payment term, then each line: **Line**, **SKU**, **Supplier SKU**, **Barcode**, **Product**, **Qty**, **Unit price**, **Amount**, and the discounts and totals.
 3. Attach the file to an email to the supplier and send it. IMS does not send the email.
 
 **Good to know**
-- **↓ PO CSV** appears once the PO is confirmed (not on a draft or a cancelled PO).
+- **↓ PO CSV** is in **More ▾** once the PO is confirmed (not on a draft or a cancelled PO).
+- On a confirmed PO the buttons at the front are **Create an invoice**, **Receive** and **Pay** (while something is owed). Changing lines after confirming — **Add a line**, **Paste lines**, **Add a discount** — is in **More ▾**.
 - The internal **Note** is not in the file.
 - In Excel, SKUs and barcodes open as text, exactly as they are.
 
 **Watch out**
-- If you change lines after sending, download **↓ PO CSV** again and send the new file.
+- If you change lines after sending, download **More ▾** › **↓ PO CSV** again and send the new file.
 
 <!-- SCREENSHOT: purch-confirm-1 · a confirmed PO with the Ordered status and the ↓ PO CSV button -->
 
 <a id="purch-invoice"></a>
 ## Record the supplier's invoice
-<!-- screen: invoices.html · BUILD 2026-11-26 · inv cred v2a ; po.html · BUILD 2026-10-25 · po csv v1 -->
+<!-- screen: invoices.html · BUILD 2026-11-26 · inv cred v2a ; po.html · BUILD 2026-11-24 · po amt v1b -->
 <!-- who: accounting, office -->
 
 **What it is**
 When the supplier's invoice arrives, you enter it against the PO. Confirming it puts the amount owed in the books — and **lets the warehouse receive the goods**.
 
 **How**
-1. Open the PO and press **Create an invoice**.
+1. Open the PO and press **Create an invoice** (at the front on a confirmed PO, in **More ▾** on a draft).
 2. Type the **Number** "as printed on the document" (for example 99001), the **Document date**, the **Due date** and the **Printed total** (leave it blank if not known yet). The **Due date** comes from the payment term (document date + the term's days). Change it only when the invoice gives another date — IMS keeps the date you type.
 3. For each line, **On this invoice** starts with what is **Left to bill**. Change it to what the invoice bills. Press **Check**, then **Create**.
-4. The invoice opens on **Purchase Invoices & Credits** as a draft. You can **Add a line**, **Add a discount** or **Add lines from a PO**.
+4. The invoice opens on **Purchase Invoices & Credits** as a draft. **Add a line** and **Add lines from a PO** are at the front. **More ▾** › **Add a discount** adds a **Percent** or **Fixed amount** discount, as on a PO (see [Start a PO](#purch-new-po)).
 5. Press **Confirm** and OK.
 
 **What Confirm does**
@@ -166,17 +172,36 @@ It also releases the order to the warehouse. Anything not billed moves to a new 
 **Printed total**
 If the **Printed total** is empty, or does not match our calculation, IMS says so first ("⚠ No printed total" or "⚠ The printed total does not match … difference …"). Check the lines, or press OK to confirm anyway.
 
+**Fixed-amount discounts from the PO**
+- **Create an invoice** copies the PO's fixed amount as it is, together with the percent rows.
+- It is copied once. If another invoice of the same PO (draft or confirmed) already has it, it is left out — "the amount discount was not copied — it is already on invoice … of this PO".
+- **Add lines from a PO** does not copy discounts. When that PO has a fixed amount, IMS says "this PO has an amount discount that was not copied — add it here by hand if the supplier printed it on this invoice".
+- When **Confirm** splits the rest off to a new order, that order gets the percent discounts only: "The amount discount stays on the original order — the split-off order got the percent discounts only … If the supplier will take it off a later delivery, move it there by hand."
+
 **Good to know**
-- **Reopen** takes a confirmed invoice back to draft. "Quantities that confirming split off go back onto their original order."
+- **More ▾** › **Reopen** (under the line) takes a confirmed invoice back to draft. "Quantities that confirming split off go back onto their original order."
 - When the payment term has an early-pay discount, a chip next to the due date shows it while it is open, for example "Pay by 2026-11-19 → save 142.71 · 10 days left". It turns orange at 3 days or less. The due date is separate: it is when the full amount is owed.
 - Confirm warns, but does not stop you, when "There is no due date and the payment term gives none — QuickBooks will use the document date as the due date." or "The due date differs from the payment term (document date + the term's net days). Check it is the date the money is owed — not the early-pay discount date."
-- **Cancel invoice…** cancels the invoice — it is not a way out of the screen. To leave, use the list. To change a confirmed invoice: **Reopen**, change it, **Confirm** again.
+- **More ▾** › **Cancel invoice…** (under the line) cancels the invoice — it is not a way out of the screen. To leave, use the list. To change a confirmed invoice: **Reopen**, change it, **Confirm** again.
 - Once the warehouse has received against the invoice, **Reopen** and **Cancel invoice…** are grey: "The warehouse has received against this invoice — correct it with a credit note" (see [Supplier credits](#purch-credits)).
+- On a confirmed invoice the buttons at the front are **Pay** (blue, while something is owed) and **Apply deposit…** (when the supplier has a deposit left — see [Supplier deposits](#purch-deposits)). **More ▾** holds **Create a credit note**, **Mark settled outside IMS…**, **Change due date…** and **Edit invoice details…**; under the line are **Reopen** and **Cancel invoice…**.
 - A line can be marked **billed here but settled elsewhere** — for example freight on the invoice that is paid separately.
 - **Tax by rule** — the invoice lines have no Tax column. Tax is worked out once per tax rule on that rule's subtotal after the discount, the way supplier invoices print it, and shown in one line under the header.
 - When the invoice goes to QuickBooks as a Bill, charge and other lines go to the accounts set in [QuickBooks matching — Supplier invoice lines](07-settings.md#set-qbo-supplier-lines), and lines settled elsewhere (not payable) are left out.
 - The warehouse side: [Receive a PO or a transfer](04-wms.md#wms-receiving).
 - **Qty diff** on a line: a difference settled at receiving shows grey — "settled at receiving (RCV-…, reason)" — and needs no credit. Only what is still open shows red; a short that should be credited shows "… credit due".
+
+**Change the due date of a confirmed invoice or charge**
+For when the supplier gives more time, or the due date is wrong. You need purchasing (write) — the QuickBooks key is not needed.
+1. Open the confirmed invoice or charge and press **More ▾** › **Change due date…**.
+2. Pick the **New due date** and type **Why** (required — for example "supplier extended the terms by email").
+3. Press **Change due date**.
+- "Only the due date changes — amounts, lines and tax stay as they are."
+- "If this document is already in QuickBooks, a job to change the bill's due date there is queued (Sales → QuickBooks → Send)." It is the row **Bill due date** on **Integrations ▾** › **QuickBooks** (see [QuickBooks](01-sales.md#sales-quickbooks)).
+- **Earlier changes** in the window lists the last 10 changes — date, old → new, who and why.
+- If someone changed the due date while the window was open, IMS refuses. Open the document again and repeat.
+- A credit note, a draft or a cancelled document has no **Change due date…**. On a draft, change the **Due date** as usual.
+- **Change due date…** changes only the due date. **Edit invoice details…** (below) also changes the number, document date and note, is for invoices only, and needs the QuickBooks key as well.
 
 **Edit the details of a confirmed invoice**
 For a confirmed supplier invoice whose number or date was typed wrong — for example the number we typed at receiving, before the supplier's real invoice arrived.
@@ -184,7 +209,7 @@ For a confirmed supplier invoice whose number or date was typed wrong — for ex
 2. Change the **Invoice number**, **Document date**, **Due date** or **Note**. Leave **Due date** empty to work it out from the payment term.
 3. Type **Why** (required) and press **Check**. Read what will change, then **Save**.
 - "Only the number, document date, due date and note change — amounts, lines, exchange rate and cost stay as they are."
-- "The number and date can be changed only until the bill goes to QuickBooks; after that only the due date and note." A due date changed after the bill went to QuickBooks waits as a job to **Send** in QuickBooks.
+- "The number and date can be changed only until the bill goes to QuickBooks; after that only the due date and note." A due date changed after the bill went to QuickBooks waits as a **Bill due date** row to **Send** on the QuickBooks screen.
 - **Earlier changes** under the form lists the last 10 changes — who, when and why.
 - Credit notes, charges and drafts do not have this window — a draft is edited as usual.
 
@@ -192,7 +217,7 @@ For a confirmed supplier invoice whose number or date was typed wrong — for ex
 
 <a id="purch-documents"></a>
 ## Upload the supplier's documents
-<!-- screen: po.html · BUILD 2026-11-01 · po sup v1 ; charges.html · BUILD 2026-11-09 · chg kind v1 ; ims-podocs.js · BUILD 2026-10-24 · podocs v1 -->
+<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; charges.html · BUILD 2026-11-23 · chg due v1 ; ims-podocs.js · BUILD 2026-10-24 · podocs v1 -->
 <!-- who: office, accounting -->
 
 **What it is**
@@ -213,14 +238,14 @@ At the bottom of a PO and of a charge there is a **Documents** section. Keep the
 
 <a id="purch-charges"></a>
 ## Freight, duty and other charges
-<!-- screen: charges.html · BUILD 2026-11-09 · chg kind v1 -->
+<!-- screen: charges.html · BUILD 2026-11-23 · chg due v1 -->
 <!-- who: accounting, office -->
 
 **What it is**
 A charge is a bill from someone other than the supplier — freight, duty, brokerage. One container can hold goods for several POs, so one charge is shared across several POs. The charge's amount before tax goes onto the cost of those goods.
 
 **How**
-1. On a PO press **Add a charge**, or on **Purchasing ▾** › **Charges** press **New charge**.
+1. On a PO press **More ▾** › **Add a charge**, or on **Purchasing ▾** › **Charges** press **New charge**.
 2. Fill in **Kind** (**Freight**, **Duty**, **Brokerage**, **Other**), **Billed by**, **Number**, **Charge date**, **Due date**, **Currency**, **Before tax**, **Tax** and **Tax rule**.
 3. **Add a purchase order** for every PO the charge covers. Type each PO's share, or press **Spread by amount** to divide the whole total in proportion to the orders.
 4. For a charge in another currency, type the exchange rate (CAD per …).
@@ -232,10 +257,12 @@ A charge is a bill from someone other than the supplier — freight, duty, broke
 - A share is fixed when you write it. If a PO changes later, its share does not move by itself.
 - For one CBSA bill choose **Kind** **Duty**. The amounts then read **Duty (before tax)** — the duty — and **GST on import** — the GST exactly as the bill shows it.
 - A CBSA bill with GST only: **Duty (before tax)** 0 and the GST as on the bill. "Duty (before tax) is required — type 0 if the bill has no duty."
+- On a draft, IMS notes in amber what is still to do: "No purchase order is on this charge yet — press Add a purchase order" or "Part of the amount before tax is not split onto a purchase order yet".
+- On a confirmed charge the buttons at the front are **Pay** and **Apply deposit…**. **More ▾** holds **Mark settled outside IMS…** and **Change due date…** (see [Change the due date](#purch-invoice)); under the line are **Reopen** and **Cancel**.
 - **Kind** can be changed on a draft charge only — pick it in the detail. Otherwise IMS says "Kind can only be changed on a draft charge — Reopen it, change Kind, then confirm again", "This charge is cancelled — Restore it first, then change Kind", or, once its cost is on stock, "Kind cannot be changed; to correct it, enter an offsetting charge".
 
 **Watch out**
-- Confirm is refused until the shares add up to the charge.
+- **Confirm** stays grey until the shares add up to the charge — "The split has to add up to the total first".
 - Confirm needs at least one purchase order — even a duty bill of 0 must be added to the PO it belongs to.
 - **Spread by amount** overwrites every share, "including ones you typed".
 
@@ -285,7 +312,7 @@ A charge is a bill from someone other than the supplier — freight, duty, broke
 A supplier credit note lowers what we owe — for goods that did not come or a price that was wrong.
 
 **How**
-1. Open the supplier's invoice and press **Create a credit note**. The window shows a preview at once — nothing is saved yet. "Lines start at what is still owed as not received."
+1. Open the supplier's invoice and press **More ▾** › **Create a credit note**. The window shows a preview at once — nothing is saved yet. "Lines start at what is still owed as not received."
 2. Lines settled at receiving with no credit, still coming, not received yet, or already credited are listed grey with the reason, and left out.
 3. If nothing is left, it says so in large letters: **Nothing to credit — settled at receiving** or **Nothing to credit yet**. Close the window — or, for a price difference, create the draft and add the line yourself.
 4. Set the **Credit date** and, if you know it, the **Printed total**. The **Number** is "assigned when created". Press **Create draft**.
@@ -297,6 +324,7 @@ A supplier credit note lowers what we owe — for goods that did not come or a p
 - A confirmed credit can change the cost of the stock. IMS says how much ("Stock cost changed on … lines"), and what waits for the goods to arrive.
 - A credit note cannot be deleted. Cancel it instead (see [Cancel, restore or delete](#purch-undo)).
 - The filter **Credit due only** shows credits not used up yet.
+- A credit note takes **Percent** discounts only — **Fixed amount** is not offered.
 - Another draft credit on the same invoice is not taken into account — a second **Create draft** starts with the same lines. Open the draft you already have instead. Only one of them can be confirmed.
 - A **Price difference** credit is allowed on a line settled at receiving.
 - A cancelled credit keeps its number; the next one gets "-2".
@@ -304,7 +332,7 @@ A supplier credit note lowers what we owe — for goods that did not come or a p
 
 <a id="purch-payments"></a>
 ## Pay suppliers
-<!-- screen: payments.html · BUILD 2026-11-09 · pay rate v1 ; invoices.html · BUILD 2026-11-21 · inv out v1 ; charges.html · BUILD 2026-11-21 · chg out v1 -->
+<!-- screen: payments.html · BUILD 2026-11-09 · pay rate v1 ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 -->
 <!-- who: accounting -->
 
 **What it is**
@@ -334,7 +362,7 @@ A supplier credit note lowers what we owe — for goods that did not come or a p
 Some of a supplier invoice or charge may already be settled in QuickBooks by hand — for example from a deposit, with a journal entry. Record that amount here so the balance in IMS is right. It is not a payment in IMS, and "Nothing is sent to QuickBooks." A deposit recorded in IMS is used with **Apply deposit** instead — see [Supplier deposits](#purch-deposits).
 - Who: only someone with the QuickBooks key (write) can add or void a record — "Only someone with the QuickBooks key can add or void these." Everyone who can open the document sees the records.
 - When: the invoice or charge is confirmed and has a balance. A credit note cannot be marked.
-1. Open the invoice or charge and press **Mark settled outside IMS…**. "Balance now … Up to that amount can be marked."
+1. Open the invoice or charge and press **More ▾** › **Mark settled outside IMS…**. "Balance now … Up to that amount can be marked."
 2. Fill **Amount**, **Settled date** (not in the future), **QuickBooks JE #** and **Note** (what it settles, for example the deposit) — all are required.
 3. Press **Check**. IMS shows the balance before and after. If "This JE # is already on another record of this document — check it is not entered twice." appears, make sure it is not a double entry (it is not blocked — one entry may be split).
 4. Press **Save**. The amount shows as **Settled outside** on the document and under **Settled outside IMS** in a list of records. The lists show it in the **Outside** column. Pay the rest in IMS as usual.
@@ -345,7 +373,7 @@ Some of a supplier invoice or charge may already be settled in QuickBooks by han
 
 <a id="purch-deposits"></a>
 ## Supplier deposits
-<!-- screen: suppliers.html · BUILD 2026-11-21 · sup dep v1 ; invoices.html · BUILD 2026-11-21 · inv dep v1 ; charges.html · BUILD 2026-11-21 · chg dep v1 ; qbo-send.html · BUILD 2026-11-21 · qs dep v1 -->
+<!-- screen: suppliers.html · BUILD 2026-11-21 · sup dep v1 ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 ; qbo-send.html · BUILD 2026-11-23 · qs due v1a -->
 <!-- who: accounting -->
 
 **What it is**
@@ -384,7 +412,7 @@ The PO is "A marker only — it does not move money." Leave it empty when the PO
 |---|---|
 | We paid a deposit, and it is not in QuickBooks yet | **+ Record deposit** with **IMS sends it to QuickBooks** → send it → **Apply deposit…** when the bill comes |
 | We paid a deposit, and it is already in QuickBooks (entered there before) | **+ Record deposit** with **Already in QuickBooks — do not send** and its **QuickBooks ref** → **Apply deposit…** when the bill comes (IMS still sends the offset) |
-| The deposit was already offset against this bill in QuickBooks by a journal entry | Do not record or apply the deposit. Use **Mark settled outside IMS…** with the JE # (see [Pay suppliers](#purch-payments)) — nothing is sent |
+| The deposit was already offset against this bill in QuickBooks by a journal entry | Do not record or apply the deposit. Use **More ▾** › **Mark settled outside IMS…** with the JE # (see [Pay suppliers](#purch-payments)) — nothing is sent |
 
 "If this deposit was already offset in QuickBooks by a journal entry, close here and use Settled outside IMS instead — otherwise it is offset twice."
 
@@ -425,13 +453,13 @@ A USD invoice carries two rates that are not the same, and that is normal.
 
 <a id="purch-undo"></a>
 ## Cancel, restore or delete
-<!-- screen: po.html · BUILD 2026-11-01 · po sup v1 ; invoices.html · BUILD 2026-11-11 · inv tax v4 ; charges.html · BUILD 2026-11-09 · chg kind v1 -->
+<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 -->
 <!-- who: office -->
 
 **Purchase orders**
-- **Cancel PO**: "It stays on the list with a cancelled tag and its lines are kept. You can restore it later."
-- **Restore**: "It goes back to the state it was in before it was cancelled."
-- **Delete** — only a PO that was never confirmed: "The order and its lines disappear for good."
+- **More ▾** › **Cancel PO** (under the line): "It stays on the list with a cancelled tag and its lines are kept. You can restore it later."
+- **Restore** (at the front on a cancelled PO): "It goes back to the state it was in before it was cancelled."
+- **More ▾** › **Delete** (under the line) — only a PO that was never confirmed: "The order and its lines disappear for good."
 
 **When IMS says no**
 
@@ -445,8 +473,9 @@ A USD invoice carries two rates that are not the same, and that is normal.
 | has … split document(s) pointing at it | Deal with the split order first. |
 
 **Invoices, credits and charges**
-- **Cancel**: "It stays on the list with a cancelled tag and drops out of the money." **Restore** brings it back.
-- **Delete** — an invoice never confirmed: "The number becomes free for this supplier again." A credit note cannot be deleted.
+- **Cancel** — **More ▾** › **Cancel invoice…** or **Cancel credit note…** (on a charge, **Cancel**), under the line: "It stays on the list with a cancelled tag and drops out of the money." **Restore** at the front brings it back.
+- **Reopen** (**More ▾**, under the line) takes a confirmed invoice or charge back to draft.
+- **Delete** (**More ▾**, under the line) — an invoice never confirmed: "The number becomes free for this supplier again." A credit note cannot be deleted.
 - After the warehouse has received against an invoice, it cannot be reopened or cancelled — use a credit note.
 - **Restore** of a cancelled credit note is refused when one of its **Not received** lines is on a line that was settled at receiving with no credit (**Substituted** or **We counted it wrong**), or when going back to confirmed would credit more than is still missing — for example because another credit covered it meanwhile. IMS names the credit, the line and the receipt.
 - A draft charge, PO or invoice that has a document (PDF) added cannot be deleted for now, even after you remove the document — **Cancel** it instead. A cancelled charge's number cannot be used again for the same biller.
@@ -456,7 +485,7 @@ A USD invoice carries two rates that are not the same, and that is normal.
 
 <a id="purch-statuses"></a>
 ## What each status means
-<!-- screen: po.html · BUILD 2026-11-01 · po sup v1 ; invoices.html · BUILD 2026-10-22 · inv printed v2 ; charges.html · BUILD 2026-10-24 · chg docs v1 -->
+<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; invoices.html · BUILD 2026-11-26 · inv cred v2a ; charges.html · BUILD 2026-11-23 · chg due v1 -->
 <!-- who: all -->
 
 **Purchase orders**
@@ -476,15 +505,15 @@ A USD invoice carries two rates that are not the same, and that is normal.
 
 **Invoices, credits, charges and receipts**
 **Draft** · **Confirmed** · **Cancelled**.
-Filters: invoices — **Invoices**, **Credits**, **Unpaid only**, **Credit due only** · charges — **All kinds**, **Not fully allocated**.
+Filters: invoices — **Invoices**, **Credits**, **Unpaid only**, **Credit due only** · charges — **All kinds**, **Unpaid only**, **Not fully allocated**.
 
 <a id="purch-csv"></a>
 ## CSV downloads
-<!-- screen: po.html · BUILD 2026-11-01 · po sup v1 ; purchasing.html · BUILD 2026-10-26 · pur v1d -->
+<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; purchasing.html · BUILD 2026-11-16 · pur v5 -->
 <!-- who: office, accounting -->
 
-- **↓ PO CSV** on a confirmed PO — the file you send to the supplier (see [Confirm a PO and send it](#purch-confirm)).
+- **More ▾** › **↓ PO CSV** on a confirmed PO — the file you send to the supplier (see [Confirm a PO and send it](#purch-confirm)).
 - On **Reorder Planner**: **↓ CSV** (the order list or all products, for one supplier or all), **↓ Dead Stock CSV** and **↓ Forecast CSV**.
 - SKUs and barcodes open in Excel as text.
 
-<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273 -->
+<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760 -->

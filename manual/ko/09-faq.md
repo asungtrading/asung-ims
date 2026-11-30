@@ -82,11 +82,11 @@ sales 가 만든 고객은 기본 조건으로 시작하고, 매니저가 확인
 ### 공급처 결제를 되돌리려면?
 결제에는 취소 상태가 없습니다. **Delete** 가 "the only way to undo one"(되돌리는 유일한 길)이고, 갚았던 것은 다시 갚을 것이 됩니다([공급처 결제](02-purchasing.md#purch-payments)).
 
-### charge 의 Confirm 이 왜 거절되나요?
-몫을 다 더한 값이 charge 와 같아질 때까지 Confirm 이 거절됩니다([운임 · 관세 · 그 밖의 비용](02-purchasing.md#purch-charges)).
+### charge 의 Confirm 이 왜 흐려져 있나요?
+몫을 다 더한 값이 charge 와 같아질 때까지 **Confirm** 이 회색입니다 — "The split has to add up to the total first"([운임 · 관세 · 그 밖의 비용](02-purchasing.md#purch-charges)).
 
 ### PO 를 보낸 뒤 라인을 바꿨어요.
-**↓ PO CSV** 를 다시 내려받아 새 파일을 보냅니다([PO 확정하고 보내기](02-purchasing.md#purch-confirm)).
+**More ▾** › **↓ PO CSV** 를 다시 내려받아 새 파일을 보냅니다([PO 확정하고 보내기](02-purchasing.md#purch-confirm)).
 
 ### 초안 PO 를 지웠어요. 번호를 다시 쓰나요?
 아니요 — "The number … is not given to another order — it stays empty."(번호는 다른 오더에 주지 않고 비워 둔다)([PO 시작하기](02-purchasing.md#purch-new-po)).
@@ -118,7 +118,7 @@ B급 재고는 **On hand** · **Available** 에서 빠지고 POS 에서만 팝�
 다른 패밀리에 넣은 SKU 는 옛 패밀리에서 빠집니다 — 먼저 확인을 묻습니다([패밀리](03-inventory.md#stock-families)).
 
 ### 트랜스퍼가 보낸 것보다 덜 왔어요.
-Stock adjustments 권한이 있는 사람이 **Settle in transit** 를 누르고 **Lost** 나 **Returned to sender** 를 고릅니다([창고 간 트랜스퍼](03-inventory.md#stock-transfers)).
+Stock adjustments 권한이 있는 사람이 **More ▾** › **Settle in transit** 를 누르고 **Lost** 나 **Returned to sender** 를 고릅니다([창고 간 트랜스퍼](03-inventory.md#stock-transfers)).
 
 ### "Sold without stock" 은 무엇인가요?
 장부보다 많이 나간 판매 — 물건은 있었고 숫자가 틀렸습니다. 선반을 세고 재고를 고친 뒤 매니저가 확인 표시를 합니다([Sold without stock(재고 없이 나감)](06-action-centre.md#action-sold-short)).

@@ -963,7 +963,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-quickbooks"></a>
 ## QuickBooks — 인보이스 · 크레딧 노트 보내기
-<!-- screen: qbo-send.html · BUILD 2026-11-09 · qs sup v2 ; 2026-11-10 · qs v4 hide ; 2026-11-21 · qs dep v1 -->
+<!-- screen: qbo-send.html · BUILD 2026-11-23 · qs due v1a -->
 <!-- who: accounting -->
 
 **무엇인가**
@@ -996,7 +996,8 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 - **Carried-over money (before the cut-over)** 는 손님이 넘어오기 전에 낸 돈을 IMS 가 새 인보이스에 붙인 줄입니다(아래).
 
 **공급처 Bill · 크레딧 · 결제**
-- 종류 **Supplier bills and credits**(공급처 Bill · 크레딧 — 줄 **Supplier** · **Supplier bill** · **Supplier credit** · **Delete bill by hand**)와 **Supplier payments**(공급처 결제 — 줄 **Supplier payment** · **Void supplier payment**)에 IMS 가 공급처 쪽으로 보낼 것이 있습니다. 어느 것도 저절로 나가지 않습니다 — **Preview** 뒤 **Send** 를 누릅니다.
+- 종류 **Supplier bills and credits**(공급처 Bill · 크레딧 — 줄 **Supplier** · **Supplier bill** · **Supplier credit** · **Delete bill by hand** · **Bill due date**)와 **Supplier payments**(공급처 결제 — 줄 **Supplier payment** · **Void supplier payment**)에 IMS 가 공급처 쪽으로 보낼 것이 있습니다. 어느 것도 저절로 나가지 않습니다 — **Preview** 뒤 **Send** 를 누릅니다.
+- **Bill due date**: 이미 QuickBooks 에 간 공급처 인보이스나 비용의 기한을 IMS 에서 바꾸면 생깁니다([지급 기한 바꾸기](02-purchasing.md#purch-invoice)). **Preview** 는 "Change the due date only."(기한만 바꾼다) — "No amount, line or tax is sent."(금액 · 줄 · 세금은 보내지 않는다) **Send** 를 누릅니다. "if QuickBooks then reports a different total, line count or tax, the job is marked to check that bill in QuickBooks."(그 뒤 QuickBooks 가 다른 합계 · 줄 수 · 세금을 알리면 그 Bill 을 QuickBooks 에서 확인하라고 표시된다)
 - 공급처 결제 **Preview** 는 공급처 · 결제 방식 · 돈이 나간 계좌 · 수표 인쇄 여부 · A/P 계정 · 금액 · 환율 · 갚는 Bill 을 보입니다. QuickBooks 계좌 · 공급처 · A/P 는 QuickBooks 번호(#)로 보입니다.
 - USD 공급처 결제는 환율이 먼저 있어야 합니다(CAD per 1 USD — 그 돈을 산 날의 MTFX 환율). **Purchasing ▾** › **Supplier Payments** 의 그 결제에 적으면([공급처 결제](02-purchasing.md#purch-payments)) 줄이 다시 나갈 수 있게 됩니다. Bill 의 환율을 베끼지 않습니다: Bill 은 인보이스 환율 그대로이고 차이는 QuickBooks 가 환차손익으로 적습니다.
 - 조기 결제 할인이 있는 결제는 **Send** 한 번으로 나갑니다: 할인이 먼저 QuickBooks 에 공급처 크레딧(줄 **Early-pay discount credit**)으로 만들어지고 같은 결제에 붙습니다. 결제 **Preview** 에는 **discount credit** 줄("created first, in the same send" · 같은 보내기에서 먼저 만들어짐)과 합계 **Bills** · **Early-pay discount** · **Paid** 가 보입니다.
