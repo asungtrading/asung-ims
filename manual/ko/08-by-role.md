@@ -146,7 +146,8 @@
 - 판매 인보이스 찾기 → [판매 인보이스](01-sales.md#sales-invoices)
 - 고객 결제 · 선수금 넣기 → [고객 결제와 선수금](01-sales.md#sales-payments)
 - 크레딧 노트 (발행은 매니저 이상) → [크레딧 노트](01-sales.md#sales-credits)
-- 그날 계산대 결제 맞춰 보기 → [상태의 뜻](05-pos.md#pos-statuses)
+- 그날 대사 — 매출 · 받은 돈 · TD 카드 단말기 파일 → [일일 대사](12-reconciliation.md#recon-start)
+- 카드 단말기 파일 짝 맞추기(카드 환불 포함) → [카드 단말기 — 짝 맞추기](12-reconciliation.md#recon-td-match)
 - 판매 CSV 내려받기 → [CSV 내려받기](01-sales.md#sales-csv)
 
 ### 구매
@@ -174,7 +175,7 @@
 ### 운임
 - Freightcom 쉽먼트와 청구 금액 보기 → [Freightcom — 쉽먼트 보드](01-sales.md#sales-freightcom)
 
-**권한**: `sales` · `purchasing` 권한, QuickBooks 권한(`qbo`)([역할과 권한](00-getting-started.md#start-roles-keys))
+**권한**: `sales` · `purchasing` 권한, QuickBooks 권한(`qbo`), 일일 대사 권한(`recon`)([역할과 권한](00-getting-started.md#start-roles-keys))
 
 <a id="role-warehouse"></a>
 ## 창고
@@ -262,6 +263,7 @@
 - 딜 · 오더 할인 만들기 → [할인 규칙과 딜](07-settings.md#set-deals)
 - 쿠폰 발행 · 무효 → [쿠폰](07-settings.md#set-coupons)
 - Shopify 가게 연결 확인 · 제품 잇기 · 보내기 → [Shopify 가게](07-settings.md#set-shopify)
+- Daily Reconciliation 에서 하루 마감 — `recon` 권한을 켜야 합니다(매니저도) → [일일 대사](12-reconciliation.md#recon-start)
 
 **권한**: 매니저 이상 역할과 영역마다 권한([역할과 권한](00-getting-started.md#start-roles-keys))
 
@@ -285,4 +287,4 @@ admin 은 매니저의 일도 합니다 — [매니저](#role-manager)를 봅니
 
 **권한**: admin 역할([역할과 권한](00-getting-started.md#start-roles-keys))
 
-<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763 -->
+<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733 -->

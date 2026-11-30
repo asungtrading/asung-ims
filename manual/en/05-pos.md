@@ -259,6 +259,6 @@ The sale number at the top shows its status, for example "SO-99001 · draft".
 On **Sales Orders** a POS sale has the tag **POS**. The badges are the same as for other orders — see [What each status means](01-sales.md#sales-statuses).
 
 **Closing the day**
-Counting the cash and closing the card terminal happen outside IMS. To check the day's payments: on **Sales ▾** › **Customer Payments**, choose the method (**All methods** lists them), set both dates to the day, and press **↓ CSV** (see [Customer payments and deposits](01-sales.md#sales-payments)).
+Count the cash and close the card terminal as usual. Then the day is checked on **Sales ▾** › **Daily Reconciliation**: the day's payments by method and branch, the TD card terminal file matched line by line, and the day marked reconciled (see [Daily Reconciliation](12-reconciliation.md#recon-start)). That screen needs the `recon` key. Without it, check the day's payments on **Sales ▾** › **Customer Payments**: choose the method (**All methods** lists them), set both dates to the day, and press **↓ CSV** (see [Customer payments and deposits](01-sales.md#sales-payments)).
 
-<!-- rulings: 159, 225, 283, 546, 547, 629, 886, 633, 634, 635, 640, 644, 647, 648, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 736, 737, 769, 773, 1172, 1174, 1175, 863, 865, 866 -->
+<!-- rulings: 159, 225, 283, 546, 547, 629, 886, 633, 634, 635, 640, 644, 647, 648, 709, 713, 714, 715, 719, 720, 723, 725, 732, 735, 736, 737, 769, 773, 1172, 1174, 1175, 863, 865, 866, 1597, 1598, 1733 -->

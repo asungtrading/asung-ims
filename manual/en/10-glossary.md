@@ -67,10 +67,13 @@ Words are written as the screens show them. Where two screens use different word
 | reprice | Prices may be out of date — open the order and press Reprice. | [Discounts, deals and surcharges](01-sales.md#sales-discounts-deals) |
 | Reserved | The whole line is reserved. | [Confirm an order](01-sales.md#sales-confirm) |
 | Service | A service billed on its own, with no goods. | [Start a new sales order](01-sales.md#sales-new-order) |
+| Reconciled · changed since | A day checked and marked on Daily Reconciliation; "changed since" means its numbers moved after that. | [Mark the day reconciled](12-reconciliation.md#recon-close) |
 | Set parent | Makes this customer a store of a head office. | [Find or add a customer](01-sales.md#sales-customers) |
 | Ship & invoice | Ships the finalized order and issues the invoice. | [Ship & invoice](01-sales.md#sales-ship-invoice) |
 | Shopify | A web order. | [Web orders](01-sales.md#sales-web-orders) |
 | split | The order was split off another one. | [What each status means](01-sales.md#sales-statuses) |
+| TD file | The card terminal's settled transactions, exported from TD and uploaded on Daily Reconciliation. | [Card terminal — upload the TD files](12-reconciliation.md#recon-td-upload) |
+| Things to check | Payments on Daily Reconciliation that may be wrong: possible duplicates, unusual accounts, card brands, QuickBooks. | [Money received tab](12-reconciliation.md#recon-money) |
 | unpaid · partly paid · paid · overdue Nd | Tags that show how much of the order is paid. | [Customer payments and deposits](01-sales.md#sales-payments) |
 | Waiting for pickup | Pickup orders not collected yet. | [Pickup orders and tracking](01-sales.md#sales-pickup) |
 | Working (badge) / With warehouse (filter) | The warehouse is picking or packing. | [What each status means](01-sales.md#sales-statuses) |
@@ -210,4 +213,4 @@ Words are written as the screens show them. Where two screens use different word
 | Surcharge group | A charge per unit on certain products, such as a tariff. | [Surcharge groups](07-settings.md#set-surcharge) |
 | Use this version | Makes a layout version the one that prints. | [Documents](07-settings.md#set-documents) |
 
-<!-- rulings: 709, 713, 714, 715, 718, 720, 721, 723, 724, 725, 732, 739, 740, 742, 1173, 1176 -->
+<!-- rulings: 709, 713, 714, 715, 718, 720, 721, 723, 724, 725, 732, 739, 740, 742, 1173, 1176, 1594, 1605, 1615, 1733 -->

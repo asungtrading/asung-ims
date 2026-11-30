@@ -278,10 +278,11 @@ The keys, with the words the **Staff** screen shows:
 | `qbo` | QuickBooks — matching, list refresh, send queue (see [QuickBooks matching](07-settings.md#set-qbo-matching)) |
 | `claude` | Claude connector — ask Claude about orders, stock, customers, POs and backorders (read only) |
 | `analytics` | Analytics — company-wide sales, GP and trends (read only · see [Analytics](11-calendar-analytics.md#an-start)) |
+| `recon` | Daily Reconciliation — the day's sales, money received and the TD card terminal file; with write, also upload TD files, match lines and mark days reconciled (see [Daily Reconciliation](12-reconciliation.md#recon-start)) |
 
 Some keys are for managers and above only: `shopify`, `wms_manage`, `wms_receiving_confirm`, `stock_adjust`. The `doc_template` key (document layouts) is for supervisors and admins. Several keys are off for everyone until a manager switches them on for a person.
 - Supervisors and admins always have `freight_booking`. Everyone else gets it person by person.
-- `qbo`, `claude` and `analytics` are switched on person by person — for admins and supervisors too.
+- `qbo`, `claude`, `analytics` and `recon` are switched on person by person — for admins and supervisors too.
 - A key used in both modes, such as `freight_booking`, shows under **WMS** and under **IMS** on the **Staff** screen. It is the same key.
 
 **Examples**
@@ -351,7 +352,6 @@ The tags tell us exactly which version you were using. A problem report with the
 2. Press **English** or **한국어**. IMS remembers your choice.
 3. Pick a chapter and a section from the list on the left, or type in **Find a section**.
 - On WMS screens, open **☰ Menu** and press **Manual** at the end.
-- A **?** button on each screen is coming soon. It will open the section for that screen directly.
 
 **In this manual**
 Each chapter covers one area. The chapters and their sections are in the list on the left.
@@ -371,4 +371,4 @@ This manual describes how IMS works. If IMS does something different from what t
 - A screenshot of **System Check** (see [System Check](07-settings.md#set-system-check)).
 - What you pressed, what you expected, and what happened instead.
 
-<!-- rulings: 149, 153, 158, 160, 163, 169, 242, 567, 578, 709, 710, 712, 713, 714, 715, 725, 731, 759, 760, 761, 762, 763, 765, 859, 945, 1137, 1274, 1275, 1277, 1281, 1283, 1287, 1292, 1304 -->
+<!-- rulings: 149, 153, 158, 160, 163, 169, 242, 567, 578, 709, 710, 712, 713, 714, 715, 725, 731, 759, 760, 761, 762, 763, 765, 859, 945, 1137, 1274, 1275, 1277, 1281, 1283, 1287, 1292, 1304, 1597, 1598, 1599, 1733 -->

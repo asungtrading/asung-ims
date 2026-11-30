@@ -61,3 +61,4 @@ The pre-commit hook (`scripts/hooks/pre-commit`) also runs it on the staged copy
 | 9 | FAQ | [en/09-faq.md](en/09-faq.md) | [ko/09-faq.md](ko/09-faq.md) |
 | 10 | Glossary | [en/10-glossary.md](en/10-glossary.md) | [ko/10-glossary.md](ko/10-glossary.md) |
 | 11 | Calendar and Analytics | [en/11-calendar-analytics.md](en/11-calendar-analytics.md) | [ko/11-calendar-analytics.md](ko/11-calendar-analytics.md) |
+| 12 | Daily Reconciliation | [en/12-reconciliation.md](en/12-reconciliation.md) | [ko/12-reconciliation.md](ko/12-reconciliation.md) |

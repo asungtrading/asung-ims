@@ -68,6 +68,12 @@ charge 로는 안 됩니다 — "A charge cannot be negative — money back is a
 ### 새 고객이 왜 Action Centre 에 뜨나요?
 sales 가 만든 고객은 기본 조건으로 시작하고, 매니저가 확인합니다([New customers to review(확인할 새 고객)](06-action-centre.md#action-new-customers)).
 
+### 카드 환불이 "IMS card payments and refunds with no TD line" 에 있어요. 왜요?
+카드 · 데빗 환불은 지점 · 카드 끝 4 자리 · 금액으로 TD 의 Return 줄과 짝이 됩니다 — 같은 날, 아니면 앞뒤 3 일 안. IMS 에서 그 환불의 Reference 를 확인합니다. 맞으면 손으로 짝 짓습니다: 환불과 TD Return 을 체크하고 **Match selected** 를 누릅니다. 현금이나 e-Transfer 로 돌려준 환불은 TD 파일에 없고 짝 대상도 아닙니다([카드 단말기 — 짝 맞추기](12-reconciliation.md#recon-td-match)).
+
+### 완료한 날에 "changed since" 가 떠요. 어떻게 하나요?
+완료 표시 뒤에 무엇인가 바뀌었습니다 — 결제가 더해졌거나 · 정정 · Void 됐거나 · 새 짝이 생겼습니다. 날을 열어 **When reconciled** / **Now** 표를 봅니다. 새 숫자가 맞으면 **Reopen…** 을 누르고 까닭을 적은 뒤 **Mark as reconciled** 를 다시 누릅니다([대사 완료 표시](12-reconciliation.md#recon-close)).
+
 <a id="faq-purchasing"></a>
 ## 구매
 <!-- screen: none -->
@@ -179,7 +185,7 @@ Finish 뒤에는 POS 에서 판매를 바꿀 수 없습니다. 반품은 크레�
 **Parked and open at this store** 에 있습니다. 그날 끝내지 못한 것은 Action Centre 에도 나옵니다([판매를 잠시 두고 다시 잡기](05-pos.md#pos-park) · [POS not finished(끝내지 않은 POS)](06-action-centre.md#action-pos)).
 
 ### 계산대 하루 마감은?
-현금 세기와 카드 단말기 마감은 IMS 밖에서 합니다. 그날 결제는 **Customer Payments** 와 **↓ CSV** 로 맞춰 봅니다([상태의 뜻](05-pos.md#pos-statuses)).
+현금 세기와 카드 단말기 마감은 평소대로 합니다. 그다음 **Daily Reconciliation** 에서 그날을 맞춰 봅니다 — 결제 · TD 카드 단말기 파일 · 대사 완료 표시([하루 열기](12-reconciliation.md#recon-start) · [카드 단말기 — 짝 맞추기](12-reconciliation.md#recon-td-match)). `recon` 권한이 없으면 **Customer Payments** 와 **↓ CSV** 로 맞춰 봅니다([상태의 뜻](05-pos.md#pos-statuses)).
 
 <a id="faq-settings"></a>
 ## 설정
@@ -232,4 +238,4 @@ Void 하고 새로 발행합니다([쿠폰](07-settings.md#set-coupons)).
 - 2025 년 11 월 이전 판매는 옛 시스템에서 옵니다: 문서 날짜로 세고, 모든 줄을 제품 줄로 세고, 고객을 잇지 못한 오더는 **(no customer)** 로 묶입니다. 옛 보고서에 제품 없이 남은 판매 줄은 **Product not recorded (old system)** 로 묶입니다 — 매출과 원가는 정확하고, 제품 · 브랜드는 모릅니다.
 - 매출 이익(GP)에는 원가가 필요합니다. 원가는 2022 년 2 월부터 모든 판매에 끊김 없이 있습니다. 원가를 모르는 판매 줄은 이익에서 빠집니다 — Claude 의 답에 시기마다 원가가 어디서 왔는지가 함께 나옵니다.
 
-<!-- rulings: 1308, 1311, 1321, 42, 709, 713, 714, 715, 719, 723, 725, 732, 736, 737, 739, 740, 742, 1064, 1105, 1109, 1259 -->
+<!-- rulings: 1308, 1311, 1321, 42, 709, 713, 714, 715, 719, 723, 725, 732, 736, 737, 739, 740, 742, 1064, 1105, 1109, 1259, 1596, 1615, 1733, 1734, 1735 -->

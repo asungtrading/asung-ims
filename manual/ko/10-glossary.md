@@ -67,10 +67,13 @@
 | reprice | 가격이 낡았을 수 있다 — 오더를 열고 Reprice. | [할인 · 딜 · 추가 요금](01-sales.md#sales-discounts-deals) |
 | Reserved | 라인 전체가 확보됨. | [오더 확정](01-sales.md#sales-confirm) |
 | Service | 물건 없이 따로 청구하는 서비스. | [새 판매 오더](01-sales.md#sales-new-order) |
+| Reconciled · changed since | Daily Reconciliation 에서 확인하고 완료 표시한 날. "changed since" 는 그 뒤 숫자가 바뀌었다는 뜻. | [대사 완료 표시](12-reconciliation.md#recon-close) |
 | Set parent | 이 고객을 본사의 매장으로 만든다. | [고객 찾기 · 더하기](01-sales.md#sales-customers) |
 | Ship & invoice | Finalized 오더를 출고하고 인보이스를 발행한다. | [Ship & invoice(출고 + 인보이스)](01-sales.md#sales-ship-invoice) |
 | Shopify | 웹 오더. | [웹 오더](01-sales.md#sales-web-orders) |
 | split | 다른 오더에서 쪼개져 나온 오더. | [상태의 뜻](01-sales.md#sales-statuses) |
+| TD file | TD 에서 내려받아 Daily Reconciliation 에 올리는 카드 단말기 정산 거래 파일. | [카드 단말기 — TD 파일 올리기](12-reconciliation.md#recon-td-upload) |
+| Things to check | Daily Reconciliation 에서 틀렸을 수 있는 결제: 중복 의심 · 평소와 다른 계좌 · 카드 브랜드 · QuickBooks. | [Money received 탭](12-reconciliation.md#recon-money) |
 | unpaid · partly paid · paid · overdue Nd | 오더가 얼마나 결제됐는지 보이는 꼬리표. | [고객 결제와 선수금](01-sales.md#sales-payments) |
 | Waiting for pickup | 아직 가져가지 않은 픽업 오더. | [픽업 오더와 추적번호](01-sales.md#sales-pickup) |
 | Working (badge) / With warehouse (filter) | 창고가 픽하거나 포장하는 중. | [상태의 뜻](01-sales.md#sales-statuses) |
@@ -210,4 +213,4 @@
 | Surcharge group | 관세처럼 어떤 제품에 낱개마다 붙는 요금. | [Surcharge 그룹](07-settings.md#set-surcharge) |
 | Use this version | 그 양식 버전을 인쇄용으로 쓴다. | [문서](07-settings.md#set-documents) |
 
-<!-- rulings: 709, 713, 714, 715, 718, 720, 721, 723, 724, 725, 732, 739, 740, 742, 1173, 1176 -->
+<!-- rulings: 709, 713, 714, 715, 718, 720, 721, 723, 724, 725, 732, 739, 740, 742, 1173, 1176, 1594, 1605, 1615, 1733 -->

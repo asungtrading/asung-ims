@@ -68,6 +68,12 @@ Change it in the **Ship & invoice** window, then quote and book the freight agai
 ### Why is a new customer on the Action Centre?
 Customers made by sales start on the default terms; a manager reviews them (see [New customers to review](06-action-centre.md#action-new-customers)).
 
+### A card refund is under "IMS card payments and refunds with no TD line". Why?
+A card or debit refund matches a TD return line by branch, the last 4 card digits and the amount — the same day, or up to 3 days away. Check the refund's reference in IMS. If it is right, match it by hand: tick the refund and the TD return, then press **Match selected**. A refund given in cash or by e-Transfer is not on the TD file and is not matched (see [Card terminal — matching](12-reconciliation.md#recon-td-match)).
+
+### A reconciled day now says "changed since". What do I do?
+Something moved after the day was marked — a payment added, corrected or voided, or a new match. Open the day and read the **When reconciled** / **Now** table. If the new numbers are right, press **Reopen…**, give the reason, then press **Mark as reconciled** again (see [Mark the day reconciled](12-reconciliation.md#recon-close)).
+
 <a id="faq-purchasing"></a>
 ## Purchasing
 <!-- screen: none -->
@@ -179,7 +185,7 @@ Before **Finish**, press **Cancel payment…** on that payment in **Payments**, 
 In **Parked and open at this store**. One not finished by the end of the day also shows on the Action Centre (see [Park a sale and pick it up again](05-pos.md#pos-park) and [POS not finished](06-action-centre.md#action-pos)).
 
 ### How do I close the day at the counter?
-Counting cash and closing the card terminal happen outside IMS. To check the day's payments, use **Customer Payments** and **↓ CSV** (see [What each status means](05-pos.md#pos-statuses)).
+Count the cash and close the card terminal as usual. The day is then checked on **Daily Reconciliation** — the payments, the TD card terminal file, and the day marked reconciled (see [Open a day](12-reconciliation.md#recon-start) and [Card terminal — matching](12-reconciliation.md#recon-td-match)). Without the `recon` key, use **Customer Payments** and **↓ CSV** (see [What each status means](05-pos.md#pos-statuses)).
 
 <a id="faq-settings"></a>
 ## Settings
@@ -231,4 +237,4 @@ To February 2022. One question can cover at most 3 years — ask for a shorter r
 - Sales before November 2025 come from the older systems: counted by document date, every line counted as a product line, and orders whose customer could not be matched are under **(no customer)**. Sales lines the old reports kept without a product are under **Product not recorded (old system)** — their sales and cost are exact, the product and brand are not known.
 - Gross profit needs cost. Cost is known for all sales from February 2022 on, with no gap. A sales line with no known cost stays out of gross profit — Claude's answer says where the cost comes from for each period.
 
-<!-- rulings: 1308, 1311, 1321, 42, 709, 713, 714, 715, 719, 723, 725, 732, 736, 737, 739, 740, 742, 1064, 1105, 1109, 1259 -->
+<!-- rulings: 1308, 1311, 1321, 42, 709, 713, 714, 715, 719, 723, 725, 732, 736, 737, 739, 740, 742, 1064, 1105, 1109, 1259, 1596, 1615, 1733, 1734, 1735 -->

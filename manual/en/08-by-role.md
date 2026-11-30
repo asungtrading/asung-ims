@@ -146,7 +146,8 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 - Find sales invoices → [Sales invoices](01-sales.md#sales-invoices)
 - Record customer payments and deposits → [Customer payments and deposits](01-sales.md#sales-payments)
 - Credit notes (managers and above issue them) → [Credit notes](01-sales.md#sales-credits)
-- Check the day's counter payments → [What each status means](05-pos.md#pos-statuses)
+- Reconcile the day — sales, money received and the TD card terminal file → [Daily Reconciliation](12-reconciliation.md#recon-start)
+- Match the card terminal file, card refunds included → [Card terminal — matching](12-reconciliation.md#recon-td-match)
 - Download sales CSVs → [CSV downloads](01-sales.md#sales-csv)
 
 ### Purchasing
@@ -174,7 +175,7 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 ### Freight
 - Check Freightcom shipments and their charges → [Freightcom — shipment board](01-sales.md#sales-freightcom)
 
-**Keys**: the `sales` and `purchasing` keys, and the QuickBooks key (`qbo`) (see [Roles and keys](00-getting-started.md#start-roles-keys)).
+**Keys**: the `sales` and `purchasing` keys, the QuickBooks key (`qbo`), and the `recon` key for Daily Reconciliation (see [Roles and keys](00-getting-started.md#start-roles-keys)).
 
 <a id="role-warehouse"></a>
 ## Warehouse
@@ -262,6 +263,7 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 - Make deals and order discounts → [Discount rules and deals](07-settings.md#set-deals)
 - Issue or void coupons → [Coupons](07-settings.md#set-coupons)
 - Check a Shopify store, link and push products → [Shopify stores](07-settings.md#set-shopify)
+- Close the day on Daily Reconciliation — the `recon` key must be switched on, for managers too → [Daily Reconciliation](12-reconciliation.md#recon-start)
 
 **Keys**: a manager role or higher, and the keys for each area (see [Roles and keys](00-getting-started.md#start-roles-keys)).
 
@@ -285,4 +287,4 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 
 **Keys**: the admin role (see [Roles and keys](00-getting-started.md#start-roles-keys)).
 
-<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763 -->
+<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733 -->

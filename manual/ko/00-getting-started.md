@@ -280,10 +280,11 @@ IMS 에서 무엇을 보고 할 수 있는지는 둘이 정합니다: **역할**
 | `qbo` | QuickBooks — 짝짓기 · 목록 새로 읽기 · 보내기 줄([QuickBooks matching](07-settings.md#set-qbo-matching)) |
 | `claude` | Claude 커넥터 — Claude 에게 오더 · 재고 · 손님 · PO · 백오더를 묻는다(읽기만) |
 | `analytics` | Analytics — 회사 전체 매출 · GP · 추세(읽기만 · [Analytics](11-calendar-analytics.md#an-start)) |
+| `recon` | Daily Reconciliation — 그날 매출 · 받은 돈 · TD 카드 단말기 파일. 쓰기면 TD 파일 올리기 · 짝 짓기 · 대사 완료 표시도([일일 대사](12-reconciliation.md#recon-start)) |
 
 매니저 이상만 받을 수 있는 권한이 있습니다: `shopify` · `wms_manage` · `wms_receiving_confirm` · `stock_adjust`. `doc_template`(문서 양식) 권한은 supervisor 와 admin 몫입니다. 몇몇 권한은 매니저가 그 사람에게 켜 주기 전까지 누구에게나 꺼져 있습니다.
 - `freight_booking` 은 supervisor · admin 이 늘 가집니다. 다른 사람은 한 사람씩 켭니다.
-- `qbo` · `claude` · `analytics` 는 한 사람씩 켭니다 — admin · supervisor 도 켜야 합니다.
+- `qbo` · `claude` · `analytics` · `recon` 은 한 사람씩 켭니다 — admin · supervisor 도 켜야 합니다.
 - 두 모드가 함께 쓰는 권한(예: `freight_booking`)은 **Staff** 화면에서 **WMS** 아래에도 **IMS** 아래에도 보입니다. 같은 권한입니다.
 
 **예**
@@ -353,7 +354,6 @@ build 표시가 있으면 어느 버전을 쓰고 있었는지 바로 압니다.
 2. **English** 나 **한국어** 를 누릅니다. 고른 언어는 IMS 가 기억합니다.
 3. 왼쪽 목차에서 장과 절을 고르거나, **Find a section**(절 찾기)에 적습니다.
 - WMS 화면에서는 **☰ Menu** 를 열고 맨 끝의 **Manual** 을 누릅니다.
-- 화면마다 **?** 단추가 곧 생깁니다. 누르면 그 화면의 절이 바로 열립니다.
 
 **이 매뉴얼에서**
 장마다 한 구역을 다룹니다. 장과 절은 왼쪽 목차에 있습니다.
@@ -373,4 +373,4 @@ build 표시가 있으면 어느 버전을 쓰고 있었는지 바로 압니다.
 - **System Check** 화면 캡처([System Check](07-settings.md#set-system-check))
 - 무엇을 눌렀는지, 무엇을 기대했는지, 대신 무엇이 일어났는지
 
-<!-- rulings: 149, 153, 158, 160, 163, 169, 242, 567, 578, 709, 710, 712, 713, 714, 715, 725, 731, 759, 760, 761, 762, 763, 765, 859, 945, 1137, 1274, 1275, 1277, 1281, 1283, 1287, 1292, 1304 -->
+<!-- rulings: 149, 153, 158, 160, 163, 169, 242, 567, 578, 709, 710, 712, 713, 714, 715, 725, 731, 759, 760, 761, 762, 763, 765, 859, 945, 1137, 1274, 1275, 1277, 1281, 1283, 1287, 1292, 1304, 1597, 1598, 1599, 1733 -->
