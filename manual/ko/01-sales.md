@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## 고객 찾기 · 더하기
-<!-- screen: customers.html · BUILD 2026-11-12 · cs v8e -->
+<!-- screen: customers.html · BUILD 2026-11-26 · cs pl v1 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -19,7 +19,7 @@
 2. **Active only**(활성만)는 처음에 체크돼 있습니다. 꺼진 고객도 보려면 체크를 풉니다.
 3. **New — not reviewed** 를 체크하면 매니저가 아직 확인하지 않은 새 고객만 보입니다. [Action Centre](06-action-centre.md#action-new-customers) 에도 나옵니다.
 4. 받을 돈이 큰 고객부터 보려면 **Sort** 를 고릅니다: **Open A/R — largest first**(받을 돈 큰 순) · **Overdue — latest first**(가장 오래 늦은 순) · **Credit / on account — largest first**(크레딧 · 받아 둔 돈 큰 순). 열 제목을 눌러도 됩니다. 이 정렬은 그 칸에 값이 있는 고객만 보여 줍니다.
-5. 고객을 누릅니다. **Price tier**(가격 등급) · **Discount %**(할인) · **Payment term**(결제 조건) · **Currency**(통화) · **Bill to**(청구처) · **Default warehouse**(기본 창고) · **Tax rule**(세금 규칙), **Stores** 카드, **Order history**(주문 이력), **Addresses**(주소), **Contacts**(연락처)가 보입니다.
+5. 고객을 누릅니다. **Price tier**(가격 등급) · **Discount %**(할인) · **Price list**(가격표) · **Payment term**(결제 조건) · **Currency**(통화) · **Bill to**(청구처) · **Default warehouse**(기본 창고) · **Tax rule**(세금 규칙), **Stores** 카드, **Order history**(주문 이력), **Addresses**(주소), **Contacts**(연락처)가 보입니다.
 
 넓은 목록의 **↓ Export…** 는 필터에 맞는 고객을 내가 고른 칸으로 내려받습니다 — [↓ Export…](00-getting-started.md#start-search-filter).
 
@@ -43,6 +43,7 @@
 - 새 고객은 기본 조건으로 시작합니다: Wholesale · 0% · C.B.S · CAD. master 권한이 있는 사람이 **Edit** 에서 바꿉니다(가격 등급 · 할인 · 결제 조건 · 통화 · 계정).
 - **Reviewed** › **Mark reviewed** 를 누르면 "new — not reviewed by a manager" 표시가 사라집니다.
 - **Bill to** › **Change** 는 이 고객의 인보이스를 다른 고객에게 보내게 합니다.
+- **Price list** › **Change** 는 고객에 가격표(SKU 마다 합의한 가격)를 붙이거나 뗍니다 — **None — use tier prices**. 그 줄에 가격표 이름이, 없으면 **none — tier prices** 가 보입니다. [가격표](07-settings.md#set-price-lists)를 보세요.
 - **Set parent** 는 이 고객을 본사의 매장으로 만듭니다. 본사에서 **+ Add store** 를 누르면 **Add a store to …** 창이 열립니다: 매장을 고르고, 본사에 청구하려면 **Send its invoices to …** 를 체크한 채 두고, **Add store** 를 누릅니다. **Detach** 는 매장을 떼어 냅니다.
 - **Deactivate** 는 고객을 끕니다. **Activate** 는 다시 켭니다.
 
@@ -188,6 +189,41 @@ Customer A 의 고객 할인은 10% 입니다. 딜이 제품 X 에 15% 를 줍�
 - 추가 요금은 오더 할인에 들어가지 않습니다. 무상 라인에는 붙일 수 없습니다.
 - 오더를 나누면 오더 할인이 고객이 처음 주문한 금액 기준으로 **locked**(잠김) 됩니다. 라인을 바꾸거나 **Reprice** 를 해도 바뀌지 않습니다.
 - 딜과 오더 할인 규칙은 **Discount Rules** 화면에서 만듭니다 — [할인 규칙과 딜](07-settings.md#set-deals)을 보세요.
+
+<a id="sales-price-list"></a>
+## 오더의 고객 가격표
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- who: sales, office -->
+
+**무엇인가**
+어떤 고객에게는 **가격표**가 있습니다: SKU 마다 그 고객과 합의한 가격입니다([가격표](07-settings.md#set-price-lists)). 그 고객의 오더에서 가격표에 있는 SKU 는 저절로 합의한 가격을 씁니다.
+
+**오더에서**
+- 가격표로 정해진 라인에는 **price list** 꼬리표가 붙습니다: "The customer's agreed price list — order discounts and coupons still apply"(고객과 합의한 가격표 — 오더 할인과 쿠폰은 그대로 걸린다)
+- 제품 딜과 고객의 **Discount %** 는 그 위에 얹히지 않습니다. 오더 할인과 쿠폰은 걸립니다.
+- 가격표에 없는 SKU 는 등급 가격 그대로입니다.
+- 어느 날부터 정한 가격은 그날부터 셉니다: IMS 는 오더 날짜에 맞는 가격을 씁니다.
+
+**초안은 가격표를 따라가고 — 확정한 오더는 가격을 지킵니다**
+- 초안에서는 가격표 라인이 가격표를 따라갑니다: 수량을 바꾸거나 **↺** 를 누르거나 라인을 합치거나 **Reprice** 를 누르면 그때의 가격표 가격이 됩니다.
+- 가격표가 바뀌거나 고객에 가격표를 붙이거나 떼면, 그 고객의 초안에 **Reprice ●** 가 보입니다.
+- **Reprice** 는 등급 가격 라인을 가격표 가격으로, 가격표에서 빠진 라인은 등급 가격으로 옮깁니다. 손으로 정한 라인은 그대로 둡니다 — 그런 라인은 **Apply price list…** 로 옮깁니다.
+- **Confirm** 뒤의 오더는 가격을 그대로 지킵니다. 확정한 오더에 새 가격표 가격을 쓰려면 매니저가 먼저 **Unconfirm** 으로 초안에 돌리고([오더 되돌리기](#sales-undo)) **Reprice** 를 누릅니다.
+
+**Apply price list… — 라인을 가격표로 옮기기**
+초안에 손으로 적은 가격이나 할인 라인, 또는 가격표를 붙이기 전에 넣은 라인이 이미 있을 때 씁니다.
+1. 초안을 열고 **More ▾** › **Apply price list…** 를 누릅니다. 이 단추는 가격표가 있는 고객(오더의 고객이나 그 청구처)의 초안에만 보이고, 웹 오더에는 없습니다.
+2. 창에 합의 가격으로 옮길 수 있는 라인이 나옵니다: 지금 무엇인지(**price set by hand** 손 가격 · **discount by hand** 손 할인 · **tier price** 등급 가격), **Unit now**(지금 단가) · **Agreed**(합의 가격) · 금액. "These lines can take the agreed price. Untick any you want to keep as they are — for example a hand price that already includes a discount."(이 라인들은 합의 가격으로 옮길 수 있다 — 그대로 둘 라인은 체크를 푼다 · 예: 이미 할인이 들어간 손 가격)
+3. 그대로 둘 라인의 체크를 풀고 **Apply** 를 누릅니다. "Applied the price list to n line(s)." 가 나옵니다.
+4. 옮긴 라인은 **price list** 라인이 되어 오더 할인과 쿠폰이 걸립니다.
+
+**알아 둘 것**
+- 웹 오더 라인 · 콤보 구성품 · 무상 라인 · B급 라인은 옮기지 않습니다.
+- "Nothing to apply — every line of SO-99001 on the price list "…" already uses it."(옮길 것이 없다 — 이미 모두 가격표 가격)
+- "This customer has no price list — set one on the customer first (Customers → Price list)."(이 고객에게 가격표가 없다 — 고객에 먼저 붙인다)
+- **Reprice** 로 옮길 라인이 남지 않으면 **Apply** 가 **Reprice ●** 도 지웁니다.
+
+<!-- SCREENSHOT: sales-price-list-1 · 라인을 체크한 Apply price list 창 -->
 
 <a id="sales-coupons"></a>
 ## 쿠폰 쓰기
@@ -745,7 +781,7 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 
 <a id="sales-invoices"></a>
 ## 판매 인보이스
-<!-- screen: so-invoices.html · BUILD 2026-11-14 · inv svc v1 -->
+<!-- screen: so-invoices.html · BUILD 2026-11-27 · inv split v1 -->
 <!-- who: office, accounting -->
 
 **무엇인가**
@@ -777,6 +813,7 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 - "⚠ No due date — the order had no payment term. It is not counted as overdue."(결제 조건이 없던 오더 · 연체로 세지 않는다)
 - **IMS 이전의 인보이스**에는 **before IMS** 꼬리표가 붙습니다. IMS 를 시작할 때 고객이 아직 갚지 않은 돈입니다. 라인이 있는 원래 인보이스는 QuickBooks 에 있습니다. 여기서는 인쇄 · 메일 · 취소를 못 합니다. 결제와 크레딧 노트는 평소대로 붙고, **Paid before IMS** 에 그 전에 정리된 돈이 나옵니다. 반품은 **Credit with a reference number…** 로 합니다([크레딧 노트](#sales-credits)).
 - **↓ CSV** 는 필터에 맞는 인보이스를, **↓ Lines CSV** 는 그 라인을 한 라인 한 행으로 내려받습니다.
+- 넓은 목록과 **↓ CSV** 는 인보이스 합계를 나눠 보입니다: **Products**(오더 할인 뒤 제품) · **Freight & charges**(운임 · 그 밖의 비용 · 서비스 — 운임 할인 뒤) · **Surcharge**(추가 요금) · **Before tax**(세전) · **Tax**(세금). 세전 = 제품 + 운임과 비용 + 추가 요금. 화면의 **Surcharge** 칸은 목록에 추가 요금이 있는 인보이스가 있을 때만 보이고, CSV 에는 늘 있습니다. IMS 이전의 인보이스는 "carried over — no split"(넘어온 인보이스 — 나누지 않음)로 보입니다.
 - 서비스 줄(떨이 · 서비스 오더 줄)은 운임과 따로 보입니다 — [운임과 그 밖의 비용](#sales-charges) 참고
 
 <!-- SCREENSHOT: sales-invoices-1 · 인보이스 상세: Orders · Payments · Credits applied · Emails -->
@@ -1219,4 +1256,4 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 - **Sales Orders** 는 단추 하나 **↓ CSV ▾** 에서 둘을 고릅니다: **Orders**(오더마다 한 줄) · **Lines**(오더 줄마다 한 줄 — 500 오더까지). **Status** 칸은 화면 칩과 같은 글입니다 — 확정 오더에 그 꼬리표가 있으면 **Backorder** · **Pre-order** · **On hold** · **Backorder ended**.
 - 이 파일은 내부용입니다. 고객에게는 인쇄 문서를 보냅니다([인쇄와 메일](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711 -->

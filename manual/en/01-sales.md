@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## Find or add a customer
-<!-- screen: customers.html · BUILD 2026-11-12 · cs v8e -->
+<!-- screen: customers.html · BUILD 2026-11-26 · cs pl v1 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -19,7 +19,7 @@ Before a new order, when a customer calls with a change, or when a new customer 
 2. **Active only** is ticked at the start. Untick it to see customers that were turned off.
 3. Tick **New — not reviewed** to see only new customers a manager has not checked yet. They also show on the [Action Centre](06-action-centre.md#action-new-customers).
 4. To find who owes the most, choose **Sort**: **Open A/R — largest first**, **Overdue — latest first** or **Credit / on account — largest first** (or click the column title). These sorts show only the customers that have something in that column.
-5. Click a customer. You see **Price tier**, **Discount %**, **Payment term**, **Currency**, **Bill to**, **Default warehouse**, **Tax rule**, the **Stores** card, **Order history**, **Addresses** and **Contacts**.
+5. Click a customer. You see **Price tier**, **Discount %**, **Price list**, **Payment term**, **Currency**, **Bill to**, **Default warehouse**, **Tax rule**, the **Stores** card, **Order history**, **Addresses** and **Contacts**.
 
 **↓ Export…** on the wide list downloads the customers that match the filters, with the columns you pick — see [↓ Export…](00-getting-started.md#start-search-filter).
 
@@ -43,6 +43,7 @@ Before a new order, when a customer calls with a change, or when a new customer 
 - New customers start with the standard terms: Wholesale · 0% · C.B.S · CAD. A person with the master key changes them in **Edit** (price tier, discount, payment term, currency, accounts).
 - **Reviewed** › **Mark reviewed** clears the "new — not reviewed by a manager" mark.
 - **Bill to** › **Change** sends this customer's invoices to another customer.
+- **Price list** › **Change** puts a price list on the customer (agreed prices per SKU) or takes it off — **None — use tier prices**. The line shows the list's name, or **none — tier prices**. See [Price lists](07-settings.md#set-price-lists).
 - **Set parent** makes this customer a store of a head office. On a head office, **+ Add store** opens **Add a store to …**: pick the store, leave **Send its invoices to …** ticked to bill the head office, and press **Add store**. **Detach** takes a store off.
 - **Deactivate** turns a customer off. **Activate** turns it back on.
 
@@ -188,6 +189,41 @@ A surcharge (for example a US tariff) is charged per unit on top of the price an
 - A surcharge is not part of the order discount. Free lines cannot carry one.
 - When an order is divided or split, its order discount is **locked** at what the customer first ordered. Line changes and **Reprice** do not change it.
 - Deals and order discount rules are made on the **Discount Rules** screen — see [Discount rules and deals](07-settings.md#set-deals).
+
+<a id="sales-price-list"></a>
+## A customer's price list on orders
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- who: sales, office -->
+
+**What it is**
+Some customers have a **price list**: prices agreed with them, SKU by SKU (see [Price lists](07-settings.md#set-price-lists)). On their orders, a SKU on the list takes the agreed price by itself.
+
+**On the order**
+- A line priced from the list shows the tag **price list**: "The customer's agreed price list — order discounts and coupons still apply".
+- A deal on the product and the customer's **Discount %** do not go on top of it. The order discount and coupons do.
+- A SKU that is not on the list keeps its tier price.
+- A list price set on a day counts from that day: IMS uses the price in force on the order date.
+
+**Drafts follow the list — confirmed orders keep their prices**
+- On a draft, price-list lines follow the list: when you change the quantity, press **↺**, merge lines or press **Reprice**, the line takes the list price in force.
+- When the list changes, or a list is put on or taken off the customer, the customer's drafts show **Reprice ●**.
+- **Reprice** moves tier-price lines to the list price, and lines that left the list back to the tier price. Lines priced by hand stay as they are — use **Apply price list…** for those.
+- After **Confirm**, the order keeps its prices. To use the new list prices on a confirmed order, a manager takes it back to draft first with **Unconfirm** (see [Take an order back](#sales-undo)), then press **Reprice**.
+
+**Apply price list… — move lines to the list**
+Use it when a draft already has lines with prices or discounts typed by hand, or lines made before the list was put on the customer.
+1. Open the draft and press **More ▾** › **Apply price list…**. The button shows only on drafts of a customer with a price list (the order's customer or its bill-to), and not on web orders.
+2. The window lists the lines that can take the agreed price: what they are now (**price set by hand**, **discount by hand** or **tier price**), **Unit now**, **Agreed** and the amount. "These lines can take the agreed price. Untick any you want to keep as they are — for example a hand price that already includes a discount."
+3. Untick the lines you want to keep. Press **Apply**. IMS says "Applied the price list to n line(s)."
+4. The lines that moved become **price list** lines, so the order discount and coupons apply to them.
+
+**Good to know**
+- Web-order lines, combo parts, free lines and B-grade lines are never moved.
+- "Nothing to apply — every line of SO-99001 on the price list "…" already uses it."
+- "This customer has no price list — set one on the customer first (Customers → Price list)."
+- When nothing is left for **Reprice** to move, **Apply** also clears **Reprice ●**.
+
+<!-- SCREENSHOT: sales-price-list-1 · Apply price list window with lines ticked -->
 
 <a id="sales-coupons"></a>
 ## Use a coupon
@@ -745,7 +781,7 @@ To check that a customer got a document, to find what was attached, or to deal w
 
 <a id="sales-invoices"></a>
 ## Sales invoices
-<!-- screen: so-invoices.html · BUILD 2026-11-14 · inv svc v1 -->
+<!-- screen: so-invoices.html · BUILD 2026-11-27 · inv split v1 -->
 <!-- who: office, accounting -->
 
 **What it is**
@@ -777,6 +813,7 @@ Deposits and money on account that attached themselves when the invoice was issu
 - "⚠ No due date — the order had no payment term. It is not counted as overdue."
 - **Invoices from before IMS** carry the tag **before IMS**. They hold what the customer still owed when IMS started. The original invoice with its lines is in QuickBooks. It cannot be printed, emailed or cancelled here. Payments and credit notes attach to it as usual, and **Paid before IMS** shows what was settled before. For a return, use **Credit with a reference number…** (see [Credit notes](#sales-credits)).
 - **↓ CSV** downloads the invoices that match the filters. **↓ Lines CSV** downloads their lines, one row per line.
+- The wide list and **↓ CSV** split each invoice's total: **Products** (after order discounts) · **Freight & charges** (freight, other charges and services, after freight discounts) · **Surcharge** · **Before tax** · **Tax**. Before tax = products + freight & charges + surcharge. On screen the **Surcharge** column shows only when an invoice in the list has one; the CSV always has it. Invoices from before IMS show "carried over — no split".
 - Service lines (final-sale items, service-order lines) show apart from freight — see [Shipping fees and other charges](#sales-charges).
 
 <!-- SCREENSHOT: sales-invoices-1 · an invoice's detail with Orders, Payments, Credits applied and Emails -->
@@ -1219,4 +1256,4 @@ Most sales screens can download a spreadsheet (CSV).
 - On **Sales Orders**, one button **↓ CSV ▾** gives both: **Orders** (one row per order) and **Lines** (one row per order line — up to 500 orders). The **Status** column says what the badge on screen says — a confirmed order shows **Backorder**, **Pre-order**, **On hold** or **Backorder ended** when it has that tag.
 - These files are for internal use. Send customers the printed documents (see [Print and email](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711 -->

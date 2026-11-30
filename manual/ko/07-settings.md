@@ -5,7 +5,7 @@
 
 <a id="set-start"></a>
 ## Settings 에 있는 것
-<!-- screen: ims-auth.js · BUILD nav v19 ; settings.html · BUILD 2026-11-11 · set v18 ; system-check.html · BUILD 2026-10-24 · sc v2 -->
+<!-- screen: ims-auth.js · BUILD nav v29 ; settings.html · BUILD 2026-11-11 · set v18 ; system-check.html · BUILD 2026-10-24 · sc v2 -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -22,6 +22,7 @@
 | **Surcharge Groups** | `master` 권한 | admin 만 |
 | **Staff** | `staff` 권한 | `staff` 권한 write · 나보다 낮은 역할의 사람만 |
 | **Discount Rules** | `master` 권한 | `master` 권한 write |
+| **Price Lists** | `master` 권한(`sales` 권한은 고객의 **Price list** 링크로) | `master` 권한 write |
 | **Settings** — QuickBooks matching(Supplier invoice lines 포함) | `master` 권한과 QuickBooks 권한(`qbo`) | QuickBooks 권한 write |
 | **Shopify Stores** | `shopify` 권한 | `shopify` 권한 write — 연결 확인 · 잇기 · 보내기 · 가게 더하기 · 고치기 · 짝 맞추기는 admin |
 | **System Check** | 권한 없이 | — 보여 주기만 한다 |
@@ -32,7 +33,7 @@
 - [직원](#set-staff)
 - [목록: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스](#set-master)
 - [운임 견적](#set-shipping-quotes) · [운송사 픽업](#set-carrier-pickups)
-- [할인 규칙과 딜](#set-deals) · [쿠폰](#set-coupons)
+- [할인 규칙과 딜](#set-deals) · [쿠폰](#set-coupons) · [가격표](#set-price-lists)
 - [Surcharge 그룹](#set-surcharge)
 - [문서](#set-documents) · [백오더 메일](#set-mail) · [Google Drive](#set-drive)
 - [Shopify 가게](#set-shopify)
@@ -308,6 +309,62 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 - 쿠폰의 마지막 날을 바꾸려면 Void 하고 새로 발행합니다.
 
 <!-- SCREENSHOT: set-coupons-1 · 고객을 고르고 Expires on 을 넣은 Issue coupons -->
+
+<a id="set-price-lists"></a>
+## 가격표(Price lists)
+<!-- screen: price-lists.html · BUILD 2026-11-26 · pl v1 ; customers.html · BUILD 2026-11-26 · cs pl v1 ; ims-auth.js · BUILD nav v29 -->
+<!-- who: manager, admin -->
+
+**무엇인가**
+가격표는 고객과 합의한 가격을 SKU 하나에 하나씩 담습니다. 가격표를 고객에 붙이면 그 고객의 오더에서 가격표에 있는 SKU 는 합의한 가격을 씁니다. **Settings ▾** › **Price Lists**.
+
+**오더 가격을 어떻게 정하나**
+- 가격표 라인은 IMS 가 정합니다: **Unit**(단가) = 합의한 가격 · 라인 할인 없음. 라인에 **price list** 꼬리표가 붙습니다.
+- 제품 딜과 고객의 **Discount %** 는 가격표 라인 위에 얹히지 않습니다. 오더 할인과 쿠폰은 그대로 걸립니다.
+- 가격표에 없는 SKU 는 등급 가격 그대로입니다.
+- 여러 고객이 한 가격표를 함께 쓸 수 있습니다 — 예: 본사와 그 매장들.
+- 가격표를 따라가는 것은 초안 오더뿐입니다. 확정한 오더는 가격표가 바뀌어도 가격을 그대로 둡니다. [오더의 고객 가격표](01-sales.md#sales-price-list)를 보세요.
+
+**누가**
+`master` 권한 write 가 가격표를 만들고 고치고 고객에 붙입니다. `sales` 권한이 있는 사람은 고객의 **Price list** 링크로 가격표를 열어 볼 수 있습니다.
+
+**어떻게 — 가격표 만들기**
+1. **New** 를 누릅니다.
+2. **Name** · **Currency**(처음은 CAD) · **Note** 를 적고 **Save** 를 누릅니다.
+
+**어떻게 — 가격 붙여 넣기**
+1. 가격표를 열고 **Paste lines…** 를 누릅니다.
+2. 스프레드시트의 행을 SKU 하나에 한 행씩 붙여 넣습니다: **SKU · price · start date (YYYY-MM-DD, blank = today) · note**(SKU · 가격 · 시작일 — 비우면 오늘 · 메모). $ 표시와 천 단위 쉼표는 있어도 됩니다.
+3. **Check** 를 누릅니다. 행마다 어떻게 될지 나옵니다: 새로 · 바뀜(전 → 새) · 같음 · 빨간 오류.
+4. "Fix the red rows and check again — nothing is saved while any row has an error."(빨간 행을 고치고 다시 Check — 오류 행이 하나라도 있으면 아무것도 저장되지 않는다)
+5. "Looks right — press Save." 가 나오면 **Save** 를 누릅니다.
+
+**어떻게 — 가격 바꾸기**
+- 어느 날부터 바뀌는 가격은 새 시작일로 새 라인을 붙여 넣습니다. "The SKU and start date cannot change — paste a new line with a new start date for a price that changes on a day."(SKU 와 시작일은 못 바꾼다)
+- 라인의 **✎** 는 그 라인의 가격과 메모를 고칩니다.
+- **Off** 는 라인 하나를 끕니다 — "an earlier line of the SKU takes over"(그 SKU 의 앞 라인이 대신한다). **On** 은 다시 켭니다.
+- **Take off** 는 SKU 를 가격표에서 뺍니다 — "turns every line of it off"(그 SKU 의 라인을 모두 끈다). 라인은 지워지지 않습니다.
+- **History** 는 그 SKU 의 가격 이력을 보여 줍니다.
+
+**어떻게 — 고객에 붙이기**
+1. 고객을 엽니다(**Sales ▾** › **Customers**). **Price list** 줄에서 **Change** 를 누릅니다.
+2. 가격표를 고릅니다. "Only lists in CAD (this customer's currency) are shown."(이 고객의 통화인 가격표만 보인다) **None — use tier prices** 는 가격표를 뗍니다.
+3. **Save** 를 누릅니다. "New lines on this customer's orders take the list price from now on. Lines already on draft orders move when you Reprice (or Apply price list) — those drafts get the reprice flag. Confirmed orders keep their prices."(이제부터 새 라인은 가격표 가격 · 초안에 이미 있는 라인은 Reprice 나 Apply price list 때 옮겨지고 그 초안에 reprice 표시 · 확정한 오더는 가격 그대로)
+4. 가격표의 **Customers on this list** 에 그 가격표를 쓰는 고객이 모두 보입니다.
+
+**어느 가격을 쓰나**
+- SKU 마다 시작일이 오더 날짜와 같거나 앞인 라인 중 가장 늦은 것을 씁니다. 꺼진 라인은 셈에 들지 않습니다.
+- 가격 아래에 등급 가격과 얼마나 다른지 나옵니다 — 예: "+4.0% vs Wholesale $16.91".
+
+**IMS 가 거절할 때**
+- 판매하지 않는 제품 · 꺼진 제품 · 따로 팔지 않는 세트는 가격표에 넣을 수 없습니다.
+- 통화가 다른 가격표는 고객에 붙일 수 없습니다.
+- 고객이 쓰고 있는 가격표는 통화를 바꾸거나 끌 수 없습니다. 먼저 고객에서 뗍니다.
+
+**알아 둘 것**
+- 고객 포털을 쓰는 고객은 포털의 다음 가격 갱신 뒤 포털에서도 가격표 가격을 봅니다.
+
+<!-- SCREENSHOT: set-price-lists-1 · Prices · Customers on this list · Paste lines 가 보이는 가격표 -->
 
 <a id="set-surcharge"></a>
 ## Surcharge 그룹
@@ -616,4 +673,4 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 2. 페이지 전체를 캡처합니다.
 3. 질문과 함께 보냅니다([도움 받기](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707 -->

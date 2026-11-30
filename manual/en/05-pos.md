@@ -31,14 +31,15 @@ Everyone who works on sales orders. There is no extra key for the POS. Only one 
 
 <a id="pos-sale"></a>
 ## Ring up a sale
-<!-- screen: pos.html · BUILD 2026-10-26 · pos v1.14 ; combo hint BUILD 2026-10-30 · pos v1.17 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 ; combo hint BUILD 2026-10-30 · pos v1.17 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
 <!-- who: sales -->
 
 **What it is**
 A sale starts with the customer, then you scan the items. "Pick the customer first — every POS sale is on a customer account."
 
 **How**
-1. Press **+ New sale** (or **Customer…**). In **Customer for this sale**, type part of the name and click the customer.
+1. Press **+ New sale** (or **Customer…**). In **Customer for this sale**, type part of the name — or the store name, a phone number, an email, a street, a city or a postal code — and click the customer.
+   Each row shows the store name, the price tier and payment term, an address and a contact, so customers with similar names are easy to tell apart. When the match was not in the name, a small line says what matched. After you pick, the customer bar shows the store name, address and contact on its second line.
    If the customer has invoices past their due date, the window **Overdue invoices** opens. Read it, ask about payment, and press **OK** — it does not stop the sale (see [Start a new sales order](01-sales.md#sales-new-order)).
 2. Scan a barcode or type a SKU, then press Enter. The newest item goes on top, and its photo shows large at the top right.
 3. If the code does not match, press **Find…** and search by SKU or name. "Nothing matched that code exactly — pick from the list."

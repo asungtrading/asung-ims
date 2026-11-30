@@ -5,7 +5,7 @@
 
 <a id="set-start"></a>
 ## What is in Settings
-<!-- screen: ims-auth.js · BUILD nav v19 ; settings.html · BUILD 2026-11-11 · set v18 ; system-check.html · BUILD 2026-10-24 · sc v2 -->
+<!-- screen: ims-auth.js · BUILD nav v29 ; settings.html · BUILD 2026-11-11 · set v18 ; system-check.html · BUILD 2026-10-24 · sc v2 -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -22,6 +22,7 @@
 | **Surcharge Groups** | the `master` key | admins only |
 | **Staff** | the `staff` key | the `staff` key at write, for people below your role |
 | **Discount Rules** | the `master` key | the `master` key at write |
+| **Price Lists** | the `master` key (with the `sales` key, from a customer's **Price list** link) | the `master` key at write |
 | **Settings** — QuickBooks matching, with Supplier invoice lines | the `master` key and the QuickBooks key (`qbo`) | the QuickBooks key at write |
 | **Shopify Stores** | the `shopify` key | the `shopify` key at write — check, link and push · admins add, change and pair stores |
 | **System Check** | no key | — it only shows |
@@ -32,7 +33,7 @@ For the keys themselves, see [Roles and keys](00-getting-started.md#start-roles-
 - [Staff](#set-staff)
 - [Lists: brands, units, payment terms, bins, carriers, services](#set-master)
 - [Shipping quotes](#set-shipping-quotes) · [Carrier pickups](#set-carrier-pickups)
-- [Discount rules and deals](#set-deals) · [Coupons](#set-coupons)
+- [Discount rules and deals](#set-deals) · [Coupons](#set-coupons) · [Price lists](#set-price-lists)
 - [Surcharge groups](#set-surcharge)
 - [Documents](#set-documents) · [Backorder emails](#set-mail) · [Google Drive](#set-drive)
 - [Shopify stores](#set-shopify)
@@ -308,6 +309,62 @@ The `master` key at write.
 - To change a coupon's last day, void it and issue a new one.
 
 <!-- SCREENSHOT: set-coupons-1 · Issue coupons with customers picked and Expires on -->
+
+<a id="set-price-lists"></a>
+## Price lists
+<!-- screen: price-lists.html · BUILD 2026-11-26 · pl v1 ; customers.html · BUILD 2026-11-26 · cs pl v1 ; ims-auth.js · BUILD nav v29 -->
+<!-- who: manager, admin -->
+
+**What it is**
+A price list holds the prices agreed with a customer, one price per SKU. Put the list on the customer, and that customer's orders take the agreed price for the SKUs on it. **Settings ▾** › **Price Lists**.
+
+**How it prices an order**
+- A price-list line is priced by IMS: **Unit** = the agreed price, no line discount. The line shows the tag **price list**.
+- Deals on a product and the customer's **Discount %** do not go on top of a price-list line. The order discount and coupons still apply.
+- A SKU that is not on the list keeps its tier price.
+- Several customers can use one list — for example a head office and its stores.
+- Only draft orders follow the list. Confirmed orders keep their prices when the list changes. See [A customer's price list on orders](01-sales.md#sales-price-list).
+
+**Who**
+The `master` key at write makes and changes lists and puts them on customers. People with the `sales` key can open a list from a customer's **Price list** link and look.
+
+**How — make a list**
+1. Press **New**.
+2. Fill in **Name**, **Currency** (CAD to start) and **Note**, and press **Save**.
+
+**How — paste prices**
+1. Open the list and press **Paste lines…**.
+2. Paste rows from a spreadsheet, one row per SKU: **SKU · price · start date (YYYY-MM-DD, blank = today) · note**. Dollar signs and thousands commas are fine.
+3. Press **Check**. Each row shows what will happen: new, changed (was → new), the same, or an error in red.
+4. "Fix the red rows and check again — nothing is saved while any row has an error."
+5. When it says "Looks right — press Save.", press **Save**.
+
+**How — change a price**
+- For a price that changes on a day, paste a new line with the new start date. "The SKU and start date cannot change — paste a new line with a new start date for a price that changes on a day."
+- **✎** on a line changes its price and note.
+- **Off** turns one line off — "an earlier line of the SKU takes over". **On** turns it back on.
+- **Take off** takes the SKU off the list — "turns every line of it off". Lines are never deleted.
+- **History** shows the price history of that SKU on the list.
+
+**How — put a list on a customer**
+1. Open the customer (**Sales ▾** › **Customers**). On the **Price list** line, press **Change**.
+2. Pick the list. "Only lists in CAD (this customer's currency) are shown." **None — use tier prices** takes the list off.
+3. Press **Save**. "New lines on this customer's orders take the list price from now on. Lines already on draft orders move when you Reprice (or Apply price list) — those drafts get the reprice flag. Confirmed orders keep their prices."
+4. On the list, **Customers on this list** shows every customer that uses it.
+
+**Which price counts**
+- For each SKU, the line with the latest start date on or before the order date counts. A line that is off does not count.
+- Under each price, IMS shows how far it is from a tier price — for example "+4.0% vs Wholesale $16.91".
+
+**When IMS says no**
+- A product that is not for sale, a product that is turned off, or a set that is not sold on its own cannot go on a list.
+- A list in another currency cannot go on a customer.
+- A list that customers use cannot change its currency or be turned off. Take it off the customers first.
+
+**Good to know**
+- Customers who use the customer portal see their list prices there too, after the portal's next price refresh.
+
+<!-- SCREENSHOT: set-price-lists-1 · a price list with Prices, Customers on this list and Paste lines -->
 
 <a id="set-surcharge"></a>
 ## Surcharge groups
@@ -616,4 +673,4 @@ When a screen or button is missing, or IMS does not open as it should.
 2. Take a screenshot of the whole page.
 3. Send it with your question (see [Getting help](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707 -->

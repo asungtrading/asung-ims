@@ -27,6 +27,23 @@ WMS 는 IMS 의 창고 모드입니다. 화면이 태블릿과 바코드 스캐�
 - WMS 화면에는 **Change Password** 단추가 없습니다. 비밀번호는 IMS 모드 화면에서 바꿉니다.
 - **Sign Out** 은 오른쪽 위에 있습니다. 여럿이 쓰는 태블릿에서는 일이 끝나면 로그아웃합니다.
 
+<a id="wms-tasks"></a>
+## WMS 에서 내 Task
+<!-- screen: ims-auth.js · BUILD nav v29 -->
+<!-- who: warehouse -->
+
+**무엇인가**
+IMS 달력에서 나에게 맡겨진 Task 는 WMS 에도 보입니다 — WMS 만 쓰는 사람도 볼 수 있게([Task](11-calendar-analytics.md#cal-tasks)).
+
+**어떻게**
+1. WMS 화면 맨 위의 **Tasks** 를 누릅니다. 빨간 숫자는 오늘까지 해야 하는 내 열린 Task 수입니다. 숫자가 없으면 없습니다.
+2. 창에 내 열린 Task 가 나옵니다 — 늦은 것과 오늘 것 먼저, 그다음 앞으로 30 일.
+3. 끝나면 **Mark done** 을 누릅니다.
+
+**알아 둘 것**
+- "A task shared with others is done for everyone once one person marks it done."(여럿이 함께 맡은 Task 는 한 사람이 끝내면 모두에게 끝)
+- Task 를 만들거나 고치려면 IMS 화면의 달력을 씁니다.
+
 <a id="wms-waves"></a>
 ## 오더를 묶음과 웨이브로 나누기
 <!-- screen: wms-manager.html · BUILD 2026-11-02 · wm v1.3 ; wms-picklist.js -->
@@ -486,4 +503,4 @@ Confirmed · Released to WMS · Working · **In transit** · **Receiving** · **
 트랜스퍼에는 **Finalized** 가 없습니다. 창고가 Finalize 하면 곧장 **In transit** 이 됩니다.
 오피스 화면의 말은 [상태의 뜻](03-inventory.md#stock-statuses)을 봅니다.
 
-<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899 -->
+<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709 -->

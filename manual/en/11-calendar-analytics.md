@@ -130,16 +130,17 @@ Press a row to open the invoice, bill or charge on its own screen.
 
 <a id="cal-tasks"></a>
 ## Tasks
-<!-- screen: dashboard.html · BUILD 2026-11-17 · db v5 -->
+<!-- screen: dashboard.html · BUILD 2026-11-26 · db v8 -->
 <!-- who: all -->
 
 **What it is**
-A task is a note on a date for one person — for example "Customer A promised to pay on Tuesday" or "Delivery to Customer B on Thursday".
+A task is a note on a date for one or more people — for example "Customer A promised to pay on Tuesday" or "Delivery to Customer B on Thursday".
 
 **Who**
-- Anyone can make a task and give it to anyone.
+- Anyone can make a task and give it to anyone — to one person or to several.
 - You see the tasks you made and the tasks given to you. Managers and above see everyone's.
-- The person who made it, the person it is given to, and managers can change it or mark it done.
+- The person who made it, anyone it is given to, and managers can change it or mark it done. On a task with several people, "Anyone on it can mark it done — it is done for everyone."
+- Anyone on a task can add people. You can take yourself off; only the person who made it and managers can take someone else off.
 - The person who made it and managers can delete it.
 
 **How — make a task**
@@ -147,10 +148,11 @@ A task is a note on a date for one person — for example "Customer A promised t
 2. Fill in:
    - **Title** — what needs doing
    - **Date** — and **All day**, or untick it and give a time
-   - **Assigned to** — one person
+   - **Assigned to** — press **+ Add a person…** for each person (up to 20 to start — an admin can change the limit; the list then says "Up to n people"). **×** next to a name takes that person off
    - **Category** — for example Payment promise, Call, Delivery, Other
    - **Linked to** — one thing it is about: a customer, supplier, sales order, purchase order, customer invoice or supplier invoice. Choose the kind, type to search, press the right one
    - **Notes**
+   - **Email** — **Email the people newly added** is ticked each time the window opens. "Untick to add them quietly; it still shows on their calendar and My tasks (in WMS too)."
 3. Press **Save**.
 
 **How — finish, reopen, delete**
@@ -159,14 +161,14 @@ A task is a note on a date for one person — for example "Customer A promised t
 3. **Delete** removes it after you confirm.
 
 **Email**
-When you give a task to someone else, IMS sends them one email with a link to the task. The message says "emailed …" after **Save**.
+When you add someone else to a task, IMS sends them one email with a link to the task — only to the people newly added, and only when **Email the people newly added** is ticked. The message says "emailed …" after **Save**, or "not emailed" when you untick it. You never get an email for a task you give yourself.
 If their email address is not a company address, the email has only the link — the title, notes and date stay in IMS.
 
 **Good to know**
 - An open task whose date has passed shows in red.
 - If you pass a task that someone gave you on to another person, it leaves your calendar after **Save** (unless you made it, or you are a manager) — the message tells you.
 - Managers can choose **Everyone's tasks** or **My tasks** at the top.
-- Your open tasks are also on the **My tasks** tab of the [Action Centre](06-action-centre.md#action-my-tasks).
+- Your open tasks are also on the **My tasks** tab of the [Action Centre](06-action-centre.md#action-my-tasks), and under **Tasks** at the top of WMS screens (see [Your tasks in WMS](04-wms.md#wms-tasks)).
 - Managers can change the category list with **Edit list** (**Task categories**). A category in use cannot be deleted — switch it off instead.
 - Tasks do not repeat. Make a new one for the next date.
 
@@ -404,4 +406,4 @@ The last card lists what is missing or different in the data for the period you 
 **Good to know**
 - Printing is always on white, also in the dark theme.
 
-<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714 -->
+<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710 -->

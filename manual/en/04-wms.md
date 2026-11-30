@@ -27,6 +27,23 @@ WMS is the warehouse mode of IMS. Its screens are made for tablets and barcode s
 - WMS screens have no **Change Password** button. Change your password on an IMS screen.
 - **Sign Out** is at the top right. On a shared tablet, sign out when you finish.
 
+<a id="wms-tasks"></a>
+## Your tasks in WMS
+<!-- screen: ims-auth.js · BUILD nav v29 -->
+<!-- who: warehouse -->
+
+**What it is**
+Tasks given to you on the IMS calendar also show in WMS, so people who work only in WMS see them too (see [Tasks](11-calendar-analytics.md#cal-tasks)).
+
+**How**
+1. At the top of every WMS screen, press **Tasks**. The red number is how many of your open tasks are due today or earlier. No number means none.
+2. The window lists your open tasks — overdue and today first, then the next 30 days.
+3. Press **Mark done** when the task is done.
+
+**Good to know**
+- "A task shared with others is done for everyone once one person marks it done."
+- To make a task or change one, use the calendar on an IMS screen.
+
 <a id="wms-waves"></a>
 ## Split orders into batches and waves
 <!-- screen: wms-manager.html · BUILD 2026-11-02 · wm v1.3 ; wms-picklist.js -->
@@ -486,4 +503,4 @@ Confirmed · Released to WMS · Working · **In transit** · **Receiving** · **
 A transfer has no **Finalized**. When the warehouse finalizes it, it goes straight to **In transit**.
 The office words for the same steps: see [What each status means](03-inventory.md#stock-statuses).
 
-<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899 -->
+<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709 -->

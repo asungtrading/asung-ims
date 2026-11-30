@@ -31,14 +31,15 @@
 
 <a id="pos-sale"></a>
 ## 판매 찍기
-<!-- screen: pos.html · BUILD 2026-10-26 · pos v1.14 ; combo hint BUILD 2026-10-30 · pos v1.17 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
+<!-- screen: pos.html · BUILD 2026-11-27 · pos cust v1 ; combo hint BUILD 2026-10-30 · pos v1.17 ; ims-overdue.js · BUILD 2026-10-26 · overdue v1 -->
 <!-- who: sales -->
 
 **무엇인가**
 판매는 고객을 고르는 데서 시작하고, 그다음 물건을 스캔합니다. "Pick the customer first — every POS sale is on a customer account."(먼저 고객을 고른다 — POS 판매는 모두 고객 계정에 달린다)
 
 **어떻게**
-1. **+ New sale**(또는 **Customer…**)을 누릅니다. **Customer for this sale** 에서 이름 일부를 적고 고객을 누릅니다.
+1. **+ New sale**(또는 **Customer…**)을 누릅니다. **Customer for this sale** 에서 이름 일부를 — 또는 상호 · 전화번호 · 이메일 · 거리 · 도시 · 우편번호를 — 적고 고객을 누릅니다.
+  줄마다 상호 · 가격 등급과 결제 조건 · 주소 · 연락처가 보여 이름이 비슷한 고객을 가려낼 수 있습니다. 이름 밖에서 맞았으면 무엇으로 맞았는지 작은 줄이 알려 줍니다. 고른 뒤에는 손님 막대 둘째 줄에 상호 · 주소 · 연락처가 나옵니다.
   그 고객에게 기한이 지난 인보이스가 있으면 **Overdue invoices**(연체 인보이스) 창이 열립니다. 읽고 결제를 물어본 뒤 **OK** 를 누릅니다 — 판매를 막지 않습니다([새 판매 오더 시작](01-sales.md#sales-new-order)).
 2. 바코드를 스캔하거나 SKU 를 적고 Enter 를 누릅니다. 가장 나중 물건이 맨 위에 오고, 그 사진이 오른쪽 위에 크게 나옵니다.
 3. 코드가 맞지 않으면 **Find…** 를 눌러 SKU 나 이름으로 찾습니다. "Nothing matched that code exactly — pick from the list."(정확히 맞는 코드가 없다 — 목록에서 고른다)
