@@ -6,8 +6,18 @@
 <title>Web Orders · Asung IMS</title>
 <link rel="stylesheet" href="ims-ui.css">
 <style>
-  /* 이 화면에만 있는 것 — 받은 웹 오더(Shopify) 목록 + 아래 상세 · 모달은 so 화면들과 같은 모양 */
+  /* 이 화면에만 있는 것 — 받은 웹 오더(Shopify) 넓은 목록 → 누르면 왼쪽 좁은 목록 + 오른쪽 상세(wo split v1) · 모달은 so 화면들과 같은 모양 */
   .wowrap{padding:14px;display:flex;flex-direction:column;gap:14px}
+  /* wo split v1 — 줄을 누르면 SO 화면(so.html)과 같은 꼴: 왼쪽 좁은 목록(.list · 공통 ims-ui.css) + 오른쪽 상세(main#detail) · 폭 · 줄 모양은 so.html 의 .list 규칙과 같게 */
+  .list{width:330px;flex:0 0 330px}
+  .list .rows{max-height:calc(100vh - 230px - var(--ims-tabs-h, 0px))}
+  .list .row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .list .row .l{min-width:0}
+  .list .row .pn{font-family:var(--mono);font-size:13px}
+  .list .row .sn{font-size:11.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .list .row .r{text-align:right;white-space:nowrap}
+  .list .row.cur .pn{font-weight:700}
+  .list .opts select{flex:1;min-width:0}
   .wofilt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
   .wofilt select,.wofilt input{border:1px solid var(--line);border-radius:9px;padding:6px 9px;font:inherit;font-size:12.5px}
   .wofilt .sp{flex:1}
@@ -58,6 +68,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
   <button id="logoutBtn">Sign Out</button>
 </header>
 
+<section id="wide">
 <div class="wowrap">
   <div class="card">
     <div class="wofilt">
@@ -83,7 +94,26 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
       <button id="prev">←</button><button id="next">→</button>
     </div>
   </div>
-  <div id="detail"></div>
+</div>
+</section>
+
+<div class="wrap" id="wrapBox" hidden>
+  <section class="list" id="listPanel">
+    <div class="top">
+      <button class="pobtn" id="backWide">‹ All web orders</button>
+      <input type="search" id="nQ" placeholder="Order # · email · customer">
+      <div class="opts">
+        <select id="nState" title="State"></select>
+        <select id="nStore" title="Store"></select>
+      </div>
+    </div>
+    <div class="rows" id="nrows"><div class="msg">Loading…</div></div>
+    <div class="foot">
+      <span class="range" id="nrange"></span><span class="sp"></span>
+      <button id="nprev">←</button><button id="nnext">→</button>
+    </div>
+  </section>
+  <main id="detail"><div class="card"><div class="msg">Select a web order.</div></div></main>
 </div>
 
 <div class="pomodal" id="modal" hidden><div class="pobox" id="modalBox"></div></div>
@@ -109,7 +139,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
    ⭐ 웹 오더는 고치지 않는다(10-08) — 바꿀 일은 SO 화면에서 · 할인은 Shopify 값을 지킨다(판정 433)
    ⚠️ 화면 글자는 영어 · 시각은 imsTs(토론토)
    ───────────────────────────────────────────────────────────── */
-const WO_BUILD = "2026-12-01 · wo hold v2 · dk1";   // 대화 Claude — wo hold v2(shop-hold-2 · asung-wms 8057538): 경고 이름표 pickup_branch_other_region(so.html WEB_WARN 과 같은 글) · DB 무변 ← wo hold v1 · 대화 Claude — wo hold v1(shop-hold-1 · asung-wms 385b8e6): 경고 이름표 둘 더함 — pickup_review · delivery_choice_missing · pickup_carrier_missing 글 고침 · so.html WEB_WARN 과 같은 글 · DB 무변 ← wo dup v1 · 대화 Claude — web-cust-1(판정 1459 ~ 1461 · asung-wms 859439e): 사유 customer_possible_duplicate — 후보(활성 = 고르기 · 비활성 = 「inactive」 · 단추 막음 · 겹친 것 same phone · same name · similar name nearby) · 「Create as new customer…」(shop_order_create_customer · 확인 창에 Shopify 의 이름 · 이메일 · 전화 · 도시 · 우편 · created false 면 기존 손님을 썼다고 알림) · DB 무변 ← 2026-11-01 · wo v4f · dk1:   // 대화 Claude — Caleb 「Asung IMS test Order는 이제 없으니 화면에서도 빼야하지 않을까?」: Store 고르기에서 시험 스토어(shop_store kind test · 뷰에 kind 가 없으면 code · label 의 test)를 뺀다 · 이름표 지도(stores)는 그대로(옛 시험 오더가 목록에 나오면 이름은 보인다) · DB 무변 ← wo v4e:   // 대화 Claude — ovd-2(판정 769): 이름표 customer_overdue(so ovd v1 과 같은 글) ← 2026-10-14 · wo v4d: 대화 Claude — 판정 473(frt-1a): 이름표 freight_estimate_from_shopify(so v5t7 와 같은 글) ← wo v4c:   // 대화 Claude — 판정 470(pay-3a): 이름표 둘 card_payment_recorded · card_payment_failed(so v5t5 와 같은 글) ← wo v4b:   // 대화 Claude — 판정 449 · 469: 이름표 둘(shopify_paid_ims_owed · mark_paid_failed · so v5t4 와 같은 글) ← wo v4a:   // 대화 Claude — 판정 468: 경고 이름표 paid_in_shopify(pay-1a) ← wo v4:   // 대화 Claude — 화면 안 A 마지막: 상세 Totals 를 SO 화면(so v5t1)과 같은 모양 — Shopify ordered · refunded(받기 원문 raw 의 환불 합) · kept · SO 가 만들어진 오더는 머리 아래에 「이 오더는 SO-… 에서 다룬다」 안내(경고 · 결제 · 발송은 SO 화면에서) ← wo v3:   // 대화 Claude — 판정 467: 경고마다 Mark checked / Reopen(shop_order_warning_ack) · 처리됨(refund_due settled · 판정 466)은 초록 · 목록 숫자 · 거르기는 열린 경고만(open_warning_count) · 경고 이름표 셋(refund_due · order_edit_failed · shopify_qty_removed — ful-4a) ← wo v2b:   // 대화 Claude — Caleb 화면 시험: 상세가 Loading 에서 멈춤(lines.filter is not a function) — v2a 가 Promise.all 의 둘째 자리에 새 질의를 넣고 받는 이름은 셋째에 붙였다 → 순서를 맞춤 ← wo v2a:   // 대화 Claude — Caleb 화면 시험 #1008: 픽업 오더의 Branch 칸이 「no ship-to province」 → 「customer picks up here」(shop_order.delivery_method · 판정 454) ← wo v2:   // 대화 Claude — ful-3b: 발송 · 픽업 경고 코드를 사람 말로(ful-2a · 1b · 1c — fulfill_* · fulfilled_in_shopify · refunded_in_shopify · pickup_* · delivery_mixed · tracking_fix_failed) ← wo v1a: 대화 Claude — Open SO 링크가 so.html 의 첫 화면으로 갔다(so.html 은 ?so=<SO 번호> 로 연다 · ?id= 를 모른다 · Caleb 화면 시험) ← wo v1: 대화 Claude — ord-1c: 받은 웹 오더 목록 · 상세(손님 · 브랜치 · 줄 · 까닭 · 경고 · SO 링크 · Shopify 관리자 링크) · 손님 고르기 · 못 찾은 줄 고르기 · 지금 처리
+const WO_BUILD = "2026-12-01 · wo split v1 · dk1";   // 대화 Claude — wo split v1(Caleb 「need review 를 누르면 맨 밑에 떠서 아무것도 없는 것 같은 착시」 · 「ims 의 구조는 모두 같은 모양」 · 안 B): SO 화면과 같은 꼴 — 처음은 넓은 목록 · 줄을 누르면 왼쪽 좁은 목록(.list 330 · 줄 = 번호 · 손님 · 스토어 · 받은 시각 · 금액 · 상태 · 까닭 · 경고 수) + 오른쪽 상세(main#detail) · 「‹ All web orders」 로 넓은 목록(주소 ?… 지움) · 거르기(상태 · 스토어 · 검색)는 두 목록이 같은 값(넓은 칸이 원본 · 좁은 칸은 옮겨 씀) · 쪽 넘김 같은 offset · 사람이 줄을 누를 때만 맨 위로 · 주소 ?id · ?so 는 곧장 나뉜 화면 · 상세 내용 · 단추 무변 · DB 무변 ← wo hold v2 · 대화 Claude — wo hold v2(shop-hold-2 · asung-wms 8057538): 경고 이름표 pickup_branch_other_region(so.html WEB_WARN 과 같은 글) · DB 무변 ← wo hold v1 · 대화 Claude — wo hold v1(shop-hold-1 · asung-wms 385b8e6): 경고 이름표 둘 더함 — pickup_review · delivery_choice_missing · pickup_carrier_missing 글 고침 · so.html WEB_WARN 과 같은 글 · DB 무변 ← wo dup v1 · 대화 Claude — web-cust-1(판정 1459 ~ 1461 · asung-wms 859439e): 사유 customer_possible_duplicate — 후보(활성 = 고르기 · 비활성 = 「inactive」 · 단추 막음 · 겹친 것 same phone · same name · similar name nearby) · 「Create as new customer…」(shop_order_create_customer · 확인 창에 Shopify 의 이름 · 이메일 · 전화 · 도시 · 우편 · created false 면 기존 손님을 썼다고 알림) · DB 무변 ← 2026-11-01 · wo v4f · dk1:   // 대화 Claude — Caleb 「Asung IMS test Order는 이제 없으니 화면에서도 빼야하지 않을까?」: Store 고르기에서 시험 스토어(shop_store kind test · 뷰에 kind 가 없으면 code · label 의 test)를 뺀다 · 이름표 지도(stores)는 그대로(옛 시험 오더가 목록에 나오면 이름은 보인다) · DB 무변 ← wo v4e:   // 대화 Claude — ovd-2(판정 769): 이름표 customer_overdue(so ovd v1 과 같은 글) ← 2026-10-14 · wo v4d: 대화 Claude — 판정 473(frt-1a): 이름표 freight_estimate_from_shopify(so v5t7 와 같은 글) ← wo v4c:   // 대화 Claude — 판정 470(pay-3a): 이름표 둘 card_payment_recorded · card_payment_failed(so v5t5 와 같은 글) ← wo v4b:   // 대화 Claude — 판정 449 · 469: 이름표 둘(shopify_paid_ims_owed · mark_paid_failed · so v5t4 와 같은 글) ← wo v4a:   // 대화 Claude — 판정 468: 경고 이름표 paid_in_shopify(pay-1a) ← wo v4:   // 대화 Claude — 화면 안 A 마지막: 상세 Totals 를 SO 화면(so v5t1)과 같은 모양 — Shopify ordered · refunded(받기 원문 raw 의 환불 합) · kept · SO 가 만들어진 오더는 머리 아래에 「이 오더는 SO-… 에서 다룬다」 안내(경고 · 결제 · 발송은 SO 화면에서) ← wo v3:   // 대화 Claude — 판정 467: 경고마다 Mark checked / Reopen(shop_order_warning_ack) · 처리됨(refund_due settled · 판정 466)은 초록 · 목록 숫자 · 거르기는 열린 경고만(open_warning_count) · 경고 이름표 셋(refund_due · order_edit_failed · shopify_qty_removed — ful-4a) ← wo v2b:   // 대화 Claude — Caleb 화면 시험: 상세가 Loading 에서 멈춤(lines.filter is not a function) — v2a 가 Promise.all 의 둘째 자리에 새 질의를 넣고 받는 이름은 셋째에 붙였다 → 순서를 맞춤 ← wo v2a:   // 대화 Claude — Caleb 화면 시험 #1008: 픽업 오더의 Branch 칸이 「no ship-to province」 → 「customer picks up here」(shop_order.delivery_method · 판정 454) ← wo v2:   // 대화 Claude — ful-3b: 발송 · 픽업 경고 코드를 사람 말로(ful-2a · 1b · 1c — fulfill_* · fulfilled_in_shopify · refunded_in_shopify · pickup_* · delivery_mixed · tracking_fix_failed) ← wo v1a: 대화 Claude — Open SO 링크가 so.html 의 첫 화면으로 갔다(so.html 은 ?so=<SO 번호> 로 연다 · ?id= 를 모른다 · Caleb 화면 시험) ← wo v1: 대화 Claude — ord-1c: 받은 웹 오더 목록 · 상세(손님 · 브랜치 · 줄 · 까닭 · 경고 · SO 링크 · Shopify 관리자 링크) · 손님 고르기 · 못 찾은 줄 고르기 · 지금 처리
 console.log("shopify-orders.html build:", WO_BUILD);
 
 let sb = null, me = null;
@@ -231,15 +261,37 @@ function query(){
   if(t) q = q.or(`name.ilike.%${t}%,email.ilike.%${t}%,customer_name.ilike.%${t}%`);
   return q.order("received_at", { ascending: false }).range(offset, offset + PAGE - 1);
 }
+const isSplit = () => !document.getElementById("wrapBox").hidden;   // wo split v1
+/* wo split v1 — 까닭 · 경고 꼬리표(넓은 목록 Look 칸 · 좁은 목록 같은 글) */
+const lookTags = (r) => `${r.reason_count ? `<span class="chip bad">${r.reason_count} to pick</span>` : ""}${r.open_warning_count ? ` <span class="chip warn" title="${esc(String(r.warning_count))} in all · ${esc(String(r.warning_count - r.open_warning_count))} checked or settled">${r.open_warning_count} open warning${r.open_warning_count === 1 ? "" : "s"}</span>` : r.warning_count ? ` <span class="dim" style="font-size:11.5px">${r.warning_count} checked</span>` : ""}`;
 async function load(){
-  const box = document.getElementById("rows");
+  const split = isSplit();
+  const box = document.getElementById(split ? "nrows" : "rows");
   const { data, error, count } = await query();
   if(error){ box.innerHTML = `<div class="msg err">Could not load — ${esc(error.message)}</div>`; return; }
   const rows = data || [];
-  document.getElementById("range").textContent = count ? `${offset + 1}–${Math.min(offset + PAGE, count)} of ${count}` : "0";
-  document.getElementById("prev").disabled = offset === 0;
-  document.getElementById("next").disabled = offset + PAGE >= (count || 0);
+  const rng = count ? `${offset + 1}–${Math.min(offset + PAGE, count)} of ${count}` : "0";
+  ["range", "nrange"].forEach(i => { document.getElementById(i).textContent = rng; });
+  ["prev", "nprev"].forEach(i => { document.getElementById(i).disabled = offset === 0; });
+  ["next", "nnext"].forEach(i => { document.getElementById(i).disabled = offset + PAGE >= (count || 0); });
   if(!rows.length){ box.innerHTML = '<div class="msg">No web orders here.</div>'; return; }
+  if(split){   // wo split v1 — 좁은 목록(so.html loadList 와 같은 줄 모양)
+    box.innerHTML = rows.map(r => `
+    <div class="row ${r.id === curId ? "cur" : ""}" data-id="${r.id}">
+      <span class="l">
+        <div class="pn">${esc(r.name || "")}${r.is_test ? ' <span class="tag">test</span>' : ""}</div>
+        <div class="sn">${r.customer_name ? esc(r.customer_name) : esc(r.email || "—")}</div>
+        <div class="sn">${esc(r.store_code || "")} · ${esc(imsTs(r.received_at))}${r.so_number ? ` · <span class="mono">${esc(r.so_number)}</span>` : ""}</div>
+      </span>
+      <span class="r">
+        <div class="mono" style="font-size:12.5px">${money(r.total, r.currency_code)}</div>
+        <div style="margin-top:3px">${stChip(r.status)}</div>
+        <div style="margin-top:3px;font-size:12px">${lookTags(r)}</div>
+      </span>
+    </div>`).join("");
+    box.querySelectorAll(".row[data-id]").forEach(el => { el.onclick = () => { window.scrollTo(0, 0); openDetail(el.dataset.id); }; });
+    return;
+  }
   box.innerHTML = `<table><thead><tr>
       <th>Received</th><th>Store</th><th>Order</th><th>Status</th><th>Customer</th><th>Branch</th><th>Sales order</th><th class="num">Total</th><th>Look</th>
     </tr></thead><tbody>${rows.map(r => `
@@ -252,16 +304,42 @@ async function load(){
         <td>${dim(r.location_name)}</td>
         <td>${r.so_number ? `<span class="mono">${esc(r.so_number)}</span> <span class="dim" style="font-size:11.5px">${esc(r.so_status || "")}</span>` : '<span class="dim">—</span>'}</td>
         <td class="num">${money(r.total, r.currency_code)}</td>
-        <td style="font-size:12px">${r.reason_count ? `<span class="chip bad">${r.reason_count} to pick</span>` : ""}${r.open_warning_count ? ` <span class="chip warn" title="${esc(String(r.warning_count))} in all · ${esc(String(r.warning_count - r.open_warning_count))} checked or settled">${r.open_warning_count} open warning${r.open_warning_count === 1 ? "" : "s"}</span>` : r.warning_count ? ` <span class="dim" style="font-size:11.5px">${r.warning_count} checked</span>` : ""}</td>
+        <td style="font-size:12px">${lookTags(r)}</td>
       </tr>`).join("")}</tbody></table>`;
-  box.querySelectorAll("[data-id]").forEach(tr => { tr.onclick = () => openDetail(tr.dataset.id); });
+  box.querySelectorAll("[data-id]").forEach(tr => { tr.onclick = () => { window.scrollTo(0, 0); openDetail(tr.dataset.id); }; });
 }
 function refilter(){ offset = 0; load(); }
+/* wo split v1 — 거르기 두 벌: 넓은 칸(fState · fStore · fQ)이 원본 · query() 는 넓은 칸만 읽는다 · 좁은 칸은 바뀌면 넓은 칸에 옮긴다 */
+function syncNarrow(){
+  document.getElementById("nState").value = document.getElementById("fState").value;
+  document.getElementById("nStore").value = document.getElementById("fStore").value;
+  document.getElementById("nQ").value = document.getElementById("fQ").value;
+}
+function fromNarrow(){
+  document.getElementById("fState").value = document.getElementById("nState").value;
+  document.getElementById("fStore").value = document.getElementById("nStore").value;
+  document.getElementById("fQ").value = document.getElementById("nQ").value;
+  refilter();
+}
+/* wo split v1 — 넓은 목록으로(so.html showWide 와 같은 꼴 · 주소의 ?… 를 지운다) */
+function showWide(){
+  if(location.search) history.replaceState(null, "", location.pathname);
+  curId = null;
+  document.getElementById("wrapBox").hidden = true;
+  document.getElementById("wide").hidden = false;
+  document.getElementById("detail").innerHTML = '<div class="card"><div class="msg">Select a web order.</div></div>';
+  load();
+}
 
 /* ── 상세 ─────────────────────────────────────────── */
 async function openDetail(id){
   curId = id;
-  document.querySelectorAll("#rows tr[data-id]").forEach(tr => tr.classList.toggle("pick", tr.dataset.id === id));
+  if(!isSplit()){   // wo split v1 — 넓은 목록에서 들어오면 나뉜 화면으로 바꾸고 좁은 목록을 그린다
+    document.getElementById("wide").hidden = true;
+    document.getElementById("wrapBox").hidden = false;
+    syncNarrow(); load();
+  }
+  document.querySelectorAll("#nrows .row[data-id]").forEach(el => el.classList.toggle("cur", el.dataset.id === id));
   const box = document.getElementById("detail");
   box.innerHTML = '<div class="card"><div class="msg">Loading…</div></div>';
   const [o, dm, ln] = await Promise.all([   // wo v2b — 질의 순서와 같게(v2a 는 ln · dm 이 뒤바뀌어 상세가 안 열렸다)
@@ -476,6 +554,15 @@ imsAuth.start({ changePw: true }, async (client, meData) => {
   document.getElementById("fClear").onclick = () => { document.getElementById("fState").value = "open"; document.getElementById("fStore").value = ""; document.getElementById("fQ").value = ""; refilter(); };
   document.getElementById("prev").onclick = () => { offset = Math.max(0, offset - PAGE); load(); };
   document.getElementById("next").onclick = () => { offset += PAGE; load(); };
+  /* wo split v1 — 좁은 목록 거르기 · 쪽 넘김 · 돌아가기 */
+  document.getElementById("nState").innerHTML = document.getElementById("fState").innerHTML;
+  document.getElementById("nStore").innerHTML = document.getElementById("fStore").innerHTML;
+  document.getElementById("nState").onchange = fromNarrow;
+  document.getElementById("nStore").onchange = fromNarrow;
+  imsQ("#nQ", fromNarrow);
+  document.getElementById("nprev").onclick = () => { offset = Math.max(0, offset - PAGE); load(); };
+  document.getElementById("nnext").onclick = () => { offset += PAGE; load(); };
+  document.getElementById("backWide").onclick = showWide;
   const pb = document.getElementById("fProcess");
   if(canShop()){ pb.hidden = false; pb.onclick = processNow; }
 
@@ -483,9 +570,9 @@ imsAuth.start({ changePw: true }, async (client, meData) => {
   const pid = imsParam("id"), pso = imsParam("so");
   if(pso){
     const { data } = await sb.from("shop_order_list").select("id").eq("so_id", pso).maybeSingle();
-    if(data){ document.getElementById("fState").value = "all"; await load(); await openDetail(data.id); return; }
+    if(data){ document.getElementById("fState").value = "all"; await openDetail(data.id); return; }   // wo split v1 — 곧장 나뉜 화면(openDetail 이 좁은 목록을 그린다)
   }
-  if(pid){ document.getElementById("fState").value = "all"; await load(); await openDetail(pid); return; }
+  if(pid){ document.getElementById("fState").value = "all"; await openDetail(pid); return; }
   load();
 });
 </script>
