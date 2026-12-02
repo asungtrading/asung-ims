@@ -56,6 +56,7 @@
       <button data-t="newcust">New customers to review<span class="badge zero" id="bNewCust">0</span></button>
       <button data-t="pickup">Pickups not scheduled<span class="badge zero" id="bPickup">0</span></button>
 <button data-t="tasks">My tasks<span class="badge zero" id="bTasks">0</span></button>
+      <button data-t="shopacc" id="tShopAcc" hidden>Shopify accounts to sort<span class="badge zero" id="bShopAcc">0</span></button>
       <span class="sp"></span>
       <select id="wh" title="Branch"><option value="">All branches</option></select>
     </div>
@@ -81,7 +82,7 @@
      Counter orders         WMS 를 거치지 않고 나간 두 번째 길(6-b ③) — 최근 30일 · 누가 내보냈나
    ⚠️ 남은 금액 · 부족분 · stale 판정은 DB 가 준다 — 화면이 다시 계산하지 마라
    ───────────────────────────────────────────────────────────── */
-const ML_BUILD = "2026-11-30 · ml v1.10";   // 대화 Claude — ml v1.10(task-notice-1 · 판정 1747): My tasks 맨 위에 「Notices to read」(cal_task_notices.unread · Got it → cal_task_read) · Task 표는 공지를 뺀다 · 배지 my_tasks = Task + 안 읽은 공지(DB) 와 줄 수가 맞는다 ← 대화 Claude — ml v1.9(cal-3 · 판정 1636): My tasks — 내 것 = t.mine(담당 여럿 중 나 · 옛 열쇠 assignee 로도 선다) · 칸 「With」 = 나 아닌 담당 · Done 은 모두에게 끝(안내 한 줄) ← ml v1.8(cal-2 · 판정 1293 ~ 1296): 「My tasks」 탭 — 배지 = ims_action_counts.my_tasks(머리 숫자 total 에 이미 들어 있다) · 목록 = cal_tasks 에서 담당 = 나 · Open(지난 62 일 ~ 앞 30 일) · 지난 것 · 오늘 것 먼저 · Done 단추 · 줄을 누르면 달력의 그 Task(dashboard.html?task=) ← ml v1.7 // 대화 Claude — ml v1.7(판정 1278 다음 · ims-ui.css ui v2): 다크 모드 — 탭 단추 흰 바탕(글씨는 브라우저 기본이라 다크에서 흰 바탕 위 흰 글씨) · 안내 띠 · 0 배지 · Count & check 안내 상자 셋의 고정 색을 이 화면 이름(--ml-…)과 공통 변수로 · 다크 값은 아래 다크 블록 · 라이트 값 무변 · 동작 무변 ← 대화 Claude — ml v1.6(nb-4b · asung-wms nb-3 6526ce4 · 판정 1176 · Caleb 「mark checked 할때 바로 정리되는게 가장 깔끔」): Sold without stock 의 확인 안 된 줄에 「Count & check…」(매니저 이상) — 창 = so_stock_short_count_view(칸별 장부 · picked · 선반에 있어야 할 수 · 확인 안 된 오더 · seen) · 칸마다 센 개수(음수 칸은 필수 · 다른 칸 더하기 · UNASSIGNED 「no shelf yet」 · 옛 칸 없음 행은 보이기만) → Preview(so_stock_short_count p_commit false) → Count & check(p_commit true · 미리 본 입력 그대로일 때만) · stock_adjust + 그 창고가 없으면(can_count false) 입력 없이 안내 + Mark checked 길 · 확인된 줄에 ADJ 번호 · 같은 줄 동시 확인(23505)은 사람 말 ← 2026-11-06 · ml v1.5;   // 대화 Claude — ml v1.5(fc-pickup-4 · ac-count-1): 여섯째 탭 Pickups not scheduled(fc_pickup_attention_list · Check pickup = EF freightcom pickup_poll) · 배지 다섯을 ims_action_counts 한 번으로(함수가 없으면 옛 길) · All branches 면 바깥 메뉴 배지도 같은 숫자로(window.imsActionBadgeSet) ← 2026-11-03 · ml v1.4: 대화 Claude — ml v1.4(판정 994 · so-inv-branch-1): Unpaid at hand-over 목록 · 배지가 Branch 를 따른다(so_invoice_list.warehouse_id) · All branches 일 때 Branch 칸(이월 인보이스는 「customer's branch」) ← ml v1.3: manual-6 이견 4 · 5: ① New customers to review 배지가 Branch 를 무시했다(목록은 따른다 · 숫자가 어긋남) → 배지도 default_location_name 으로 거른다 ② Sold without stock 의 POS 줄 링크가 pos.html 로 가 빈 화면(끝난 판매는 POS 가 비운다 · pos.html:581) → 모든 줄을 so.html?so= 로 · 채널 꼬리표는 그대로 ← 2026-10-05 · ml v1.2: 대화 Claude — cs-5 ②(판정 240): 탭 「New customers to review」(뷰 customer_review_list · 줄 → customers.html?id= · 그 화면의 Reviewed 는 master 만) ← ml v1.1 대화 Claude — 탭 제목 Action Centre(캐나다 철자 · Caleb 2026-10-01) ← ml v1
+const ML_BUILD = "2026-12-02 · ml v1.11";   // 대화 Claude — ml v1.11(b2b-4s-2 · 판정 1822): 탭 「Shopify accounts to sort」 — 배지 = shop_company_skip_counts(null).to_sort(창고와 무관 · 회사 동기화가 건너뛴 줄 중 직원이 볼 줄) · 탭 = 이유별 숫자 + Shopify Accounts 화면으로 가는 링크 · 창구가 없거나 실패하면 탭을 숨긴다 · 바깥 메뉴 배지(ims_action_counts)에는 안 들어간다 ← 대화 Claude — ml v1.10(task-notice-1 · 판정 1747): My tasks 맨 위에 「Notices to read」(cal_task_notices.unread · Got it → cal_task_read) · Task 표는 공지를 뺀다 · 배지 my_tasks = Task + 안 읽은 공지(DB) 와 줄 수가 맞는다 ← 대화 Claude — ml v1.9(cal-3 · 판정 1636): My tasks — 내 것 = t.mine(담당 여럿 중 나 · 옛 열쇠 assignee 로도 선다) · 칸 「With」 = 나 아닌 담당 · Done 은 모두에게 끝(안내 한 줄) ← ml v1.8(cal-2 · 판정 1293 ~ 1296): 「My tasks」 탭 — 배지 = ims_action_counts.my_tasks(머리 숫자 total 에 이미 들어 있다) · 목록 = cal_tasks 에서 담당 = 나 · Open(지난 62 일 ~ 앞 30 일) · 지난 것 · 오늘 것 먼저 · Done 단추 · 줄을 누르면 달력의 그 Task(dashboard.html?task=) ← ml v1.7 // 대화 Claude — ml v1.7(판정 1278 다음 · ims-ui.css ui v2): 다크 모드 — 탭 단추 흰 바탕(글씨는 브라우저 기본이라 다크에서 흰 바탕 위 흰 글씨) · 안내 띠 · 0 배지 · Count & check 안내 상자 셋의 고정 색을 이 화면 이름(--ml-…)과 공통 변수로 · 다크 값은 아래 다크 블록 · 라이트 값 무변 · 동작 무변 ← 대화 Claude — ml v1.6(nb-4b · asung-wms nb-3 6526ce4 · 판정 1176 · Caleb 「mark checked 할때 바로 정리되는게 가장 깔끔」): Sold without stock 의 확인 안 된 줄에 「Count & check…」(매니저 이상) — 창 = so_stock_short_count_view(칸별 장부 · picked · 선반에 있어야 할 수 · 확인 안 된 오더 · seen) · 칸마다 센 개수(음수 칸은 필수 · 다른 칸 더하기 · UNASSIGNED 「no shelf yet」 · 옛 칸 없음 행은 보이기만) → Preview(so_stock_short_count p_commit false) → Count & check(p_commit true · 미리 본 입력 그대로일 때만) · stock_adjust + 그 창고가 없으면(can_count false) 입력 없이 안내 + Mark checked 길 · 확인된 줄에 ADJ 번호 · 같은 줄 동시 확인(23505)은 사람 말 ← 2026-11-06 · ml v1.5;   // 대화 Claude — ml v1.5(fc-pickup-4 · ac-count-1): 여섯째 탭 Pickups not scheduled(fc_pickup_attention_list · Check pickup = EF freightcom pickup_poll) · 배지 다섯을 ims_action_counts 한 번으로(함수가 없으면 옛 길) · All branches 면 바깥 메뉴 배지도 같은 숫자로(window.imsActionBadgeSet) ← 2026-11-03 · ml v1.4: 대화 Claude — ml v1.4(판정 994 · so-inv-branch-1): Unpaid at hand-over 목록 · 배지가 Branch 를 따른다(so_invoice_list.warehouse_id) · All branches 일 때 Branch 칸(이월 인보이스는 「customer's branch」) ← ml v1.3: manual-6 이견 4 · 5: ① New customers to review 배지가 Branch 를 무시했다(목록은 따른다 · 숫자가 어긋남) → 배지도 default_location_name 으로 거른다 ② Sold without stock 의 POS 줄 링크가 pos.html 로 가 빈 화면(끝난 판매는 POS 가 비운다 · pos.html:581) → 모든 줄을 so.html?so= 로 · 채널 꼬리표는 그대로 ← 2026-10-05 · ml v1.2: 대화 Claude — cs-5 ②(판정 240): 탭 「New customers to review」(뷰 customer_review_list · 줄 → customers.html?id= · 그 화면의 Reviewed 는 master 만) ← ml v1.1 대화 Claude — 탭 제목 Action Centre(캐나다 철자 · Caleb 2026-10-01) ← ml v1
 console.log("manager-list.html build:", ML_BUILD);
 
 let sb = null, me = null, rank = 0, tab = "short", whId = "", whName = "", WHS = [], IMMEDIATE = [];
@@ -106,9 +107,11 @@ async function loadBadges(){
   badge("bShort", data.short || 0); badge("bUnpaid", data.unpaid || 0); badge("bPos", data.pos || 0);
   badge("bNewCust", data.new_customers || 0); badge("bPickup", data.pickups || 0);
   badge("bTasks", data.my_tasks || 0);   // ml v1.8 — 창고와 무관
+  loadShopAcc();   // ml v1.11
   if(!whId && typeof window.imsActionBadgeSet === "function") window.imsActionBadgeSet(data.total || 0);   // 바깥 메뉴도 같은 숫자(All branches)
 }
 async function loadBadgesOld(){
+  loadShopAcc();   // ml v1.11
   const pk = await sb.rpc("fc_pickup_attention_list", { p_warehouse_id: whId || null });
   if(!pk.error && pk.data) badge("bPickup", pk.data.count || 0);
   const [sh, un, po, nc] = await Promise.all([
@@ -145,6 +148,7 @@ async function show(){
   if(tab === "newcust") return showNewCust(box);
   if(tab === "pickup")  return showPickup(box);
   if(tab === "tasks")   return showTasks(box);
+  if(tab === "shopacc") return showShopAcc(box);
 }
 
 /* ⑦ My tasks(ml v1.8 · cal-2) — 내가 담당인 Open Task · 지난 것 · 오늘 것 먼저 · 앞 30 일까지
@@ -465,6 +469,37 @@ async function showPickup(box){
       loadBadges(); show();
     };
   });
+}
+
+/* ⑧ Shopify accounts to sort(ml v1.11 · b2b-4s-2 · 판정 1822) — 숫자는 shop_company_skip_counts 한 곳 · 정리는 Shopify Accounts 화면에서
+   ⚠️ 0.5 초 남짓 드는 창구라 배지는 다른 것을 그린 뒤 따로 부른다 · 실패(권한 · 함수 없음)면 탭을 숨긴다 */
+let SHOPACC = null;
+const SA_LBL = { not_wholesale_tier: "Not on a wholesale tier", email_multiple: "Email on several customers", inactive_customer_email: "Email on an inactive customer",
+  no_email: "Account has no email", address_incomplete: "Address incomplete", no_address: "No address", zone_unknown: "Province not recognised",
+  country_unknown: "Country not recognised", terms_unmapped: "Payment term not matched", no_catalog: "No catalog for the tier", no_market: "No market for the tier",
+  customer_inactive: "Customer inactive", no_account: "No Shopify account", possible_duplicate: "Looks like an existing customer", no_name: "Account has no name",
+  create_blocked: "Customer could not be made", staff_account: "Staff account" };
+async function loadShopAcc(){
+  const t = document.getElementById("tShopAcc");
+  try{
+    const { data, error } = await sb.rpc("shop_company_skip_counts", { p_store: null });
+    if(error || !data){ t.hidden = true; SHOPACC = null; return; }
+    SHOPACC = data; t.hidden = false; badge("bShopAcc", data.to_sort || 0);
+  }catch(e){ t.hidden = true; SHOPACC = null; }
+}
+async function showShopAcc(box){
+  if(!SHOPACC) await loadShopAcc();
+  const d = SHOPACC;
+  if(!d){ box.innerHTML = '<div class="msg">Not available.</div>'; return; }
+  const st = (d.stores || []);
+  box.innerHTML = (st.length ? st.map(s => `<h4 class="sec">${esc(String(s.code || "").toUpperCase())} — ${esc(String(s.to_sort || 0))} to sort${Number(s.dismissed) ? ` · ${esc(String(s.dismissed))} set aside` : ""}${Number(s.auto_hidden) ? ` · ${esc(String(s.auto_hidden))} left out by rule` : ""}</h4>
+      ${(s.reasons || []).length ? `<table><thead><tr><th>Reason</th><th class="num">To sort</th><th class="num">Set aside</th><th class="num">Left out by rule</th><th></th></tr></thead><tbody>
+      ${(s.reasons || []).map(r => `<tr><td>${esc(SA_LBL[r.reason] || r.reason)}</td><td class="num">${Number(r.shown) ? `<b>${esc(String(r.shown))}</b>` : '<span class="dim">0</span>'}</td>
+        <td class="num">${esc(String(r.dismissed || 0))}</td><td class="num">${esc(String(r.auto_hidden || 0))}</td>
+        <td>${Number(r.shown) ? `<a class="lnk" href="shopify-accounts.html?reason=${encodeURIComponent(r.reason)}">Open</a>` : ""}</td></tr>`).join("")}</tbody></table>` : '<div class="msg">Nothing skipped.</div>'}`).join("")
+    : '<div class="msg">No store syncs companies.</div>')
+    + `<div class="sosub">Accounts and customers the Shopify company sync skipped. Sort them on <a class="lnk" href="shopify-accounts.html">Shopify Accounts</a> before the B2B switch-over — link the account to the right customer, let it become a new customer, fix the customer, or set the row aside.
+      Rows left out by rule (accounts without the wholesale tag, staff accounts) are only counted.</div>`;
 }
 
 /* ── 시작 ── */

@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Accounts · Asung IMS</title>
+<link rel="stylesheet" href="ims-ui.css">
+<style>
+  /* 회사 동기화(B2B)가 건너뛴 줄 — 넓은 목록 → 누르면 왼쪽 좁은 목록 + 오른쪽 상세(Web Orders · SO 화면과 같은 꼴) */
+  .sawrap{padding:14px;display:flex;flex-direction:column;gap:14px}
+  .list{width:330px;flex:0 0 330px}
+  .list .rows{max-height:calc(100vh - 230px - var(--ims-tabs-h, 0px))}
+  .list .row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .list .row .l{min-width:0}
+  .list .row .pn{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .list .row .sn{font-size:11.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .list .row .r{text-align:right;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  .list .row .r .chip{display:inline-block;line-height:1.4}
+  .list .row.cur .pn{font-weight:800}
+  .list .opts select{flex:1;min-width:0}
+  .safilt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .safilt select,.safilt input[type=search]{border:1px solid var(--line);border-radius:9px;padding:6px 9px;font:inherit;font-size:12.5px}
+  .safilt .sp{flex:1}
+  .safilt label{font-size:12.5px;display:flex;gap:5px;align-items:center}
+  .sasum{padding:10px 14px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+  .sasum b{color:var(--ink)}
+  tr[data-k]{cursor:pointer}
+  tr.pick td{background:var(--sa-pick)}
+  tr.dis td{opacity:.6}
+  .sabar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .sabar h3{margin:0;font-size:16px}
+  .sabar .sp{flex:1}
+  .kv{display:grid;grid-template-columns:160px 1fr;gap:6px 14px;padding:12px 14px;font-size:13px}
+  .kv > div:nth-child(odd){color:var(--muted);font-size:12px}
+  .sasec{padding:10px 14px;border-top:1px solid var(--line)}
+  .sasec h4{margin:0 0 8px;font-size:13px}
+  .todo{border:1px solid var(--sa-todo-line);background:var(--sa-todo-bg);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55}
+  .mgr{border:1px solid var(--sa-mgr-line);background:var(--sa-mgr-bg);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:12.5px}
+  .miss{display:inline-block;border:1px solid var(--sa-miss-line);background:var(--sa-miss-bg);color:var(--sa-miss);border-radius:7px;padding:0 6px;margin:0 4px 2px 0;font-size:11.5px;font-weight:600}
+  .cand{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+  .cand .nm{font-weight:600}
+  .cand .sp{flex:1}
+  .hint{display:inline-block;border:1px solid var(--sa-hint-line);background:var(--sa-hint-bg);border-radius:7px;padding:0 6px;font-size:11px;font-weight:600}
+  .pomodal[hidden]{display:none}
+  .pobox input[type=text],.pobox textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;box-sizing:border-box}
+  .pobox textarea{min-height:70px}
+</style>
+<style id="imsDarkPalette">/* 이 화면의 색 이름(라이트 값) · 다크 값은 ims-ui.css ui v2 와 같은 조건(IMS · POS) */
+:root{--sa-pick:#f3f6ff;--sa-todo-line:#c7d2fe;--sa-todo-bg:#f5f7ff;--sa-mgr-line:#fedf89;--sa-mgr-bg:#fffaeb;--sa-miss-line:#f5c2c0;--sa-miss-bg:#fef3f2;--sa-miss:#b42318;--sa-hint-line:#abefc6;--sa-hint-bg:#ecfdf3}
+html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--sa-pick:#1c2129;--sa-todo-line:#2c3d66;--sa-todo-bg:#1a2233;--sa-mgr-line:#76632d;--sa-mgr-bg:#2e2614;--sa-miss-line:#76302d;--sa-miss-bg:#3a1f1d;--sa-miss:#f87171;--sa-hint-line:#2d764a;--sa-hint-bg:#15291f}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="brand">ASUNG IMS</span>
+  <span class="dim" style="font-size:10.5px" id="buildTag"></span>
+  <span class="sp"></span>
+  <span class="who" id="who"></span>
+  <button title="Main menu">☰ Menu</button>
+  <button id="logoutBtn">Sign Out</button>
+</header>
+
+<section id="wide">
+<div class="sawrap">
+  <div class="card">
+    <div class="safilt">
+      <select id="fStore" title="Store" hidden></select>
+      <select id="fReason" title="Reason"><option value="">All reasons</option></select>
+      <input type="search" id="fQ" placeholder="Name · email" style="width:220px">
+      <label><input type="checkbox" id="fDis"> Show set aside</label>
+      <span class="sp"></span>
+      <button class="pobtn" id="fUnlink" hidden title="Remove a link staff made by mistake">Undo a link…</button>
+      <button class="pobtn" id="fClear">Clear</button>
+    </div>
+    <div class="sasum" id="sum">Counting…</div>
+    <div id="rows"><div class="msg">Loading…</div></div>
+  </div>
+</div>
+</section>
+
+<div class="wrap" id="wrapBox" hidden>
+  <section class="list" id="listPanel">
+    <div class="top">
+      <button class="pobtn" id="backWide">‹ All accounts</button>
+      <input type="search" id="nQ" placeholder="Name · email">
+      <div class="opts"><select id="nReason" title="Reason"></select></div>
+    </div>
+    <div class="rows" id="nrows"><div class="msg">Loading…</div></div>
+    <div class="foot"><span class="range" id="nrange"></span></div>
+  </section>
+  <main id="detail"><div class="card"><div class="msg">Select a row.</div></div></main>
+</div>
+
+<div class="pomodal" id="modal" hidden><div class="pobox" id="modalBox"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="ims-config.js"></script>
+<script src="ims-ui.js"></script>
+<script src="ims-auth.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+   Shopify Accounts — 회사 동기화(B2B)가 건너뛴 줄을 직원이 정리하는 화면 1판 (2026-12-02 · 대화 Claude · b2b-4s-2)
+   판정 1816 ~ 1823(번호는 다음 문서 차수에서 확정) · DB b2b-4s-1(20261202030000)
+   읽기: shop_company_skips(p_store, p_reason, p_show_dismissed) — 줄 · shop_company_skip_counts(p_store) — 숫자(1818 로 뺀 줄은 숫자만)
+         shop_store_list — 스토어 이름 · Shopify 주소(계정 열기 링크)
+   쓰기(모두 sales · 미리 보기 p_commit false → 저장 true):
+     shop_company_link(p_store, p_shopify_customer_gid, p_customer_id, p_commit) — 계정을 고른 손님에 잇기(이메일 여럿 · 중복 후보 · 체인은 본사 먼저 · 1820)
+     shop_company_signup_allow(p_store, p_shopify_customer_gid, p_commit) — 중복 후보로 멈춘 가입 계정을 「새 손님」 으로
+     shop_company_dismiss(p_store, p_reason, p_customer_id | p_shopify_customer_gid, p_note, p_commit) · shop_company_dismiss_undo(…) — 두기 · 되살리기(1818)
+     shop_company_unlink(p_store, p_shopify_customer_gid, p_commit) — 직원이 이은 짝 끊기 · Shopify 연락처가 붙기 전에만(1817)
+   ⭐ 줄 열쇠 = 이유 + (손님 줄이면 customer_id · 계정 줄이면 gid) — 손님 줄에도 첫 계정 gid 가 실려 오므로 customer_id 를 먼저 본다
+   ⭐ 등급 바꾸기 · 꺼진 손님 다시 켜기는 Customers 화면에서 master 만(1819) — 이 화면은 안내 + 링크
+   ⚠️ 화면 글자는 영어 · 시각은 imsTs(토론토) · 판단(모자란 칸 · 후보 순서 · 숨김)은 DB 가 한다 — 화면이 다시 계산하지 않는다
+   ───────────────────────────────────────────────────────────── */
+const SA_BUILD = "2026-12-02 · sa v1";
+console.log("shopify-accounts.html build:", SA_BUILD);
+
+let sb = null, me = null, storeId = null, STORES = {}, ROWS = [], curKey = null, COUNTS = null;
+const canSales  = () => !!(window.imsAuth && imsAuth.canWrite && imsAuth.canWrite("sales"));
+const canMaster = () => !!(window.imsAuth && imsAuth.canWrite && imsAuth.canWrite("master"));
+
+const RSN = {   // [이름, 칩 색, 할 일]
+  email_multiple:          ["Email on several customers", "warn", "This Shopify account's email is on more than one IMS customer. Pick the customer this account belongs to. For a chain, the head office is listed first."],
+  inactive_customer_email: ["Email on an inactive customer", "warn", "The account's email belongs to an inactive IMS customer. Reactivate that customer in Customers (manager), or link the account to another active customer."],
+  no_email:                ["Account has no email", "", "The Shopify account has no email, so IMS cannot match it. Link it to a customer by hand, or set it aside."],
+  possible_duplicate:      ["Looks like an existing customer", "bad", "IMS was about to make a new customer from this sign-up, but it looks like a customer already in IMS. Link it to that customer — or, if it really is a new business, create it as a new customer."],
+  no_name:                 ["Account has no name", "", "The sign-up has no company or person name. It is tried again when the customer fills it in on Shopify. You can also link it to a customer by hand."],
+  create_blocked:          ["Customer could not be made", "bad", "IMS could not make a customer from this sign-up. Read the details below, then link it to a customer or make the customer by hand in Customers."],
+  not_wholesale_tier:      ["Not on a wholesale tier", "", "This customer's IMS price tier is not Wholesale, so no Shopify company is made. If they are a wholesale customer, a manager changes the price tier in Customers. If not, set the row aside."],
+  address_incomplete:      ["Address incomplete", "warn", "The customer's address is missing something Shopify needs. Fill in the missing parts in Customers."],
+  no_address:              ["No address", "warn", "The customer has no shipping or billing address. Add one in Customers."],
+  zone_unknown:            ["Province not recognised", "warn", "The province on the customer's address could not be read. Fix it in Customers (for example ON, AB, QC)."],
+  country_unknown:         ["Country not recognised", "warn", "The country on the customer's address could not be read. Fix it in Customers."],
+  terms_unmapped:          ["Payment term not matched", "", "The customer's payment term has no Shopify match. Ask IT."],
+  no_catalog:              ["No catalog for the tier", "", "There is no Shopify catalog for this customer's discount group. Ask IT."],
+  no_market:               ["No market for the tier", "", "There is no Shopify market for this customer's discount group. Ask IT."],
+  customer_inactive:       ["Customer inactive", "", "The customer is inactive in IMS. Reactivate it in Customers (manager) if they still buy."],
+  no_account:              ["No Shopify account", "", "The customer had a company but no Shopify account is linked any more."],
+  staff_account:           ["Staff account", "", "A staff account in Shopify — it is not made a company."],
+};
+const MISS = { line1: "street", city: "city", postal_code: "postal code", province: "province", country: "country", address: "address", payment_term: "payment term", catalog: "catalog", market: "market" };
+const HINT = { parent: ["head office", "Other customers in this list have this one as their parent"], same_name: ["same name", "The customer's name is the same as the Shopify account's name"], hq_word: ["HQ", "The name says HQ or head office"] };
+const rsnName = (r) => (RSN[r] || [r])[0];
+const rsnChip = (r) => `<span class="chip ${(RSN[r] || [r, ""])[1]}">${esc(rsnName(r))}</span>`;
+const dv = (v) => (v === null || v === undefined || v === "") ? '<span class="dim">—</span>' : esc(v);
+const keyOf = (r) => r.reason + "|" + (r.customer_id ? "c:" + r.customer_id : "a:" + (r.shopify_customer_gid || ""));
+const isCust = (r) => !!r.customer_id;
+const gidNum = (g) => { const m = String(g || "").match(/(\d+)$/); return m ? m[1] : ""; };
+const acctUrl = (gid) => { const s = STORES[storeId]; if(!s || !gid) return ""; const h = String(s.shop_domain || "").replace(/\.myshopify\.com$/i, ""); const n = gidNum(gid); return h && n ? `https://admin.shopify.com/store/${encodeURIComponent(h)}/customers/${n}` : ""; };
+const nameOf = (r) => isCust(r) ? (r.customer_name || "") : (r.account_name || r.account_email || "");
+const placeOf = (r) => { const a = r.address || {}; return [a.city, a.province, a.country && a.country !== "CA" ? a.country : null].filter(Boolean).join(", "); };
+function ordersOf(r){
+  const d = r.detail || {};
+  if(isCust(r)){ const n = Number(d.ims_store_tier_orders || 0) + Number(d.store_web_orders || 0); return n ? String(n) + (d.last_order_date ? " · last " + d.last_order_date : "") : ""; }
+  return Number(d.shopify_orders || 0) ? String(d.shopify_orders) + " in Shopify" : "";
+}
+const missHtml = (r) => (r.missing || []).map(m => `<span class="miss">${esc(MISS[m] || m)}</span>`).join("");
+
+function modalOpen(html){ document.getElementById("modalBox").innerHTML = html; document.getElementById("modal").hidden = false; }
+function modalClose(){ document.getElementById("modal").hidden = true; document.getElementById("modalBox").innerHTML = ""; }
+function wireClose(){ document.querySelectorAll('#modalBox [data-m="close"]').forEach(b => { b.onclick = modalClose; }); }
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !document.getElementById("modal").hidden) modalClose(); });
+function modalErr(title, err){ modalOpen(`<h4>${esc(title)}</h4><div class="pbody"><div class="msg err">${esc((err && err.message) || String(err))}</div></div><div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Close</button></div>`); wireClose(); }
+
+/* ── 숫자 · 줄 읽기 ─────────────────────────────────── */
+async function loadCounts(){
+  const { data, error } = await sb.rpc("shop_company_skip_counts", { p_store: storeId });
+  const box = document.getElementById("sum");
+  if(error || !data){ box.innerHTML = `<span class="err">${esc((error && error.message) || "Could not count")}</span>`; return; }
+  COUNTS = data;
+  const s = (data.stores || [])[0] || { to_sort: 0, auto_hidden: 0, dismissed: 0, reasons: [] };
+  const rs = s.reasons || [];
+  const auto = rs.filter(r => Number(r.auto_hidden)).map(r => `${esc(String(r.auto_hidden))} ${esc(r.reason === "staff_account" ? "staff accounts" : r.reason === "not_wholesale_tier" ? "without the wholesale tag" : rsnName(r.reason).toLowerCase())}`);
+  box.innerHTML = `<b>${esc(String(s.to_sort || 0))}</b> to sort` + (Number(s.dismissed) ? ` · ${esc(String(s.dismissed))} set aside` : "")
+    + (auto.length ? ` · left out by rule and only counted: ${auto.join(" · ")}` : "")
+    + `<div style="margin-top:3px">Sort every row before the B2B switch-over — then each wholesale customer on Shopify has a company and keeps seeing prices.</div>`;
+  if(typeof window.imsActionBadgeSet === "function"){ /* 바깥 메뉴 배지는 ims_action_counts 몫 — 건드리지 않는다 */ }
+}
+async function loadRows(){
+  const { data, error } = await sb.rpc("shop_company_skips", { p_store: storeId, p_reason: null, p_show_dismissed: document.getElementById("fDis").checked });
+  if(error){ ["rows", "nrows"].forEach(i => { document.getElementById(i).innerHTML = `<div class="msg err">Could not load — ${esc(error.message)}</div>`; }); ROWS = []; return; }
+  ROWS = data || [];
+  const used = [...new Set(ROWS.map(r => r.reason))];
+  ["fReason", "nReason"].forEach(id => {
+    const el = document.getElementById(id), v = el.value;
+    el.innerHTML = '<option value="">All reasons</option>' + used.map(r => `<option value="${esc(r)}">${esc(rsnName(r))} (${ROWS.filter(x => x.reason === r).length})</option>`).join("");
+    if(v && used.includes(v)) el.value = v; else if(v){ el.insertAdjacentHTML("beforeend", `<option value="${esc(v)}">${esc(rsnName(v))} (0)</option>`); el.value = v; }
+  });
+  render();
+}
+function filtered(){
+  const rs = document.getElementById("fReason").value, t = document.getElementById("fQ").value.trim().toLowerCase();
+  return ROWS.filter(r => (!rs || r.reason === rs) && (!t || [nameOf(r), r.account_email, r.customer_name, r.account_name, ...(((r.detail || {}).customers) || []).map(c => c.name)].some(x => String(x || "").toLowerCase().includes(t))));
+}
+const isSplit = () => !document.getElementById("wrapBox").hidden;
+function render(){
+  const rows = filtered();
+  document.getElementById("nrange").textContent = rows.length + " of " + ROWS.length;
+  if(isSplit()){
+    const box = document.getElementById("nrows");
+    box.innerHTML = rows.length ? rows.map(r => `<div class="row ${keyOf(r) === curKey ? "cur" : ""}" data-k="${esc(keyOf(r))}">
+        <span class="l"><div class="pn">${esc(nameOf(r) || "—")}</div>
+          <div class="sn">${esc(isCust(r) ? (r.account_email || "no account email") : (r.account_email || "no email"))}</div>
+          <div class="sn">${esc(placeOf(r) || "")}</div></span>
+        <span class="r">${rsnChip(r.reason)}${r.dismissed ? '<span class="dim" style="font-size:11px">set aside</span>' : ""}</span></div>`).join("")
+      : '<div class="msg">Nothing here.</div>';
+    box.querySelectorAll(".row[data-k]").forEach(el => { el.onclick = () => { window.scrollTo(0, 0); openDetail(el.dataset.k); }; });
+    return;
+  }
+  const box = document.getElementById("rows");
+  if(!rows.length){ box.innerHTML = `<div class="msg">${ROWS.length ? "No row matches." : "Nothing to sort."}</div>`; return; }
+  box.innerHTML = `<table><thead><tr><th>Reason</th><th>Name</th><th>Email</th><th>Tier</th><th>Place</th><th>Signed up</th><th>Orders</th><th>Missing · note</th></tr></thead><tbody>
+    ${rows.map(r => `<tr data-k="${esc(keyOf(r))}" class="${keyOf(r) === curKey ? "pick" : ""}${r.dismissed ? " dis" : ""}">
+      <td>${rsnChip(r.reason)}</td>
+      <td><b>${esc(nameOf(r) || "—")}</b>${isCust(r) ? "" : ' <span class="dim" style="font-size:11px">Shopify account</span>'}</td>
+      <td>${dv(r.account_email)}</td>
+      <td>${dv(r.price_tier)}</td>
+      <td>${dv(placeOf(r))}</td>
+      <td>${dv((r.detail || {}).signed_up)}</td>
+      <td>${dv(ordersOf(r))}</td>
+      <td>${missHtml(r)}${r.reason === "email_multiple" ? `<span class="dim" style="font-size:11.5px">${esc(String(((r.detail || {}).customers || []).length))} customers</span>` : ""}${r.dismissed && r.dismiss ? `<span class="dim" style="font-size:11.5px">set aside by ${esc(r.dismiss.by || "")}${r.dismiss.note ? " — " + esc(r.dismiss.note) : ""}</span>` : ""}</td>
+    </tr>`).join("")}</tbody></table>`;
+  box.querySelectorAll("tr[data-k]").forEach(tr => { tr.onclick = () => { window.scrollTo(0, 0); openDetail(tr.dataset.k); }; });
+}
+function showWide(){
+  if(location.search) history.replaceState(null, "", location.pathname);
+  curKey = null;
+  document.getElementById("wrapBox").hidden = true;
+  document.getElementById("wide").hidden = false;
+  document.getElementById("detail").innerHTML = '<div class="card"><div class="msg">Select a row.</div></div>';
+  render();
+}
+function syncNarrow(){ document.getElementById("nReason").value = document.getElementById("fReason").value; document.getElementById("nQ").value = document.getElementById("fQ").value; }
+function fromNarrow(){ document.getElementById("fReason").value = document.getElementById("nReason").value; document.getElementById("fQ").value = document.getElementById("nQ").value; render(); }
+
+/* ── 상세 ─────────────────────────────────────────── */
+function openDetail(k){
+  curKey = k;
+  if(!isSplit()){ document.getElementById("wide").hidden = true; document.getElementById("wrapBox").hidden = false; syncNarrow(); }
+  render();
+  const box = document.getElementById("detail");
+  const r = ROWS.find(x => keyOf(x) === k);
+  if(!r){ box.innerHTML = '<div class="card"><div class="msg">This row has left the list — it was sorted. Pick another row.</div></div>'; return; }
+  const d = r.detail || {}, can = canSales(), a = r.address || {};
+  const todo = (RSN[r.reason] || [r.reason, "", ""])[2];
+  const sUrl = acctUrl(r.shopify_customer_gid);
+  let kv = "";
+  if(isCust(r)){
+    const accs = Array.isArray(d.accounts) ? d.accounts : [];
+    kv = `<div>Customer</div><div><a class="lnk" href="customers.html?id=${encodeURIComponent(r.customer_id)}">${esc(r.customer_name || "")}</a> <span class="dim">· ${esc(r.price_tier || "")}</span></div>
+      <div>Shopify account${accs.length > 1 ? "s" : ""}</div><div>${accs.length ? accs.map(x => `${esc(x.name || x.email || "")} <span class="dim">· ${esc(x.email || "")}${x.is_wholesale ? " · wholesale tag" : " · no wholesale tag"} · linked by ${esc(x.how || "")}</span>${acctUrl(x.gid) ? ` <a class="lnk" href="${esc(acctUrl(x.gid))}" target="_blank" rel="noopener">Open in Shopify</a>` : ""}`).join("<br>") : '<span class="dim">none</span>'}</div>
+      <div>Address used</div><div>${a.source === "customer_address" ? `${esc([a.line1, a.line2].filter(Boolean).join(", ") || "—")}<br>${esc([a.city, a.province, a.postal_code, a.country].filter(Boolean).join(" · "))} <span class="dim">· ${esc(a.type || "")}</span>` : '<span class="dim">no address</span>'}</div>
+      ${(r.missing || []).length ? `<div>Missing</div><div>${missHtml(r)}</div>` : ""}
+      <div>Orders</div><div>${esc(String(Number(d.ims_store_tier_orders || 0)))} on the store's tier · ${esc(String(Number(d.store_web_orders || 0)))} web · ${esc(String(Number(d.aone_web_orders || 0)))} aonebeauty.com${d.last_order_date ? ` <span class="dim">· last ${esc(d.last_order_date)}</span>` : ""}</div>
+      <div>Company in Shopify</div><div>${r.has_company ? "yes — made before" : '<span class="dim">no</span>'}</div>`;
+  } else {
+    kv = `<div>Shopify account</div><div><b>${esc(r.account_name || "")}</b> <span class="dim">· ${esc(r.account_email || "no email")}</span>${sUrl ? ` <a class="lnk" href="${esc(sUrl)}" target="_blank" rel="noopener">Open in Shopify</a>` : ""}</div>
+      <div>Place</div><div>${dv(placeOf(r))}</div>
+      <div>Signed up</div><div>${dv(d.signed_up)}</div>
+      <div>Orders in Shopify</div><div>${esc(String(Number(d.shopify_orders || 0)))}</div>
+      ${(r.missing || []).length ? `<div>Missing</div><div>${missHtml(r)}</div>` : ""}
+      ${d.tried_at ? `<div>Tried</div><div class="dim">${esc(imsTs(d.tried_at))}</div>` : ""}`;
+  }
+  /* 할 일 칸 */
+  let act = "";
+  if(r.reason === "email_multiple" || r.reason === "inactive_customer_email"){
+    const cs = Array.isArray(d.customers) ? d.customers : [];
+    act = cs.map(c => `<div class="cand"><span class="nm">${esc(c.name || "")}</span>
+        <span class="dim" style="font-size:12px">${esc(c.price_tier || "")}${c.is_active === false ? " · inactive" : ""}</span>
+        ${(c.hints || []).map(h => `<span class="hint" title="${esc((HINT[h] || [h, ""])[1])}">${esc((HINT[h] || [h])[0])}</span>`).join(" ")}
+        <span class="sp"></span>
+        <a class="lnk" href="customers.html?id=${encodeURIComponent(c.customer_id)}" target="_blank" rel="noopener">Open</a>
+        ${c.is_active === false ? (canMaster() ? '<span class="dim" style="font-size:12px">reactivate in Customers first</span>' : '<span class="dim" style="font-size:12px">inactive — a manager reactivates it in Customers</span>')
+          : (can ? `<button class="pobtn" data-link="${esc(c.customer_id)}" data-ln="${esc(c.name || "")}">Link to this customer…</button>` : "")}</div>`).join("") || '<div class="dim">No candidate customers.</div>';
+    if(r.reason === "inactive_customer_email" && !canMaster()) act += `<div class="mgr"><b>Manager needed</b> — only a manager can reactivate a customer in Customers. Once it is active again, this row leaves the list by itself.</div>`;
+  } else if(r.reason === "possible_duplicate"){
+    const t = d.tried || {}, cs = Array.isArray(t.candidates) ? t.candidates : [], nc = t.new_customer || {};
+    const ML = { phone: "same phone", name: "same name", similar: "similar name nearby", postal: "same postal code" };
+    act = `<div class="dim" style="font-size:12px;margin-bottom:6px">From the sign-up: ${esc([nc.name, nc.email, nc.phone, nc.city, nc.postal_code].filter(Boolean).join(" · "))}</div>`
+      + (cs.map(c => `<div class="cand"><span class="nm">${esc(c.name || "")}</span>
+          <span class="dim" style="font-size:12px">${esc([c.city, ...(Array.isArray(c.match) ? c.match.map(m => ML[m] || m) : [])].filter(Boolean).join(" · "))}${c.is_active === false ? " · inactive" : ""}</span>
+          <span class="sp"></span>
+          <a class="lnk" href="customers.html?id=${encodeURIComponent(c.customer_id)}" target="_blank" rel="noopener">Open</a>
+          ${c.is_active === false ? '<span class="dim" style="font-size:12px">inactive</span>' : (can ? `<button class="pobtn" data-link="${esc(c.customer_id)}" data-ln="${esc(c.name || "")}">Same customer — link…</button>` : "")}</div>`).join("") || '<div class="dim">No candidate listed.</div>')
+      + (Array.isArray(t.pending_signups) && t.pending_signups.length ? `<div class="dim" style="font-size:12px;margin-top:4px">Other sign-ups with the same name are waiting too — sort them together.</div>` : "")
+      + (can ? `<div style="margin-top:8px"><button class="pobtn go" id="allowNew">It is a new business — create as new customer…</button></div>` : "");
+  } else if(isCust(r)){
+    act = `<a class="pobtn" href="customers.html?id=${encodeURIComponent(r.customer_id)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Open the customer in Customers</a>`;
+    if(r.reason === "not_wholesale_tier" && !canMaster()) act += `<div class="mgr"><b>Manager needed</b> — only a manager can change the price tier. If this customer should stay on ${esc(r.price_tier || "their tier")}, set the row aside instead.</div>`;
+    if(r.reason === "customer_inactive" && !canMaster()) act += `<div class="mgr"><b>Manager needed</b> — only a manager can reactivate a customer.</div>`;
+  } else if(r.reason === "no_email" || r.reason === "no_name" || r.reason === "create_blocked" || r.reason === "no_address" || r.reason === "address_incomplete" || r.reason === "zone_unknown" || r.reason === "country_unknown"){
+    act = can ? `<button class="pobtn" id="linkAny">Link to a customer…</button>` : "";
+    if(d.tried && d.tried.blocks) act += `<div class="dim" style="font-size:12px;margin-top:6px">${esc(JSON.stringify(d.tried.blocks))}</div>`;
+  }
+  const dis = r.dismissed && r.dismiss
+    ? `<div class="sasec"><h4>Set aside</h4><div style="font-size:13px">by ${esc(r.dismiss.by || "")} · ${esc(imsTs(r.dismiss.at))}${r.dismiss.note ? ` — ${esc(r.dismiss.note)}` : ""}</div>${can ? `<div style="margin-top:8px"><button class="pobtn" id="undis">Bring back…</button></div>` : ""}</div>`
+    : (can ? `<div class="sasec"><h4>Leave it as it is?</h4><div class="dim" style="font-size:12.5px">Set the row aside when nothing should change — it leaves the list (no company is made). Anyone can bring it back.</div><div style="margin-top:8px"><button class="pobtn" id="dis">Set aside…</button></div></div>` : "");
+  box.innerHTML = `<div class="card">
+    <div class="sabar"><h3>${esc(nameOf(r) || "—")}</h3>${rsnChip(r.reason)}<span class="sp"></span>
+      <button class="pobtn" data-act="toglist" id="toWide">☰ List</button></div>
+    <div class="sasec" style="border-top:0"><div class="todo">${esc(todo)}</div></div>
+    <div class="kv">${kv}</div>
+    ${act ? `<div class="sasec"><h4>${r.reason === "email_multiple" || r.reason === "inactive_customer_email" ? "Customers with this email" : r.reason === "possible_duplicate" ? "Customers that look alike" : "What to do"}</h4>${act}</div>` : ""}
+    ${dis}
+  </div>`;
+  document.getElementById("toWide").onclick = showWide;
+  box.querySelectorAll("[data-link]").forEach(b => { b.onclick = () => linkTo(r, b.dataset.link, b.dataset.ln); });
+  const an = document.getElementById("allowNew"); if(an) an.onclick = () => allowNew(r);
+  const la = document.getElementById("linkAny"); if(la) la.onclick = () => searchCustomer(r);
+  const di = document.getElementById("dis"); if(di) di.onclick = () => dismiss(r);
+  const ud = document.getElementById("undis"); if(ud) ud.onclick = () => undismiss(r);
+}
+async function afterWrite(){ await Promise.all([loadRows(), loadCounts()]); if(curKey) openDetail(curKey); }
+
+/* ── 잇기 — 미리 보기 → 저장(판정 1820 · shop_company_link) ── */
+async function linkTo(r, custId, custName){
+  modalOpen(`<h4>Link the account</h4><div class="pbody"><div class="msg">Checking…</div></div>`);
+  const p = await sb.rpc("shop_company_link", { p_store: storeId, p_shopify_customer_gid: r.shopify_customer_gid, p_customer_id: custId, p_commit: false });
+  if(p.error){ modalErr("Cannot link", p.error); return; }
+  const d = p.data || {};
+  modalOpen(`<h4>Link the account</h4>
+    <div class="pbody"><div style="font-size:13px;line-height:1.6">Shopify account <b>${esc(d.account_name || d.account_email || "")}</b> <span class="dim">(${esc(d.account_email || "")})</span><br>
+      belongs to <b>${esc(d.customer_name || custName || "")}</b> <span class="dim">· ${esc(d.price_tier || "")}</span>.</div>
+      <div class="dim" style="font-size:12px;margin-top:8px">At the switch-over this account orders for that customer — that customer's prices and payment terms. If it was the wrong customer, use <b>Undo a link</b> before the switch-over.</div>
+      <div id="lkErr"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="lkGo">Link</button></div>`);
+  wireClose();
+  document.getElementById("lkGo").onclick = async () => {
+    const go = document.getElementById("lkGo"); go.disabled = true;
+    const c = await sb.rpc("shop_company_link", { p_store: storeId, p_shopify_customer_gid: r.shopify_customer_gid, p_customer_id: custId, p_commit: true });
+    if(c.error){ go.disabled = false; document.getElementById("lkErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(c.error.message)}</div>`; return; }
+    modalClose(); await afterWrite();
+  };
+}
+function searchCustomer(r){
+  modalOpen(`<h4>Link ${esc(r.account_name || r.account_email || "the account")} to a customer</h4>
+    <div class="pbody"><input type="text" id="cpQ" placeholder="Search customer by name" autocomplete="off">
+      <div class="pick" id="cpList" style="max-height:260px;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px"><div class="msg">Type to search.</div></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button></div>`);
+  wireClose();
+  imsQ("#cpQ", async (t) => {
+    const box = document.getElementById("cpList"); if(!box) return;
+    if(!t){ box.innerHTML = '<div class="msg">Type to search.</div>'; return; }
+    const { data, error } = await sb.from("customer").select("id,name,price_tier").eq("is_active", true).ilike("name", `%${t}%`).order("name").limit(60);
+    if(error){ box.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
+    box.innerHTML = data.length ? data.map(x => `<div class="prow" data-cid="${x.id}" data-cn="${esc(x.name)}" style="padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px">${esc(x.name)} <span class="dim">· ${esc(x.price_tier || "")}</span></div>`).join("") : '<div class="msg">No customer matches.</div>';
+    box.querySelectorAll("[data-cid]").forEach(el => { el.onclick = () => linkTo(r, el.dataset.cid, el.dataset.cn); });
+  });
+}
+
+/* ── 새 손님으로(중복 후보 · shop_company_signup_allow) ── */
+async function allowNew(r){
+  modalOpen(`<h4>Create as a new customer</h4><div class="pbody"><div class="msg">Checking…</div></div>`);
+  const p = await sb.rpc("shop_company_signup_allow", { p_store: storeId, p_shopify_customer_gid: r.shopify_customer_gid, p_commit: false });
+  if(p.error){ modalErr("Cannot do this", p.error); return; }
+  const nc = (((p.data || {}).detail) || {}).new_customer || {};
+  modalOpen(`<h4>Create as a new customer</h4>
+    <div class="pbody"><div style="font-size:13px;line-height:1.6">Only when this sign-up is <b>not</b> any of the customers that looked alike.
+      The next company sync makes a new IMS customer (Wholesale · 0 %) from it.</div>
+      <div class="kv" style="padding:10px 0 0">${[["Name", nc.name], ["Email", nc.email], ["Phone", nc.phone], ["City", nc.city], ["Postal code", nc.postal_code]].filter(x => x[1]).map(x => `<div>${x[0]}</div><div>${esc(x[1])}</div>`).join("")}</div>
+      <div id="anErr"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="anGo">Create as new</button></div>`);
+  wireClose();
+  document.getElementById("anGo").onclick = async () => {
+    const go = document.getElementById("anGo"); go.disabled = true;
+    const c = await sb.rpc("shop_company_signup_allow", { p_store: storeId, p_shopify_customer_gid: r.shopify_customer_gid, p_commit: true });
+    if(c.error){ go.disabled = false; document.getElementById("anErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(c.error.message)}</div>`; return; }
+    modalClose(); await afterWrite();
+  };
+}
+
+/* ── 두기 · 되살리기(판정 1818) ── */
+const tgt = (r) => isCust(r) ? { p_customer_id: r.customer_id, p_shopify_customer_gid: null } : { p_customer_id: null, p_shopify_customer_gid: r.shopify_customer_gid };
+async function dismiss(r){
+  modalOpen(`<h4>Set aside — ${esc(nameOf(r))}</h4>
+    <div class="pbody"><div style="font-size:13px;margin-bottom:8px">${rsnChip(r.reason)} — nothing changes for this ${isCust(r) ? "customer" : "account"}; the row leaves the list and no Shopify company is made.</div>
+      <label class="dim" style="font-size:12px" for="dsNote">Why (optional)</label>
+      <textarea id="dsNote" maxlength="500" placeholder="e.g. retail customer — stays on AONE"></textarea><div id="dsErr"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="dsGo">Set aside</button></div>`);
+  wireClose();
+  document.getElementById("dsGo").onclick = async () => {
+    const go = document.getElementById("dsGo"); go.disabled = true;
+    const note = document.getElementById("dsNote").value.trim() || null;
+    const c = await sb.rpc("shop_company_dismiss", Object.assign({ p_store: storeId, p_reason: r.reason, p_note: note, p_commit: true }, tgt(r)));
+    if(c.error){ go.disabled = false; document.getElementById("dsErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(c.error.message)}</div>`; return; }
+    modalClose(); await afterWrite();
+  };
+}
+async function undismiss(r){
+  modalOpen(`<h4>Bring back — ${esc(nameOf(r))}</h4>
+    <div class="pbody"><div style="font-size:13px">The row goes back into the list while its reason still holds.</div><div id="udErr"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="udGo">Bring back</button></div>`);
+  wireClose();
+  document.getElementById("udGo").onclick = async () => {
+    const go = document.getElementById("udGo"); go.disabled = true;
+    const c = await sb.rpc("shop_company_dismiss_undo", Object.assign({ p_store: storeId, p_reason: r.reason, p_commit: true }, tgt(r)));
+    if(c.error){ go.disabled = false; document.getElementById("udErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(c.error.message)}</div>`; return; }
+    modalClose(); await afterWrite();
+  };
+}
+
+/* ── 끊기(판정 1817 · shop_company_unlink) — 이은 계정은 목록에 없으므로 Shopify 손님 번호 · 주소로 찾는다 ── */
+function unlinkTool(){
+  modalOpen(`<h4>Undo a link</h4>
+    <div class="pbody"><div style="font-size:13px;line-height:1.6">Paste the Shopify customer link (or its number) of the account that was linked to the wrong customer.
+      Only a link made by staff can be undone, and only before the account is added to a company in Shopify.</div>
+      <input type="text" id="ulQ" placeholder="https://admin.shopify.com/store/…/customers/1234567890  or  1234567890" style="margin-top:8px">
+      <div id="ulOut"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn" id="ulPv">Check</button><button class="pobtn go" id="ulGo" disabled>Undo the link</button></div>`);
+  wireClose();
+  let gid = null;
+  const out = document.getElementById("ulOut"), go = document.getElementById("ulGo");
+  document.getElementById("ulQ").oninput = () => { go.disabled = true; gid = null; out.innerHTML = ""; };
+  document.getElementById("ulPv").onclick = async () => {
+    const n = gidNum(document.getElementById("ulQ").value.trim());
+    if(!n){ out.innerHTML = '<div class="msg err" style="margin-top:8px">Paste a Shopify customer link or number.</div>'; return; }
+    const g = "gid://shopify/Customer/" + n;
+    out.innerHTML = '<div class="msg" style="margin-top:8px">Checking…</div>';
+    const p = await sb.rpc("shop_company_unlink", { p_store: storeId, p_shopify_customer_gid: g, p_commit: false });
+    if(p.error){ out.innerHTML = `<div class="msg err" style="margin-top:8px">${esc(p.error.message)}</div>`; return; }
+    const d = p.data || {};
+    out.innerHTML = `<div class="kv" style="padding:10px 0 0"><div>Account</div><div><b>${esc(d.account_name || "")}</b> <span class="dim">· ${esc(d.account_email || "")}</span></div>
+      <div>Linked to</div><div>${esc(d.customer_name || "")}</div><div>Linked</div><div class="dim">${esc(d.linked_by || "")}${d.linked_at ? " · " + esc(imsTs(d.linked_at)) : ""}</div>
+      <div>After</div><div>${esc(d.message || "")}</div></div>`;
+    gid = g; go.disabled = false;
+  };
+  go.onclick = async () => {
+    if(!gid) return; go.disabled = true;
+    const c = await sb.rpc("shop_company_unlink", { p_store: storeId, p_shopify_customer_gid: gid, p_commit: true });
+    if(c.error){ out.insertAdjacentHTML("beforeend", `<div class="msg err" style="margin-top:8px">${esc(c.error.message)}</div>`); return; }
+    modalClose(); await afterWrite();
+    alert("Link undone — " + ((c.data && c.data.message) || ""));
+  };
+}
+
+/* ── 시작 ─────────────────────────────────────────── */
+imsAuth.start({ changePw: true }, async (client, meData) => {
+  sb = client; me = meData; window.sb = sb;
+  imsHeader(me);
+  document.getElementById("buildTag").textContent = SA_BUILD;
+  /* 스토어 = 회사 동기화를 하는 스토어(숫자 창구가 고른다 — 묶음이 있는 스토어) */
+  const [c0, sl] = await Promise.all([sb.rpc("shop_company_skip_counts", { p_store: null }), sb.from("shop_store_list").select("*").order("code")]);
+  (sl.data || []).forEach(s => { STORES[s.id] = s; });
+  if(c0.error){ document.getElementById("rows").innerHTML = `<div class="msg err">${esc(c0.error.message)}</div>`; document.getElementById("sum").textContent = ""; return; }
+  const sts = (c0.data && c0.data.stores) || [];
+  if(!sts.length){ document.getElementById("rows").innerHTML = '<div class="msg">No store syncs companies yet.</div>'; document.getElementById("sum").textContent = ""; return; }
+  storeId = sts[0].store_id;
+  const fs = document.getElementById("fStore");
+  fs.innerHTML = sts.map(s => `<option value="${esc(s.store_id)}">${esc((STORES[s.store_id] && (STORES[s.store_id].label || STORES[s.store_id].code)) || s.code)}</option>`).join("");
+  fs.hidden = sts.length < 2;
+  fs.onchange = async () => { storeId = fs.value; curKey = null; await Promise.all([loadRows(), loadCounts()]); };
+  document.getElementById("fReason").onchange = render;
+  document.getElementById("fDis").onchange = loadRows;
+  imsQ("#fQ", render);
+  document.getElementById("fClear").onclick = () => { document.getElementById("fReason").value = ""; document.getElementById("fQ").value = ""; if(document.getElementById("fDis").checked){ document.getElementById("fDis").checked = false; loadRows(); } else render(); };
+  document.getElementById("nReason").onchange = fromNarrow;
+  imsQ("#nQ", fromNarrow);
+  document.getElementById("backWide").onclick = showWide;
+  const ub = document.getElementById("fUnlink"); if(canSales()){ ub.hidden = false; ub.onclick = unlinkTool; }
+  const want = imsParam("reason");
+  await Promise.all([loadRows(), loadCounts()]);
+  if(want){ document.getElementById("fReason").value = want; render(); }
+});
+</script>
+</body>
+</html>
