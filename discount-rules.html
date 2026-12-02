@@ -71,6 +71,21 @@
   .pst tr.pbad td{color:var(--bad)}
   .pst tr.pskip td{color:var(--muted)}
   .pst td .why{font-size:11.5px}
+
+  /* dr v5 — 제품으로 찾기(판정 1824 ~ 1827) */
+  #wfind:empty{display:none}
+  .fdhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px}
+  .fdhead .sp{flex:1}
+  table.fd td{vertical-align:top}
+  table.fd td.sk{white-space:nowrap}
+  tr.fdset td{background:var(--dk-bg-f4f6fa)}
+  .dhit{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--dk-ln-cfe9d7);border-radius:8px;padding:2px 8px;margin:2px 6px 2px 0;font-size:12px;cursor:pointer;background:var(--dk-bg-ffffff)}
+  .dhit:hover{background:var(--dk-bg-eef3ff)}
+  .dhit b{font-size:12.5px}
+  .dhit .dc{color:var(--muted);font-size:11.5px}
+  .dhit.st-upcoming{border-style:dashed;border-color:var(--line)}
+  .dhit.st-ended,.dhit.st-off,.dhit.loff{opacity:.55;border-color:var(--line)}
+  .stx{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--muted)}
 </style>
 <style id="imsDarkPalette">/* dk v1 — 다크 모드 자동 변환(판정 1279): 이 화면의 고정 색을 이름으로 · 라이트 값 = 원래 글자 그대로 · 다크 값 = 같은 색 계열의 어두운 판(밝은 바탕 → 짙은 바탕 · 밝은 테두리 → 중간 톤 · 짙은 글씨 → 밝은 글씨 · 회색은 공통 팔레트) · ims-ui.css ui v2 와 같은 조건(IMS · POS) */
 :root{--dk-bg-eef3ff:#eef3ff;--dk-bg-f4f6fa:#f4f6fa;--dk-bg-fdf0ef:#fdf0ef;--dk-bg-ffffff:#ffffff;--dk-ln-cfe9d7:#cfe9d7;--dk-ln-f3d3cf:#f3d3cf;--dk-tx-3b5bdb:#3b5bdb}
@@ -91,10 +106,12 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
 <section id="wide" hidden>
   <div class="card">
     <div class="wfilt">
-      <input type="search" id="wq" placeholder="Search deal name">
+      <input type="search" id="wq" placeholder="Deal name · SKU · product · barcode" autocomplete="off" style="min-width:260px">
       <select id="wshow">
-        <option value="live">Live (on · not ended)</option>
-        <option value="off">Off or ended</option>
+        <option value="live">Live now</option>
+        <option value="upcoming">Upcoming (not started)</option>
+        <option value="ended">Ended</option>
+        <option value="off">Off</option>
         <option value="">All</option>
       </select>
       <select id="wtype">
@@ -112,6 +129,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
         <button class="pobtn go" id="wnewLine">+ New line discount</button>
       </span>
     </div>
+    <div id="wfind"></div>
     <div id="wrows"><div class="msg">Loading…</div></div>
     <div class="note" id="wfoot"></div>
   </div>
@@ -120,11 +138,13 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
 <div class="wrap" id="wrapBox" hidden>
   <section class="list" id="listPanel">
     <div class="top">
-      <input type="search" id="q" placeholder="Search deal name">
+      <input type="search" id="q" placeholder="Deal name · SKU · product" autocomplete="off">
       <div class="opts">
         <select id="show" class="flt">
-          <option value="live">Live</option>
-          <option value="off">Off or ended</option>
+          <option value="live">Live now</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="ended">Ended</option>
+          <option value="off">Off</option>
           <option value="">All</option>
         </select>
         <select id="type" class="flt">
@@ -170,7 +190,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
    ⚠️ 쿠폰은 「오더 딜 + Coupon required」 딜에만(so_coupon_issue 가 거부) · 손님 검색은 customer 표 읽기 — sales 보기가 없으면 0 건일 수 있다
    ⚠️ 화면 글자 · 주석의 화면 문구는 영어 · 날짜 기본값 없음(빈 칸 = 상시)
    ───────────────────────────────────────────────────────────── */
-const DR_BUILD = "dr v4 · dk1";   // 대화 Claude — drx-1(판정 790 ~ 792 · asung-wms 20261027134231): 규칙 CSV 내보내기 두 가지 — 넓은 목록 「↓ Export rules… · ↓ Export products…」(지금 거르기에 보이는 딜 전부) · 상세 「↓ Rule CSV… · ↓ Products CSV…」(이 딜 하나 · 오더 딜은 제품 단추 없음) · 창구 deal_export 하나 · 칸 고르기는 ims-export.js(export v2) ← dr v3c:    // 대화 Claude — 판정 777(Caleb 「스크롤이 길어지니 기본으로 숨기는 캐롯을 두는게 좋지 않나?」): 딜 상세 Products 표에서 세트 줄(판정 302 — 낱개의 딜이 세트 줄에도 걸려 목록에 함께 나온다)을 기본으로 접는다 · 제목 줄의 ▸ sets N 으로 펼치기 · 펼침은 이 화면을 여는 동안 기억 ← dr v3b: 대화 Claude — tagn-1(판정 772 · asung-wms 20261026193518): 태그 이름 목록을 product_tag 63,515 줄을 1,000 줄씩 64 번 읽어 만들던 것(열 때 수 초) → 창구 product_tag_names() 한 번(1,193 개 · 정렬돼 온다 · 딜이 먼저 쓰는 태그 포함) ← dr v3a: 대화 Claude — 판정 721 · 722(Caleb 2026-10-25 「화면도 바꾼다」 · 「지금 뺀다」): 화면 글에서 Cin7 을 뺀다 — 원천 표시 cin7 → 「before IMS」(imsSrc) · 딜 머리 칩 · 동작 무변 ← dr v3: 대화 Claude — 판정 668(Caleb 「line 디스카운트에 벌크로 세일 항목을」 → 세 칸 SKU · % · at least · 「가」 딜 편집 안에서): 줄 딜 편집의 「Paste lines…」 — 붙여 넣은 목록을 (% · 최소) 가 같은 것끼리 한 줄로 · 같은 % · 최소의 켜진 줄이 이미 있으면 그 줄에 더한다 · 붙여 넣은 SKU = 그 줄의 Applies to(product) · 브랜드 · 태그 · Except · 손님 규칙은 안 건드린다 · 빨간 줄(없는 SKU · % 0 ~ 100 밖 · 0.3 같은 분수 · 같은 SKU 다른 값 · 이 딜의 다른 % 줄에 이미 있음)이 하나라도 있으면 더하지 않는다 · 더한 뒤에도 저장 전(so_deal_save 미리 보기 → 확인 → 저장 그대로 · DB 무변) ← dr v2: 대화 Claude — 가격 확인(미룬 120 · 판정 287 · 300 · 304): 넓은 목록 「Price check…」 창 — 손님 · 제품 · 수량 · 날짜 · 티어 → so_quote_preview(p_customer_id, p_product_id, p_qty, p_on, p_tier_id · 20261006193419 dsc-2 · 오더와 같은 DB 식) · 정가 · 할인 · 출처 · 단가 · 줄 합계 + 후보 표(딜 줄 · 손님 기본 · 세트 — 이김/짐과 까닭) · 오더 할인(단계 · 쿠폰)은 줄 층이 아니라 빠진다고 안내 ← dr v1b   // 화면 시험 손질 — 손님 검색 칸 두 곳: 크롬 주소 자동 완성 끄기(type=search · autocomplete=off) · Enter = 찾기 · 찾은 뒤 글자 남김 · 결과 위 안내 「Click a customer to add」 ← dr v1a   // 화면 시험 손질 — changed_elsewhere 막기에 토론토 시각 문장 + 「Load the latest version」 단추(최신 판을 다시 읽는다 · 내 변경은 버린다 · 판정 331) ← dr v1
+const DR_BUILD = "dr v5 · dk1";   // 대화 Claude — dr v5(deal-find-1 · asung-wms 20261202040000 · 판정 1824 ~ 1827 · 동료 요청 「제품으로 어느 세일에 들었나」 · Caleb 「모든 조건을 넣지 않고도 검색이 빠르게」): ① 검색 칸 하나 = 딜 이름 + SKU · 제품 이름 · 바코드(so_deal_find · 입력 뒤 110 ms · 늦게 온 답은 버림) — 제품이 걸리면 넓은 목록 위에 「제품 → 딜」 표(낱개 한 줄 · 세트는 ▸ 로 접음 · 세트 SKU 를 직접 치면 펼침 · 딜 칩 = % · 딜 이름 · 최소(세트는 singles) · 손님 범위 · 상태) · 딜 목록은 이름이 맞거나 제품으로 걸린 딜 ② 상태 거르기 Live now(켜짐 ∧ 시작함 ∧ 안 끝남) · Upcoming · Ended · Off · All(1825 — 전에는 시작 전 딜도 Live) ③ 제품 줄마다 Price check…(제품을 채워 열고 손님 칸에 커서 · 1827) · Price check 의 손님 · 제품 칸은 치는 대로 찾는다(Find 는 그대로) · so_quote_preview 무변 ← dr v4 · 대화 Claude — drx-1(판정 790 ~ 792 · asung-wms 20261027134231): 규칙 CSV 내보내기 두 가지 — 넓은 목록 「↓ Export rules… · ↓ Export products…」(지금 거르기에 보이는 딜 전부) · 상세 「↓ Rule CSV… · ↓ Products CSV…」(이 딜 하나 · 오더 딜은 제품 단추 없음) · 창구 deal_export 하나 · 칸 고르기는 ims-export.js(export v2) ← dr v3c:    // 대화 Claude — 판정 777(Caleb 「스크롤이 길어지니 기본으로 숨기는 캐롯을 두는게 좋지 않나?」): 딜 상세 Products 표에서 세트 줄(판정 302 — 낱개의 딜이 세트 줄에도 걸려 목록에 함께 나온다)을 기본으로 접는다 · 제목 줄의 ▸ sets N 으로 펼치기 · 펼침은 이 화면을 여는 동안 기억 ← dr v3b: 대화 Claude — tagn-1(판정 772 · asung-wms 20261026193518): 태그 이름 목록을 product_tag 63,515 줄을 1,000 줄씩 64 번 읽어 만들던 것(열 때 수 초) → 창구 product_tag_names() 한 번(1,193 개 · 정렬돼 온다 · 딜이 먼저 쓰는 태그 포함) ← dr v3a: 대화 Claude — 판정 721 · 722(Caleb 2026-10-25 「화면도 바꾼다」 · 「지금 뺀다」): 화면 글에서 Cin7 을 뺀다 — 원천 표시 cin7 → 「before IMS」(imsSrc) · 딜 머리 칩 · 동작 무변 ← dr v3: 대화 Claude — 판정 668(Caleb 「line 디스카운트에 벌크로 세일 항목을」 → 세 칸 SKU · % · at least · 「가」 딜 편집 안에서): 줄 딜 편집의 「Paste lines…」 — 붙여 넣은 목록을 (% · 최소) 가 같은 것끼리 한 줄로 · 같은 % · 최소의 켜진 줄이 이미 있으면 그 줄에 더한다 · 붙여 넣은 SKU = 그 줄의 Applies to(product) · 브랜드 · 태그 · Except · 손님 규칙은 안 건드린다 · 빨간 줄(없는 SKU · % 0 ~ 100 밖 · 0.3 같은 분수 · 같은 SKU 다른 값 · 이 딜의 다른 % 줄에 이미 있음)이 하나라도 있으면 더하지 않는다 · 더한 뒤에도 저장 전(so_deal_save 미리 보기 → 확인 → 저장 그대로 · DB 무변) ← dr v2: 대화 Claude — 가격 확인(미룬 120 · 판정 287 · 300 · 304): 넓은 목록 「Price check…」 창 — 손님 · 제품 · 수량 · 날짜 · 티어 → so_quote_preview(p_customer_id, p_product_id, p_qty, p_on, p_tier_id · 20261006193419 dsc-2 · 오더와 같은 DB 식) · 정가 · 할인 · 출처 · 단가 · 줄 합계 + 후보 표(딜 줄 · 손님 기본 · 세트 — 이김/짐과 까닭) · 오더 할인(단계 · 쿠폰)은 줄 층이 아니라 빠진다고 안내 ← dr v1b   // 화면 시험 손질 — 손님 검색 칸 두 곳: 크롬 주소 자동 완성 끄기(type=search · autocomplete=off) · Enter = 찾기 · 찾은 뒤 글자 남김 · 결과 위 안내 「Click a customer to add」 ← dr v1a   // 화면 시험 손질 — changed_elsewhere 막기에 토론토 시각 문장 + 「Load the latest version」 단추(최신 판을 다시 읽는다 · 내 변경은 버린다 · 판정 331) ← dr v1
 
 let sb = null, canEdit = false;
 let deals = [], today = null, activeCustomers = 0;
@@ -235,9 +255,18 @@ function typeText(d){
   if(!d.is_order_level) return "Line discount";
   return d.coupon_required ? "Order discount · coupon" : "Order discount";
 }
+/* dr v5 — 판정 1825: live = 켜짐 ∧ 시작함 ∧ 끝나지 않음 · upcoming = 시작 전 · so_deal_find 의 status 와 같은 뜻 */
+function dealStatus(d){
+  if(!d.is_active) return "off";
+  if(d.ended) return "ended";
+  if(d.date_from && today && d.date_from > today) return "upcoming";
+  return "live";
+}
 function statusChip(d){
-  if(!d.is_active) return '<span class="chip bad">off</span>';
-  if(d.ended) return '<span class="chip warn">ended</span>';
+  const st = dealStatus(d);
+  if(st === "off") return '<span class="chip bad">off</span>';
+  if(st === "ended") return '<span class="chip warn">ended</span>';
+  if(st === "upcoming") return '<span class="chip">upcoming</span>';
   return '<span class="chip good">on</span>';
 }
 
@@ -259,12 +288,28 @@ async function loadDeals(){
   activeCustomers = data ? data.active_customers : 0;
   return null;
 }
+/* dr v5 — 판정 1824: 제품으로 찾기(so_deal_find) · 입력마다 묻고 늦게 온 답은 버린다(findSeq) · 지금 글자와 같은 답만 쓴다(FIND.q) */
+let FIND = null, findSeq = 0;
+const fdOpen = new Set();
+const findNow = () => (FIND && !FIND.error && q && FIND.q === q.trim()) ? FIND : null;
+async function runFind(v){
+  const s = ++findSeq;
+  const t = String(v || "").trim();
+  if(!t){ FIND = null; redraw(); return; }
+  const { data, error } = await sb.rpc("so_deal_find", { p_q: t, p_limit: 50 });
+  if(s !== findSeq) return;
+  FIND = error ? { q: t, error: error.message } : data;
+  fdOpen.clear();
+  redraw();
+}
+function redraw(){ if(!document.getElementById("wide").hidden) renderWide(); else renderList(); }
 function filtered(){
-  const s = q.toLowerCase();
+  const s = q.toLowerCase().trim();
+  const F = findNow();
+  const hitIds = F ? new Set((F.deals || []).map(x => x.deal_id)) : null;
   return deals.filter(d => {
-    if(s && !String(d.name).toLowerCase().includes(s)) return false;
-    if(show === "live" && !(d.is_active && !d.ended)) return false;
-    if(show === "off" && (d.is_active && !d.ended)) return false;
+    if(s && !String(d.name).toLowerCase().includes(s) && !(hitIds && hitIds.has(d.id))) return false;
+    if(show && dealStatus(d) !== show) return false;
     if(dtype === "line" && d.is_order_level) return false;
     if(dtype === "order" && !d.is_order_level) return false;
     return true;
@@ -273,11 +318,12 @@ function filtered(){
 function renderWide(errMsg){
   const box = document.getElementById("wrows");
   if(errMsg){ box.innerHTML = `<div class="msg err">${esc(errMsg)}</div>`; return; }
+  renderFind();
   const rows = filtered();
   box.innerHTML = rows.length ? `<table><thead><tr>
       <th>Name</th><th>Type</th><th>Period</th><th class="num">Lines / tiers</th><th class="num">Products</th>
       <th class="num">Customers</th><th class="num">Coupons left</th><th class="num">Open orders</th><th>Status</th></tr></thead>
-    <tbody>${rows.map(d => `<tr data-id="${escA(d.id)}" class="${d.is_active && !d.ended ? "" : "off"}">
+    <tbody>${rows.map(d => `<tr data-id="${escA(d.id)}" class="${dealStatus(d) === "live" ? "" : "off"}">
       <td class="nmc">${esc(d.name)}</td><td>${esc(typeText(d))}</td><td>${esc(period(d))}</td>
       <td class="num">${d.is_order_level ? esc(d.tiers) + " tier" + (d.tiers === 1 ? "" : "s") : esc(d.lines_on) + (d.lines_off ? ` <span class="dim">+${esc(d.lines_off)} off</span>` : "")}</td>
       <td class="num">${d.product_n === null ? '<span class="dim">—</span>' : esc(Number(d.product_n).toLocaleString())}</td>
@@ -293,7 +339,7 @@ function renderList(){
   const rows = filtered();
   const box = document.getElementById("rows");
   box.innerHTML = rows.length ? rows.map(d => `<div class="row ${d.id === curId ? "cur" : ""}" data-id="${escA(d.id)}">
-      <div class="nm2">${esc(d.name)}${!d.is_active ? '<span class="tag off">off</span>' : d.ended ? '<span class="tag disc">ended</span>' : ""}</div>
+      <div class="nm2">${esc(d.name)}${{ off: '<span class="tag off">off</span>', ended: '<span class="tag disc">ended</span>', upcoming: '<span class="tag">upcoming</span>' }[dealStatus(d)] || ""}</div>
       <div class="sub2">${esc(typeText(d))} · ${esc(period(d))}</div></div>`).join("")
     : '<div class="msg">No deals match.</div>';
   box.querySelectorAll(".row").forEach(el => {
@@ -304,6 +350,63 @@ function renderList(){
     };
   });
   document.getElementById("range").textContent = `${rows.length} / ${deals.length}`;
+}
+/* dr v5 — 「제품 → 딜」 표(판정 1824 · 1826 · 1827) — 넓은 목록 위 · 낱개 한 줄 · 세트는 ▸ 로 접음(세트 SKU 를 직접 쳤으면 펼침) */
+const STX = { live: "", upcoming: "upcoming", ended: "ended", off: "off" };
+function minText(h, isSet){
+  if(h.min_qty_mode === "qty") return `at least ${Number(h.min_qty)} ${isSet ? "singles" : "each"}`;
+  if(h.min_qty_mode === "case") return `full case${h.case_qty ? ` (${Number(h.case_qty)} singles)` : ""}`;
+  return "";
+}
+function renderFind(){
+  const box = document.getElementById("wfind");
+  const t = q.trim();
+  if(!t){ box.innerHTML = ""; return; }
+  if(FIND && FIND.error && FIND.q === t){ box.innerHTML = `<div class="fdhead"><span class="err">Product search failed — ${esc(FIND.error)}</span></div>`; return; }
+  const F = findNow();
+  if(!F){ box.innerHTML = `<div class="fdhead dim">Looking for products…</div>`; return; }
+  const prods = F.products || [];
+  if(!prods.length){ box.innerHTML = `<div class="fdhead dim">No product with a discount rule matches “${esc(t)}”.</div>`; return; }
+  const byId = {}; prods.forEach(p => { byId[p.product_id] = p; });
+  const hitsOf = {};
+  (F.deals || []).forEach(d => (d.hits || []).forEach(h => { (hitsOf[h.product_id] = hitsOf[h.product_id] || []).push({ d, h }); }));
+  const groups = [], gmap = {};
+  prods.forEach(p => {
+    const gk = p.is_set && p.parent_product_id && byId[p.parent_product_id] ? p.parent_product_id : p.product_id;
+    if(!gmap[gk]){ gmap[gk] = { gk, single: null, sets: [] }; groups.push(gmap[gk]); }
+    if(gk === p.product_id) gmap[gk].single = p; else gmap[gk].sets.push(p);
+  });
+  groups.forEach(g => { if(g.sets.some(s => s.exact)) fdOpen.add(g.gk); });
+  const vis = x => !show || x.d.status === show;
+  const chips = (p) => {
+    const all = hitsOf[p.product_id] || [];
+    const list = all.filter(vis);
+    if(!list.length) return all.length ? `<span class="dim" style="font-size:12px">only on ${esc([...new Set(all.map(x => x.d.status))].join(" · "))} deals — pick All to see them</span>` : '<span class="dim">—</span>';
+    return list.map(({ d, h }) => {
+      const mn = minText(h, p.is_set);
+      const st = STX[d.status] || d.status;
+      return `<span class="dhit st-${esc(d.status)}${h.line_on ? "" : " loff"}" data-deal="${escA(d.deal_id)}" title="Open ${escA(d.name)} — line ${esc(h.line_no)}">
+        <b>${esc(Number(h.pct))}%</b><span>${esc(d.name)}</span>${mn ? `<span class="dc">${esc(mn)}</span>` : ""}<span class="dc">${esc((d.customers && d.customers.text) || "")}</span>${h.line_on ? "" : '<span class="stx">line off</span>'}${st ? `<span class="stx">${esc(st)}</span>` : ""}</span>`;
+    }).join("");
+  };
+  const pcb = p => `<button class="xbtn" data-pc="${escA(p.product_id)}" data-pcsku="${escA(p.sku)}" data-pcname="${escA(p.name || "")}" title="What does one customer pay? The product is filled in — pick the customer">Price check…</button>`;
+  const row = (p, cls, extra) => `<tr class="${cls}"><td class="sk mono">${p.exact ? "<b>" : ""}<a class="lnk" href="products.html?id=${encodeURIComponent(p.product_id)}">${esc(p.sku)}</a>${p.exact ? "</b>" : ""}${p.is_set ? ' <span class="tag">set</span>' : ""}${extra || ""}</td>
+      <td>${esc(p.name || "")}</td><td>${chips(p)}</td><td>${pcb(p)}</td></tr>`;
+  const body = groups.map(g => {
+    const open = fdOpen.has(g.gk);
+    const tog = g.sets.length ? ` <button class="xbtn" data-gk="${escA(g.gk)}" style="text-transform:none;font-weight:400" title="Sets get the same deals as their single — a set line counts its singles">${open ? "▾" : "▸"} ${g.sets.length === 1 ? "1 set" : g.sets.length + " sets"}</button>` : "";
+    const head = g.single ? row(g.single, "", tog) : "";
+    const sets = (open || !g.single) ? g.sets.map(sp => row(sp, g.single ? "fdset" : "")).join("") : "";
+    return head + sets;
+  }).join("");
+  box.innerHTML = `<div class="fdhead"><b>Products matching “${esc(t)}”</b>
+      <span class="dim">${esc(groups.length)}${F.truncated ? ` of ${esc(Number(F.products_total).toLocaleString())} — type more to narrow it down` : ""}</span>
+      <span class="sp"></span><span class="dim" style="font-size:12px">${show ? `Showing ${esc({ live: "live", upcoming: "upcoming", ended: "ended", off: "off" }[show])} deals — change the filter to see others` : "All deals"}</span></div>
+    <table class="fd"><thead><tr><th>SKU</th><th>Product</th><th>Discount rules</th><th></th></tr></thead><tbody>${body}</tbody></table>
+    <div class="note">These are the rules as written. On an order the biggest of the customer's own discount · a rule · a set discount wins, and a customer with a price list gets that price instead — use Price check for one customer. Order discounts (amount steps · coupons) apply to the whole order and are not listed by product.</div>`;
+  box.querySelectorAll("[data-deal]").forEach(el => { el.onclick = () => openDeal(el.dataset.deal); });
+  box.querySelectorAll("[data-gk]").forEach(b => { b.onclick = () => { const k = b.dataset.gk; if(fdOpen.has(k)) fdOpen.delete(k); else fdOpen.add(k); renderFind(); }; });
+  box.querySelectorAll("[data-pc]").forEach(b => { b.onclick = () => openPriceCheck({ id: b.dataset.pc, sku: b.dataset.pcsku, name: b.dataset.pcname }); });
 }
 function syncCtl(){
   document.getElementById("q").value = q;        document.getElementById("wq").value = q;
@@ -1144,8 +1247,8 @@ const QP_REASON = {
   customer_excluded: "customer is excluded", customer_not_matched: "customer is not in the deal's customers", below_min_qty: "quantity is below the line's minimum",
 };
 let pc = null;
-function openPriceCheck(){
-  pc = { cq: "", cust: null, cpicks: null, pq: "", prod: null, ppicks: null, qty: "1", on: "", tier: "", res: null, err: null };
+function openPriceCheck(prod){   // dr v5 — 판정 1827: 제품 줄에서 열면 제품을 채우고 손님 칸에 커서
+  pc = { cq: "", cust: null, cpicks: null, pq: "", prod: prod && prod.id ? prod : null, ppicks: null, qty: "1", on: "", tier: "", res: null, err: null, focus: "pcq" };
   drawPriceCheck();
 }
 function drawPriceCheck(){
@@ -1159,9 +1262,9 @@ function drawPriceCheck(){
   const SRC = { deal: "deal", customer: "customer discount", set: "set discount", manual: "by hand" };
   showModal(`<h4>Price check</h4>
     <div class="pbody">
-      <div class="frow"><label>Customer</label><input type="search" class="ein" id="pcq" autocomplete="off" value="${escA(pc.cust ? pc.cust.name : pc.cq)}" placeholder="Type part of a name, then Find" style="flex:1"><button class="pobtn" id="pcfind">Find</button></div>
+      <div class="frow"><label>Customer</label><input type="search" class="ein" id="pcq" autocomplete="off" value="${escA(pc.cust ? pc.cust.name : pc.cq)}" placeholder="Type part of a name" style="flex:1"><button class="pobtn" id="pcfind">Find</button></div>
       ${pc.cust ? "" : picks(pc.cpicks, "pcc", x => esc(x.name))}
-      <div class="frow"><label>Product</label><input type="search" class="ein" id="ppq" autocomplete="off" value="${escA(pc.prod ? pc.prod.sku : pc.pq)}" placeholder="SKU or part of a name, then Find" style="flex:1"><button class="pobtn" id="ppfind">Find</button></div>
+      <div class="frow"><label>Product</label><input type="search" class="ein" id="ppq" autocomplete="off" value="${escA(pc.prod ? pc.prod.sku : pc.pq)}" placeholder="SKU or part of a name" style="flex:1"><button class="pobtn" id="ppfind">Find</button></div>
       ${pc.prod ? `<div class="dim" style="font-size:12px;margin:-4px 0 10px 130px">${esc(pc.prod.name || "")}</div>` : picks(pc.ppicks, "ppc", x => `<span class="mono">${esc(x.sku)}</span> ${esc(x.name || "")}`)}
       <div class="frow"><label>Quantity</label><input class="ein" id="pcqty" inputmode="decimal" value="${escA(pc.qty)}" style="width:90px"><span class="dim" style="font-size:12px">in the product's own unit — a set counts its singles</span></div>
       <div class="frow"><label>Order date</label><input type="date" class="ein" id="pcon" value="${escA(pc.on)}"><span class="dim" style="font-size:12px">empty = today (Toronto)</span></div>
@@ -1195,6 +1298,10 @@ function drawPriceCheck(){
     if(error){ pc.err = error.message; } else { pc.ppicks = data || []; pc.err = null; }
     pc.res = null; drawPriceCheck();
   };
+  /* dr v5 — 판정 1827: 치는 대로 찾는다(멈춘 뒤 0.22 초 · 두 글자부터) · 다시 그린 뒤 같은 칸 · 글 끝에 커서 */
+  const deb = (id, btn) => { let tm = null; box.querySelector(id).addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { if(box.querySelector(id).value.trim().length >= 2){ pc.focus = id.slice(1); box.querySelector(btn).click(); } }, 220); }); };
+  deb("#pcq", "#pcfind"); deb("#ppq", "#ppfind");
+  if(pc.focus){ const fe = box.querySelector("#" + pc.focus); pc.focus = null; if(fe){ fe.focus(); try{ const n = fe.value.length; fe.setSelectionRange(n, n); }catch(_){} } }
   box.querySelector("#pcq").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); box.querySelector("#pcfind").click(); } });
   box.querySelector("#ppq").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); box.querySelector("#ppfind").click(); } });
   box.querySelectorAll("[data-pcc]").forEach(b => b.onclick = () => { keep(); pc.cust = pc.cpicks[Number(b.dataset.pcc)]; pc.cpicks = null; pc.res = null; drawPriceCheck(); });
@@ -1231,14 +1338,14 @@ imsAuth.start({ changePw:true }, async (client, me) => {
     document.getElementById("wnewOrder").onclick = () => openNew(true);
   }
   const both = fn => e => { fn(e); syncCtl(); if(!document.getElementById("wide").hidden) renderWide(); else renderList(); };
-  imsQ("#wq", v => { q = v; syncCtl(); renderWide(); });
-  imsQ("#q", v => { q = v; syncCtl(); renderList(); });
+  imsQ("#wq", v => { q = v; syncCtl(); renderWide(); runFind(v); }, 110);   // dr v5 — 판정 1824: 이 칸만 0.11 초
+  imsQ("#q", v => { q = v; syncCtl(); renderList(); runFind(v); }, 110);
   document.getElementById("wshow").onchange = both(e => { show = e.target.value; });
   document.getElementById("show").onchange  = both(e => { show = e.target.value; });
   document.getElementById("wtype").onchange = both(e => { dtype = e.target.value; });
   document.getElementById("type").onchange  = both(e => { dtype = e.target.value; });
-  document.getElementById("wclear").onclick = () => { q = ""; show = "live"; dtype = ""; syncCtl(); renderWide(); };
-  document.getElementById("wcheck").onclick = openPriceCheck;   // dr v2
+  document.getElementById("wclear").onclick = () => { q = ""; show = "live"; dtype = ""; FIND = null; findSeq++; syncCtl(); renderWide(); };
+  document.getElementById("wcheck").onclick = () => openPriceCheck();   // dr v2 · dr v5 — 이벤트를 제품으로 받지 않게
   document.getElementById("wexpRules").onclick = () => exportDeals("deal_rule", filtered(), false);      // dr v4 — 지금 거르기 그대로
   document.getElementById("wexpProds").onclick = () => exportDeals("deal_product", filtered(), false);
   document.getElementById("modal").onclick = e => {
