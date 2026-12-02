@@ -424,7 +424,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-backorders"></a>
 ## 백오더
-<!-- screen: so-backorders.html · BUILD 2026-11-01 · bo store v1 -->
+<!-- screen: so-backorders.html · BUILD 2026-12-01 · bo mail csv v2 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -459,6 +459,8 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 **Emails(메일)**
 고객에게 가는 입고 알림 메일입니다. 정해진 아침마다 브랜치별로 한 번씩 돕니다. **Only runs with a problem** 은 확인이 필요한 것만 보여 줍니다.
+- 이 탭에는 백오더 입고 알림만 보입니다. 문서 메일(인보이스 · 크레딧 노트 등)은 **Sales ▾** › **Emails** 에 있습니다 — [보낸 문서 메일](#sales-emails)
+- **↓ CSV ▾** › **Emails**(메일 하나에 한 줄) · **Lines**(메일마다 백오더 라인 하나에 한 줄 · SKU 와 수량) — 필터에 맞는 메일
 - 매니저 이상: 확인이 필요한 메일에서 **Close as sent** · **Send again** · **Cancel**
 - 고객이 이 메일을 받는지는 고객 화면에서 정합니다 — [고객 찾기 · 더하기](#sales-customers)
 
@@ -654,11 +656,20 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 
 <a id="sales-pickup"></a>
 ## 픽업 오더와 추적번호
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-01 · so wl v4 -->
 <!-- who: office, warehouse -->
 
 **무엇인가**
 운송사를 **Pickup** 으로 보낸 오더는 고객을 기다립니다. 고객이 가져갈 때까지 **waiting for pickup**(픽업 대기) 표시가 붙습니다.
+
+**웹 오더 — 고객이 결제 화면에서 고른다**
+asung.ca 결제 화면에서 고객이 **Delivery** 를 고릅니다: **Shipping** · **Pickup - Toronto** · **Pickup - Edmonton**. IMS 는 판매 오더를 만들 때 그 선택을 따릅니다:
+- **Shipping** — 다른 웹 오더처럼 창고는 배송 주소로 정해집니다.
+- **Pickup - Toronto** · **Pickup - Edmonton** — 그 창고 · 운송사 **Pickup** · 배송 메모에 **PICKUP**. 오더는 평소대로 확정됩니다 — IMS 가 멈추지 않습니다.
+- 고른 브랜치가 고객 지역과 다르면(예: 온타리오 고객이 Edmonton 에서 픽업) 고른 대로 확정하고, 고객에게 확인하라는 경고를 붙입니다. 세금은 IMS 가 고객 주소로 매긴 그대로입니다.
+- 선택 없이 들어온 오더는 **Shipping** 으로 처리하고 경고를 붙입니다 — 고객 메모를 읽습니다.
+- IMS 는 판매 오더를 만들 때 한 번만 읽습니다. 그 뒤의 변경은 판매 오더에서 합니다.
+경고와 할 일은 [웹 오더](#sales-web-orders)에 있습니다.
 
 **어떻게 — 고객이 가져갔을 때**
 1. 오더를 찾습니다. 목록 필터 **Waiting for pickup** 이 모두 보여 줍니다.
@@ -826,7 +837,7 @@ Customer A 의 SO-99001 이 Finalized 이고 Toronto 로 예약돼 있습니다.
 
 <a id="sales-payments"></a>
 ## 고객 결제와 선수금
-<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-12-01 · so wl v4 -->
 <!-- who: accounting, office -->
 
 **무엇인가**
@@ -879,6 +890,7 @@ Customer A 가 계정에 $500.00 을 냅니다. 다음 인보이스 99001 은 $1
 - **Customer Payments** 필터: **Active** · **Not attached — money on account**(안 붙은 계정의 돈) · **Held for orders** · **Refunds** · **Voided** · **All**
 - 결제에는 바꿀 상태가 없습니다. 실제 결제의 실수는 **Correct payment…** 로 고치고, 없어야 할 결제는 Void 합니다.
 - IMS 이전부터 고객이 맡겨 둔 돈은 수단이 **Carried over (before IMS)** 로 나옵니다. 손으로 만들 수 없고 **Correct payment…** · **Void payment…** 도 없습니다.
+- **인보이스로 결제하는 웹 오더(Pay on Invoice):** 다른 오더처럼 결제는 IMS 에만 적습니다. 오더의 인보이스가 모두 결제되면 IMS 가 Shopify 오더를 저절로 **Paid** 로 바꿉니다. Shopify 에서 결제 표시를 하지 마세요.
 
 <a id="sales-credits"></a>
 ## 크레딧 노트
@@ -1111,7 +1123,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-web-orders"></a>
 ## 웹 오더
-<!-- screen: shopify-orders.html · BUILD 2026-11-20 · wo dup v1 ; so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-01 · wo split v1e ; so.html · BUILD 2026-12-01 · so wl v4 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1153,6 +1165,22 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 - "Pickup order — no province for tax; pick a tax rule on the sales order"(판매 오더에서 세금 규칙을 고른다)
 - "Changed in Shopify after the sales order was made"(판매 오더를 만든 뒤 Shopify 에서 바뀜)
 - "Customer had overdue invoices when the order came in — the order was not stopped; ask about payment"(들어올 때 고객에게 연체 인보이스가 있었다 — 오더는 막지 않았다 · 결제를 물어본다)
+
+배송 · 픽업([픽업 오더와 추적번호](#sales-pickup)):
+- "No delivery choice from checkout — handled as Shipping; check the order note"(결제 화면의 배송 선택이 없다 — 배송으로 처리 · 오더 메모 확인) — 고객이 고른 배송 방식 없이 들어와 IMS 가 배송으로 처리했습니다. 고객 메모를 읽고, 픽업을 원하면 판매 오더에서 창고와 운송사를 바꿉니다.
+- "Pickup branch differs from the customer's region — order confirmed as chosen; check with the customer"(픽업 브랜치가 고객 지역과 다르다 — 고른 대로 확정 · 고객에게 확인) — 예: 온타리오 고객이 **Pickup - Edmonton** 을 골랐습니다. 고객에게 물어봅니다. 맞으면 **Mark checked**. 잘못 누른 것이면 **Unconfirm** → **Change warehouse** → **Confirm**.
+- "Pickup order held for review — not confirmed; check branch, ship-to and tax, then Confirm"(픽업 오더 검토 대기 — 확정 안 됨 · 브랜치 · 배송지 · 세금을 보고 Confirm) — Shopify 에서 픽업으로 들어왔는데 맞지 않는 오더입니다: 픽업 브랜치가 고객 지역이 아니거나, 고객의 주를 모르거나, 배송 주소도 있거나, 배송 선택과 어긋납니다. 판매 오더는 초안으로 남습니다. 판매 오더에서 브랜치 · 배송지 · 세금을 고치고 **Confirm** 을 누른 뒤 **Mark checked**.
+- "Pickup order — the web pickup carrier is not set or is switched off; carrier left empty"(웹 픽업 운송사가 없거나 꺼져 있다 — 운송사 비움) — 판매 오더에서 운송사 **Pickup** 을 고르고 매니저에게 알립니다.
+
+취소([오더 취소](#sales-cancel)):
+- "Cancelled in IMS — Shopify order still open because money was taken; settle the money first"(IMS 에서 취소 — 돈을 받아서 Shopify 오더는 열린 채 · 돈부터 정리)
+- "Not cancelled in Shopify — IMS cancelled this order but could not cancel it in Shopify; cancel it there by hand"(Shopify 에서 취소 안 됨 — Shopify 에서 손으로 취소) — Shopify 에서 직접 취소하는 것은 이때뿐입니다.
+- "Not received from Shopify — IMS could not read this order, so what IMS shows may be out of date; ask IT"(Shopify 에서 못 읽음 — IMS 화면이 낡았을 수 있다 · IT 에 문의)
+
+회사(B2B) 오더 — 회사 계정이 자기 카탈로그 가격으로 넣은 오더:
+- "Price differs from the IMS catalog price — the Shopify price was kept; check this line"(IMS 카탈로그 가격과 다르다 — Shopify 가격을 지킴 · 이 라인 확인)
+- "Customer's own IMS price is lower than the catalog price — the lower IMS price was used"(고객의 IMS 가격이 더 낮아 그 가격을 썼다) — 할 일은 없습니다. 알려 주는 것입니다.
+- "B2B order — IMS could not tell which catalog this customer is on; prices were checked the old way"(고객의 카탈로그를 몰라 예전 방식으로 가격을 봤다)
 
 **판매 오더에서**
 웹 오더의 판매 오더에는 **Shopify** 꼬리표와 Shopify 내용 카드가 있습니다. **Paid in Shopify** 도 거기 있습니다.
@@ -1196,7 +1224,7 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 
 <a id="sales-cancel"></a>
 ## 오더 취소
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-01 · so wl v4 -->
 <!-- who: sales, manager -->
 
 **무엇인가**
@@ -1213,6 +1241,12 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 - 확보한 재고가 다른 오더를 위해 풀립니다.
 - 이 오더가 쓴 쿠폰은 다시 쓸 수 있습니다.
 - 오더가 **Cancelled** 로 보입니다. 되돌리기는 없습니다.
+
+**웹 오더 — IMS 에서 취소하면 Shopify 가 따라온다**
+- 웹 오더는 여기 IMS 에서 취소합니다. Shopify 에서 지우거나 취소하지 않습니다.
+- 오더와 나뉜 오더가 모두 취소되고 나간 물건이 없으면, IMS 가 Shopify 오더를 저절로 취소합니다. Shopify 는 재고를 되돌리고 고객에게 메일을 보내지 않습니다.
+- 고객이 이미 돈을 냈으면(Shopify 에서 paid · authorized) Shopify 오더는 열린 채로 있고 오더에 "Cancelled in IMS — Shopify order still open because money was taken; settle the money first"(돈을 받아서 Shopify 오더는 열린 채 · 돈부터 정리)가 붙습니다. 돈부터 정리합니다 — [크레딧 노트](#sales-credits).
+- IMS 가 Shopify 에서 취소하지 못하면 "Not cancelled in Shopify — IMS cancelled this order but could not cancel it in Shopify; cancel it there by hand"(Shopify 에서 손으로 취소)가 붙습니다. 이때만 Shopify 에서 직접 취소합니다.
 
 **조심할 것**
 - 창고에 간 오더는 취소할 수 없습니다. 먼저 Recall 하거나 창고에 돌려 달라고 합니다([오더 되돌리기](#sales-undo)).
@@ -1263,7 +1297,7 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 
 <a id="sales-csv"></a>
 ## CSV 내려받기
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-10-25 · bo cf words v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-01 · bo mail csv v2 -->
 <!-- who: office, accounting -->
 
 **무엇인가**
@@ -1275,7 +1309,7 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 | Sales Invoices | **↓ CSV** · **↓ Lines CSV** | **More ▾** › **↓ Invoice CSV** |
 | Customer Payments | **↓ CSV** | **More ▾** › **↓ Payment CSV** |
 | Credit Notes | **↓ CSV** | **More ▾** › **↓ Credit CSV** |
-| Backorders | **↓ CSV** | — |
+| Backorders | **↓ CSV**(All backorders) · **↓ CSV ▾** › **Emails** · **Lines**(Emails 탭) | — |
 
 - 판매 오더 라인 CSV 에는 **Customer note**(인쇄되는 고객 메모)와 **Internal comment**(인쇄 안 됨) 칸이 있습니다.
 
@@ -1291,4 +1325,4 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 - **Orders** 는 오더의 돈을 인보이스 목록처럼 나눕니다: **Lines** · **Order discount** · **Freight & charges** · **Surcharge** · **Before tax** · **Tax** · **Total incl. tax** · **Currency**.
 - 이 파일은 내부용입니다. 고객에게는 인쇄 문서를 보냅니다([인쇄와 메일](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791 -->

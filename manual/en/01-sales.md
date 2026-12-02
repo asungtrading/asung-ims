@@ -424,7 +424,7 @@ What a merge does:
 
 <a id="sales-backorders"></a>
 ## Backorders
-<!-- screen: so-backorders.html · BUILD 2026-11-01 · bo store v1 -->
+<!-- screen: so-backorders.html · BUILD 2026-12-01 · bo mail csv v2 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -459,6 +459,8 @@ How much we lose to backorders (**Lost sales**) and which SKUs keep missing. Cli
 
 **Emails**
 Arrival emails to customers, one run per branch on each scheduled morning. **Only runs with a problem** shows what needs a check.
+- This tab shows backorder arrival emails only. Document emails (invoices, credit notes and so on) are in **Sales ▾** › **Emails** — see [Sent document emails](#sales-emails).
+- **↓ CSV ▾** › **Emails** (one row per email) or **Lines** (one row per backordered line in each email, with SKU and quantity) — the emails that match the filters.
 - Managers and above: on an email that needs a check, **Close as sent**, **Send again** or **Cancel**.
 - Whether a customer gets these emails is set on the customer — see [Find or add a customer](#sales-customers).
 
@@ -654,11 +656,20 @@ SO-99001 for Customer A is finalized and booked to Toronto. Customer A now wants
 
 <a id="sales-pickup"></a>
 ## Pickup orders and tracking
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-01 · so wl v4 -->
 <!-- who: office, warehouse -->
 
 **What it is**
 An order shipped with the carrier **Pickup** waits for the customer. Its tag is **waiting for pickup** until they take it.
+
+**Web orders — the customer chooses at checkout**
+On asung.ca the customer picks **Delivery** at checkout: **Shipping**, **Pickup - Toronto** or **Pickup - Edmonton**. IMS follows that choice when it makes the sales order:
+- **Shipping** — the warehouse comes from the ship-to address, as for any web order.
+- **Pickup - Toronto** or **Pickup - Edmonton** — that warehouse, the carrier **Pickup**, and **PICKUP** in the shipping notes. The order is confirmed as usual; IMS does not stop it.
+- If the customer is in another region than the branch they chose (for example a customer in Ontario picking up in Edmonton), the order is still confirmed as chosen, with a warning to check with the customer. Tax stays as IMS works it out from the customer's address.
+- If the order came with no choice, IMS treats it as **Shipping** and adds a warning — read the customer's note.
+- IMS reads the choice once, when it makes the sales order. Changes after that are made on the sales order.
+The warnings and what to do are in [Web orders](#sales-web-orders).
 
 **How — the customer took it**
 1. Find the order. The list filter **Waiting for pickup** shows all of them.
@@ -826,7 +837,7 @@ Deposits and money on account that attached themselves when the invoice was issu
 
 <a id="sales-payments"></a>
 ## Customer payments and deposits
-<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so.html · BUILD 2026-12-01 · so wl v4 -->
 <!-- who: accounting, office -->
 
 **What it is**
@@ -879,6 +890,7 @@ On the **Sales Orders** list each invoiced order shows **unpaid**, **partly paid
 - The **Customer Payments** filter: **Active**, **Not attached — money on account**, **Held for orders**, **Refunds**, **Voided**, **All**.
 - A payment has no status to change. A mistake on a real payment is fixed with **Correct payment…**; a payment that should not be there is voided.
 - Money the customer had with us before IMS shows with the method **Carried over (before IMS)**. It cannot be entered by hand and has no **Correct payment…** or **Void payment…**.
+- **Web orders paid on invoice (Pay on Invoice):** record the payment in IMS only, like any other order. When all of the order's invoices are paid, IMS marks the Shopify order **Paid** by itself. Do not mark it paid in Shopify.
 
 <a id="sales-credits"></a>
 ## Credit notes
@@ -1111,7 +1123,7 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 <a id="sales-web-orders"></a>
 ## Web orders
-<!-- screen: shopify-orders.html · BUILD 2026-11-20 · wo dup v1 ; so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-01 · wo split v1e ; so.html · BUILD 2026-12-01 · so wl v4 -->
 <!-- who: office -->
 
 **What it is**
@@ -1153,6 +1165,22 @@ A web order or its sales order can carry warnings. The warning says what to do. 
 - "Pickup order — no province for tax; pick a tax rule on the sales order"
 - "Changed in Shopify after the sales order was made"
 - "Customer had overdue invoices when the order came in — the order was not stopped; ask about payment"
+
+Delivery and pickup (see [Pickup orders and tracking](#sales-pickup)):
+- "No delivery choice from checkout — handled as Shipping; check the order note" — the order came without a delivery choice, so IMS treated it as shipping. Read the customer's note; if they want to pick up, change the warehouse and carrier on the sales order.
+- "Pickup branch differs from the customer's region — order confirmed as chosen; check with the customer" — for example a customer in Ontario chose **Pickup - Edmonton**. Ask the customer. If it is right, press **Mark checked**. If they chose it by mistake: **Unconfirm** → **Change warehouse** → **Confirm**.
+- "Pickup order held for review — not confirmed; check branch, ship-to and tax, then Confirm" — a pickup order from Shopify that does not fit: the pickup branch is not the customer's region, the customer's province is not known, it also has a shipping address, or it disagrees with the delivery choice. The sales order stays a draft. Fix the branch, ship-to and tax on the sales order, press **Confirm**, then **Mark checked**.
+- "Pickup order — the web pickup carrier is not set or is switched off; carrier left empty" — pick the carrier **Pickup** on the sales order, and tell your manager.
+
+Cancelling (see [Cancel an order](#sales-cancel)):
+- "Cancelled in IMS — Shopify order still open because money was taken; settle the money first"
+- "Not cancelled in Shopify — IMS cancelled this order but could not cancel it in Shopify; cancel it there by hand" — this is the one case where you cancel in Shopify yourself.
+- "Not received from Shopify — IMS could not read this order, so what IMS shows may be out of date; ask IT"
+
+Business (B2B) orders — orders placed by a company account with its own catalog prices:
+- "Price differs from the IMS catalog price — the Shopify price was kept; check this line"
+- "Customer's own IMS price is lower than the catalog price — the lower IMS price was used" — nothing to do; it is there so you know.
+- "B2B order — IMS could not tell which catalog this customer is on; prices were checked the old way"
 
 **On the sales order**
 A web order's sales order has the tag **Shopify** and a card with the Shopify details, including **Paid in Shopify**.
@@ -1196,7 +1224,7 @@ Customer A ordered 10 of SKU-99001 on the web shop and now wants 6. Open SO-9900
 
 <a id="sales-cancel"></a>
 ## Cancel an order
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-01 · so wl v4 -->
 <!-- who: sales, manager -->
 
 **What it is**
@@ -1213,6 +1241,12 @@ Cancelling closes an order for good and keeps it on record. It is for a confirme
 - Reserved stock is released for other orders.
 - A coupon used by the order can be used again.
 - The order shows **Cancelled**. There is no undo.
+
+**Web orders — cancel in IMS, Shopify follows**
+- Cancel a web order here in IMS. Do not delete or cancel it in Shopify.
+- When the order and all its split-off orders are cancelled and nothing was shipped, IMS cancels the Shopify order by itself. Shopify puts the stock back and sends the customer no email.
+- If the customer has already paid (paid or authorized in Shopify), the Shopify order stays open and the order shows "Cancelled in IMS — Shopify order still open because money was taken; settle the money first". Settle the money first — see [Credit notes](#sales-credits).
+- If IMS could not cancel it in Shopify, the order shows "Not cancelled in Shopify — IMS cancelled this order but could not cancel it in Shopify; cancel it there by hand". Only then cancel it in Shopify yourself.
 
 **Watch out**
 - An order at the warehouse cannot be cancelled. Recall it first, or ask the warehouse to send it back (see [Take an order back](#sales-undo)).
@@ -1263,7 +1297,7 @@ At the bottom of an order, press **Show history**: who confirmed, moved, split, 
 
 <a id="sales-csv"></a>
 ## CSV downloads
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-10-25 · bo cf words v1 -->
+<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 ; so-invoices.html · BUILD 2026-11-27 · inv split v1 ; so-payments.html · BUILD 2026-11-21 · pay fix v1 ; so-credits.html · BUILD 2026-11-25 · cr sr v1b ; so-backorders.html · BUILD 2026-12-01 · bo mail csv v2 -->
 <!-- who: office, accounting -->
 
 **What it is**
@@ -1275,7 +1309,7 @@ Most sales screens can download a spreadsheet (CSV).
 | Sales Invoices | **↓ CSV** · **↓ Lines CSV** | **More ▾** › **↓ Invoice CSV** |
 | Customer Payments | **↓ CSV** | **More ▾** › **↓ Payment CSV** |
 | Credit Notes | **↓ CSV** | **More ▾** › **↓ Credit CSV** |
-| Backorders | **↓ CSV** | — |
+| Backorders | **↓ CSV** (All backorders) · **↓ CSV ▾** › **Emails** · **Lines** (Emails tab) | — |
 
 - The sales order lines CSVs have the columns **Customer note** (printed) and **Internal comment** (not printed).
 
@@ -1291,4 +1325,4 @@ Most sales screens can download a spreadsheet (CSV).
 - **Orders** splits each order's money like the invoice list: **Lines**, **Order discount**, **Freight & charges**, **Surcharge**, **Before tax**, **Tax**, **Total incl. tax**, **Currency**.
 - These files are for internal use. Send customers the printed documents (see [Print and email](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791 -->

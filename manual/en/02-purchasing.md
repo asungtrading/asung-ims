@@ -509,9 +509,11 @@ Filters: invoices — **Invoices**, **Credits**, **Unpaid only**, **Credit due o
 
 <a id="purch-csv"></a>
 ## CSV downloads
-<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; purchasing.html · BUILD 2026-11-16 · pur v5 -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 ; purchasing.html · BUILD 2026-11-16 · pur v5 -->
 <!-- who: office, accounting -->
 
+- On the **Purchase Orders** list: **↓ CSV ▾** › **Orders** (one row per PO) or **Lines** (one row per PO line — up to 500 POs). Every PO that matches the filters downloads — all pages, not only the one on screen.
+  - The column **Unpaid (per invoice — do not add up)** is the supplier invoice's unpaid amount. When one invoice covers two POs, both rows show the same amount — do not add the column up.
 - **More ▾** › **↓ PO CSV** on a confirmed PO — the file you send to the supplier (see [Confirm a PO and send it](#purch-confirm)).
 - On **Reorder Planner**: **↓ CSV** (the order list or all products, for one supplier or all), **↓ Dead Stock CSV** and **↓ Forecast CSV**.
 - SKUs and barcodes open in Excel as text.

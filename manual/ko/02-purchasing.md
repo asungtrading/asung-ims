@@ -509,9 +509,11 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 
 <a id="purch-csv"></a>
 ## CSV 내려받기
-<!-- screen: po.html · BUILD 2026-11-24 · po amt v1b ; purchasing.html · BUILD 2026-11-16 · pur v5 -->
+<!-- screen: po.html · BUILD 2026-12-01 · po csv v2 ; purchasing.html · BUILD 2026-11-16 · pur v5 -->
 <!-- who: office, accounting -->
 
+- **Purchase Orders** 목록의 **↓ CSV ▾** › **Orders**(PO 하나에 한 줄) · **Lines**(PO 라인 하나에 한 줄 — PO 500 개까지). 필터에 맞는 PO 가 모두 내려옵니다 — 화면의 한 쪽만이 아니라 모든 쪽.
+  - **Unpaid (per invoice — do not add up)** 칸은 공급처 인보이스의 남은 돈입니다. 인보이스 하나가 PO 둘에 걸치면 두 줄에 같은 금액이 나옵니다 — 이 칸을 더하지 마세요.
 - 확정한 PO 의 **More ▾** › **↓ PO CSV** — 공급처에 보내는 파일([PO 확정하고 보내기](#purch-confirm))
 - **Reorder Planner** 의 **↓ CSV**(주문 목록 · 전체 제품 — 공급처 하나 또는 전체) · **↓ Dead Stock CSV** · **↓ Forecast CSV**
 - 엑셀에서 SKU 와 바코드는 글자 그대로 열립니다.
