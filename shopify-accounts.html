@@ -113,7 +113,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--sa-pic
    ⭐ 등급 바꾸기 · 꺼진 손님 다시 켜기는 Customers 화면에서 master 만(1819) — 이 화면은 안내 + 링크
    ⚠️ 화면 글자는 영어 · 시각은 imsTs(토론토) · 판단(모자란 칸 · 후보 순서 · 숨김)은 DB 가 한다 — 화면이 다시 계산하지 않는다
    ───────────────────────────────────────────────────────────── */
-const SA_BUILD = "2026-12-02 · sa v1";
+const SA_BUILD = "2026-12-02 · sa v1a";   // 대화 Claude — sa v1a(Caleb 「둘중에 메인을 선택」): 이메일 겹침 안내 — 메인 하나만 고르면 끝 · 다른 손님은 그대로(회사 없음) · 지점이 웹 주문을 하려면 자기 이메일로 가입 · 틀린 이메일은 Customers 에서 고치면 저절로 풀림 ← sa v1
 console.log("shopify-accounts.html build:", SA_BUILD);
 
 let sb = null, me = null, storeId = null, STORES = {}, ROWS = [], curKey = null, COUNTS = null;
@@ -121,7 +121,7 @@ const canSales  = () => !!(window.imsAuth && imsAuth.canWrite && imsAuth.canWrit
 const canMaster = () => !!(window.imsAuth && imsAuth.canWrite && imsAuth.canWrite("master"));
 
 const RSN = {   // [이름, 칩 색, 할 일]
-  email_multiple:          ["Email on several customers", "warn", "This Shopify account's email is on more than one IMS customer. Pick the customer this account belongs to. For a chain, the head office is listed first."],
+  email_multiple:          ["Email on several customers", "warn", "This Shopify account's email is on more than one IMS customer. Pick the one main customer this login orders for — once is enough; the other customers stay as they are in IMS (no Shopify company for them). For a chain, the head office is listed first. If another branch wants to order on the website itself, it signs up with its own email. If the email on a customer is simply wrong, fix it in Customers instead — then this row clears by itself."],
   inactive_customer_email: ["Email on an inactive customer", "warn", "The account's email belongs to an inactive IMS customer. Reactivate that customer in Customers (manager), or link the account to another active customer."],
   no_email:                ["Account has no email", "", "The Shopify account has no email, so IMS cannot match it. Link it to a customer by hand, or set it aside."],
   possible_duplicate:      ["Looks like an existing customer", "bad", "IMS was about to make a new customer from this sign-up, but it looks like a customer already in IMS. Link it to that customer — or, if it really is a new business, create it as a new customer."],
