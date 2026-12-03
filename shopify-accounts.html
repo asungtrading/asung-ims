@@ -42,6 +42,14 @@
   .cand .sp{flex:1}
   .hint{display:inline-block;border:1px solid var(--sa-hint-line);background:var(--sa-hint-bg);border-radius:7px;padding:0 6px;font-size:11px;font-weight:600}
   .pomodal[hidden]{display:none}
+  /* sa v2 — 탭 · Applications(4d-3) */
+  .satabs{display:flex;gap:6px;align-items:center;padding:14px 14px 0}
+  .satabs .pobtn.on{background:var(--sa-pick);border-color:#3b5bdb;font-weight:700}
+  .satabs .n{display:inline-block;min-width:18px;margin-left:4px;padding:0 5px;border-radius:9px;background:var(--sa-miss-bg);color:var(--sa-miss);font-size:11px;font-weight:700}
+  .satabs .n.z{background:transparent;color:var(--muted);font-weight:600}
+  .fx{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;align-items:center;font-size:12.5px;margin-top:10px}
+  .fx input{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit;font-size:12.5px}
+  .ack{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--sa-mgr-line);background:var(--sa-mgr-bg);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:12.5px}
   .pobox input[type=text],.pobox textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;box-sizing:border-box}
   .pobox textarea{min-height:70px}
 </style>
@@ -60,6 +68,11 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--sa-pic
   <button title="Main menu">☰ Menu</button>
   <button id="logoutBtn">Sign Out</button>
 </header>
+
+<div class="satabs" id="tabs">
+  <button class="pobtn on" data-v="acc">Accounts to sort <span class="n z" id="tAcc">…</span></button>
+  <button class="pobtn" data-v="app">Applications <span class="n z" id="tApp">…</span></button>
+</div>
 
 <section id="wide">
 <div class="sawrap">
@@ -92,6 +105,43 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--sa-pic
   <main id="detail"><div class="card"><div class="msg">Select a row.</div></div></main>
 </div>
 
+<section id="appWide" hidden>
+<div class="sawrap">
+  <div class="card">
+    <div class="safilt">
+      <select id="aSt" title="Status">
+        <option value="open">Waiting (to decide)</option>
+        <option value="hold">Check first</option>
+        <option value="pending">Waiting — no overlap</option>
+        <option value="reject_pending">Rejected — deleting soon</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+        <option value="gone">Gone from Shopify</option>
+        <option value="">All</option>
+      </select>
+      <input type="search" id="aQ" placeholder="Company · contact · email" style="width:240px">
+      <span class="sp"></span>
+      <button class="pobtn" id="aReload">Reload</button>
+    </div>
+    <div class="sasum" id="aSum">Loading…</div>
+    <div id="aRows"><div class="msg">Loading…</div></div>
+  </div>
+</div>
+</section>
+
+<div class="wrap" id="appWrap" hidden>
+  <section class="list">
+    <div class="top">
+      <button class="pobtn" id="aBack">‹ All applications</button>
+      <input type="search" id="anQ" placeholder="Company · contact · email">
+      <div class="opts"><select id="anSt" title="Status"></select></div>
+    </div>
+    <div class="rows" id="anRows"><div class="msg">Loading…</div></div>
+    <div class="foot"><span class="range" id="anRange"></span></div>
+  </section>
+  <main id="aDetail"><div class="card"><div class="msg">Select an application.</div></div></main>
+</div>
+
 <div class="pomodal" id="modal" hidden><div class="pobox" id="modalBox"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -113,7 +163,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--sa-pic
    ⭐ 등급 바꾸기 · 꺼진 손님 다시 켜기는 Customers 화면에서 master 만(1819) — 이 화면은 안내 + 링크
    ⚠️ 화면 글자는 영어 · 시각은 imsTs(토론토) · 판단(모자란 칸 · 후보 순서 · 숨김)은 DB 가 한다 — 화면이 다시 계산하지 않는다
    ───────────────────────────────────────────────────────────── */
-const SA_BUILD = "2026-12-02 · sa v1a";   // 대화 Claude — sa v1a(Caleb 「둘중에 메인을 선택」): 이메일 겹침 안내 — 메인 하나만 고르면 끝 · 다른 손님은 그대로(회사 없음) · 지점이 웹 주문을 하려면 자기 이메일로 가입 · 틀린 이메일은 Customers 에서 고치면 저절로 풀림 ← sa v1
+const SA_BUILD = "2026-12-03 · sa v2";   // 대화 Claude — sa v2(b2b-4d-3 · 판정 1859 ~ 1871): 위 탭 「Accounts to sort | Applications」 — Applications = Shopify 폼(회사 + 연락처)으로 들어온 신청 · 승인(새 손님 · 고쳐서 승인 1865 · 기존 손님에 잇기) · 거절 · 되돌리기 · Sync again · 겹침(hold · 1867) · 이미 승인된 계정 · 위치 둘 이상(1871) · 읽기 shop_application_list · 미리 보기 shop_application_approve / _reject / _reject_undo(p_commit false) · 승인 commit 은 EF shop-company application_approve(직원 세션) · 거절 · 되돌리기 commit 은 DB 창구 ← sa v1a:   // 대화 Claude — sa v1a(Caleb 「둘중에 메인을 선택」): 이메일 겹침 안내 — 메인 하나만 고르면 끝 · 다른 손님은 그대로(회사 없음) · 지점이 웹 주문을 하려면 자기 이메일로 가입 · 틀린 이메일은 Customers 에서 고치면 저절로 풀림 ← sa v1
 console.log("shopify-accounts.html build:", SA_BUILD);
 
 let sb = null, me = null, storeId = null, STORES = {}, ROWS = [], curKey = null, COUNTS = null;
@@ -175,6 +225,7 @@ async function loadCounts(){
   box.innerHTML = `<b>${esc(String(s.to_sort || 0))}</b> to sort` + (Number(s.dismissed) ? ` · ${esc(String(s.dismissed))} set aside` : "")
     + (auto.length ? ` · left out by rule and only counted: ${auto.join(" · ")}` : "")
     + `<div style="margin-top:3px">Sort every row before the B2B switch-over — then each wholesale customer on Shopify has a company and keeps seeing prices.</div>`;
+  if(typeof tabCounts === "function") tabCounts();
   if(typeof window.imsActionBadgeSet === "function"){ /* 바깥 메뉴 배지는 ims_action_counts 몫 — 건드리지 않는다 */ }
 }
 async function loadRows(){
@@ -434,6 +485,326 @@ function unlinkTool(){
   };
 }
 
+/* ══════════════ sa v2 — Applications(b2b-4d-3) ══════════════
+   읽기  shop_application_list(p_store, p_status) → { rows[37 열쇠], scan, counts, can_write }
+   미리 보기  shop_application_approve(p_id, p_mode 'new'|'existing', p_customer_id, p_fix{name,contact_name,phone,address}, p_ack_duplicate, p_commit false)
+             shop_application_reject(p_id, p_reason, p_commit) · shop_application_reject_undo(p_id, p_commit)
+   승인 commit = EF shop-company { action:'application_approve', application_id, mode, customer_id, fix, ack_duplicate } — EF 가 승인 → 거울 → 싱크를 한 번에(1869)
+   Sync again  = EF { action:'application_approve', application_id } 만(이미 approved)
+   ⚠️ needs_ack 는 필요 없으면 열쇠가 없다 · counts 는 있는 상태만 · 판단(겹침 · hold · 막힘)은 DB 가 한다 — 화면이 다시 계산하지 않는다 */
+let VIEW = "acc", APPS = [], APPSCAN = null, APPCNT = {}, APPCAN = false, curApp = null;
+const AST = {   // [이름, 칩 색, 할 일]
+  pending:        ["Waiting", "", "A new wholesale application from the website. Check the company, then approve it — as a new customer, or connected to a customer already in IMS — or reject it."],
+  hold:           ["Check first", "warn", "This application looks like a customer already in IMS (or its company has more than one location). Look at the customers below before you decide — most often it is someone who already has an account and applied again."],
+  approved:       ["Approved", "good", "Approved — the IMS customer is made (or connected) and its Shopify company carries the IMS details. The login gets prices once the company is fully connected at the switch-over."],
+  reject_pending: ["Rejected — deleting soon", "bad", "Rejected. The application's company is deleted from Shopify 10 to 20 minutes after the rejection — until then the rejection can be undone. The person's Shopify account is kept."],
+  rejected:       ["Rejected", "", "Rejected and the application's company was deleted from Shopify. If the business applies again, a new application appears."],
+  gone:           ["Gone from Shopify", "", "The company disappeared from Shopify before anyone decided (someone deleted it there). If it comes back, the application returns to the list."],
+};
+const AML = { email: "same email", account: "same Shopify account", phone: "same phone", name: "same name", similar: "similar name", address: "same address" };
+const astChip = (st) => `<span class="chip ${(AST[st] || [st, ""])[1]}">${esc((AST[st] || [st])[0])}</span>`;
+const isOpen = (a) => a.status === "pending" || a.status === "hold";
+const appKey = (a) => a.id;
+const aPlace = (a) => { const x = a.address || {}; return [x.city, x.zoneCode, x.countryCode && x.countryCode !== "CA" ? x.countryCode : null].filter(Boolean).join(", "); };
+const aAddr = (x) => { x = x || {}; return [[x.address1, x.address2].filter(Boolean).join(", "), [x.city, x.zoneCode, x.zip, x.countryCode].filter(Boolean).join(" · ")].filter(Boolean).join("<br>"); };
+const coUrl = (gid) => { const s = STORES[storeId]; if(!s || !gid) return ""; const h = String(s.shop_domain || "").replace(/\.myshopify\.com$/i, ""); const n = gidNum(gid); return h && n ? `https://admin.shopify.com/store/${encodeURIComponent(h)}/companies/${n}` : ""; };
+const aDay = (v) => v ? esc(imsTs(v)) : '<span class="dim">—</span>';
+
+function setView(v){
+  VIEW = v;
+  document.querySelectorAll("#tabs [data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  const acc = v === "acc";
+  document.getElementById("wrapBox").hidden = !acc || !curKey;
+  document.getElementById("wide").hidden = !acc || !!curKey;
+  document.getElementById("appWide").hidden = acc || !!curApp;
+  document.getElementById("appWrap").hidden = acc || !curApp;
+  if(acc){ if(!curKey) showWide(); } else renderApps();
+}
+function tabCounts(){
+  const s = (COUNTS && (COUNTS.stores || [])[0]) || null;
+  const ta = document.getElementById("tAcc");
+  if(s){ ta.textContent = String(s.to_sort || 0); ta.classList.toggle("z", !Number(s.to_sort)); }
+  const w = Number(APPCNT.pending || 0) + Number(APPCNT.hold || 0);
+  const tp = document.getElementById("tApp"); tp.textContent = String(w); tp.classList.toggle("z", !w);
+}
+
+async function loadApps(){
+  const { data, error } = await sb.rpc("shop_application_list", { p_store: storeId, p_status: null });
+  if(error){ APPS = []; APPCNT = {}; ["aRows", "anRows"].forEach(i => { document.getElementById(i).innerHTML = `<div class="msg err">Could not load — ${esc(error.message)}</div>`; }); document.getElementById("aSum").textContent = ""; tabCounts(); return; }
+  const d = data || {};
+  APPS = d.rows || []; APPSCAN = d.scan || null; APPCNT = d.counts || {}; APPCAN = !!d.can_write && canSales();
+  const sc = APPSCAN || {}, c = APPCNT, n = (k) => Number(c[k] || 0);
+  const read = !sc.scan_on ? '<span class="dim">Reading applications from Shopify is off.</span>'
+    : sc.last_scan_error ? `<span class="err">Last read failed — ${esc(sc.last_scan_error)}</span>`
+    : `Read from Shopify every 10 minutes · last ${sc.last_scan_at ? esc(imsTs(sc.last_scan_at)) : "—"}${sc.last_scan_complete === false ? ' <span class="err">(not complete)</span>' : ""}`;
+  document.getElementById("aSum").innerHTML = `<b>${n("pending") + n("hold")}</b> to decide` + (n("hold") ? ` · <b>${n("hold")}</b> to check first` : "")
+    + (n("reject_pending") ? ` · ${n("reject_pending")} rejected, deleting soon` : "") + ` · ${n("approved")} approved`
+    + `<div style="margin-top:3px">${read}</div>`;
+  const opts = [["open", "Waiting (to decide)", n("pending") + n("hold")], ["hold", "Check first", n("hold")], ["pending", "Waiting — no overlap", n("pending")], ["reject_pending", "Rejected — deleting soon", n("reject_pending")], ["approved", "Approved", n("approved")], ["rejected", "Rejected", n("rejected")], ["gone", "Gone from Shopify", n("gone")], ["", "All", APPS.length]];
+  ["aSt", "anSt"].forEach(id => { const el = document.getElementById(id), v = el.value || "open"; el.innerHTML = opts.map(o => `<option value="${o[0]}">${esc(o[1])} (${o[2]})</option>`).join(""); el.value = v; });
+  tabCounts();
+  renderApps();
+}
+function appsFiltered(){
+  const st = document.getElementById("aSt").value, t = document.getElementById("aQ").value.trim().toLowerCase();
+  return APPS.filter(a => (st === "" || (st === "open" ? isOpen(a) : a.status === st))
+    && (!t || [a.company_name, a.contact_name, a.email, a.customer_name, a.phone].some(x => String(x || "").toLowerCase().includes(t))));
+}
+function renderApps(){
+  if(VIEW !== "app") return;
+  const rows = appsFiltered();
+  document.getElementById("anRange").textContent = rows.length + " of " + APPS.length;
+  if(curApp){
+    const box = document.getElementById("anRows");
+    box.innerHTML = rows.length ? rows.map(a => `<div class="row ${a.id === curApp ? "cur" : ""}" data-a="${esc(a.id)}">
+        <span class="l"><div class="pn">${esc(a.company_name || "—")}</div><div class="sn">${esc(a.contact_name || "")}${a.email ? " · " + esc(a.email) : ""}</div><div class="sn">${esc(aPlace(a))}</div></span>
+        <span class="r">${astChip(a.status)}${(a.matches || []).length ? `<span class="dim" style="font-size:11px">${(a.matches || []).length} look alike</span>` : ""}</span></div>`).join("")
+      : '<div class="msg">Nothing here.</div>';
+    box.querySelectorAll("[data-a]").forEach(el => { el.onclick = () => { window.scrollTo(0, 0); openApp(el.dataset.a); }; });
+    return;
+  }
+  const box = document.getElementById("aRows");
+  if(!rows.length){ box.innerHTML = `<div class="msg">${APPS.length ? "No application matches." : "No applications yet."}</div>`; return; }
+  box.innerHTML = `<table><thead><tr><th>Status</th><th>Company</th><th>Contact</th><th>Email</th><th>Phone</th><th>Place</th><th>Applied</th><th>Look alike · decided</th></tr></thead><tbody>
+    ${rows.map(a => `<tr data-a="${esc(a.id)}">
+      <td>${astChip(a.status)}</td>
+      <td><b>${esc(a.company_name || "—")}</b>${Number(a.location_count) > 1 ? ` <span class="miss">${esc(String(a.location_count))} locations</span>` : ""}</td>
+      <td>${dv(a.contact_name)}${a.contact_title ? ` <span class="dim">· ${esc(a.contact_title)}</span>` : ""}</td>
+      <td>${dv(a.email)}</td><td>${dv(a.phone)}</td><td>${dv(aPlace(a))}</td>
+      <td>${aDay(a.submitted_at)}</td>
+      <td>${a.already_approved ? '<span class="miss">already has an account</span>' : ""}${(a.matches || []).length ? `<span class="dim" style="font-size:11.5px">${esc((a.matches || []).slice(0, 2).map(m => m.name).join(", "))}${(a.matches || []).length > 2 ? " …" : ""}</span>` : ""}${!isOpen(a) && a.decided_by ? `<span class="dim" style="font-size:11.5px">${esc(a.decided_by)} · ${esc(imsTs(a.decided_at))}</span>` : ""}</td>
+    </tr>`).join("")}</tbody></table>`;
+  box.querySelectorAll("tr[data-a]").forEach(tr => { tr.onclick = () => { window.scrollTo(0, 0); openApp(tr.dataset.a); }; });
+}
+function showAppsWide(){
+  curApp = null;
+  document.getElementById("appWrap").hidden = true;
+  document.getElementById("appWide").hidden = false;
+  document.getElementById("aDetail").innerHTML = '<div class="card"><div class="msg">Select an application.</div></div>';
+  renderApps();
+}
+
+function openApp(id){
+  curApp = id;
+  document.getElementById("appWide").hidden = true; document.getElementById("appWrap").hidden = false;
+  document.getElementById("anSt").value = document.getElementById("aSt").value; document.getElementById("anQ").value = document.getElementById("aQ").value;
+  renderApps();
+  const box = document.getElementById("aDetail");
+  const a = APPS.find(x => x.id === id);
+  if(!a){ box.innerHTML = '<div class="card"><div class="msg">This application is no longer in the list. Pick another one.</div></div>'; return; }
+  const can = APPCAN, ms = a.matches || [], cu = coUrl(a.company_gid), au = acctUrl(a.contact_customer_gid);
+  const kv = `<div>Company</div><div><b>${esc(a.company_name || "")}</b>${cu ? ` <a class="lnk" href="${esc(cu)}" target="_blank" rel="noopener">Open in Shopify</a>` : ""}</div>
+    <div>Contact</div><div>${dv(a.contact_name)}${a.contact_title ? ` <span class="dim">· ${esc(a.contact_title)}</span>` : ""}${au ? ` <a class="lnk" href="${esc(au)}" target="_blank" rel="noopener">Shopify account</a>` : ""}</div>
+    <div>Email</div><div>${dv(a.email)}</div>
+    <div>Phone</div><div>${dv(a.phone)}</div>
+    <div>Address</div><div>${aAddr(a.address) || '<span class="dim">—</span>'}</div>
+    ${Number(a.location_count) > 1 ? `<div>Locations</div><div><span class="miss">${esc(String(a.location_count))} locations in Shopify</span> <span class="dim">— IMS connects only the first one</span></div>` : ""}
+    ${a.website ? `<div>Website</div><div>${esc(a.website)}</div>` : ""}
+    ${a.tax_id ? `<div>Tax ID</div><div>${esc(a.tax_id)}</div>` : ""}
+    <div>Applied</div><div>${aDay(a.submitted_at)} <span class="dim">· first read ${a.first_seen_at ? esc(imsTs(a.first_seen_at)) : "—"}</span></div>
+    ${a.customer_id ? `<div>IMS customer</div><div><a class="lnk" href="customers.html?id=${encodeURIComponent(a.customer_id)}" target="_blank" rel="noopener">${esc(a.customer_name || "Open")}</a> <span class="dim">· ${esc(a.approved_how === "existing" ? "connected to an existing customer" : "made new")}${a.dup_ack ? " · overlap checked" : ""}</span></div>` : ""}
+    ${!isOpen(a) && a.decided_by ? `<div>Decided</div><div>${esc(a.decided_by)} · ${esc(imsTs(a.decided_at))}${a.reject_reason ? ` <span class="dim">— ${esc(a.reject_reason)}</span>` : ""}</div>` : ""}
+    ${a.status === "reject_pending" && (a.delete_attempts || a.delete_error) ? `<div>Deleting</div><div class="err">${esc(String(a.delete_attempts || 0))} tries${a.delete_error ? " — " + esc(a.delete_error) : ""}</div>` : ""}
+    ${a.deleted_at ? `<div>Deleted in Shopify</div><div>${esc(imsTs(a.deleted_at))}</div>` : ""}
+    ${a.gone_at ? `<div>Gone</div><div>${esc(imsTs(a.gone_at))}</div>` : ""}`;
+  let alike = "";
+  if(ms.length){
+    alike = `<div class="sasec"><h4>Customers in IMS that look alike</h4>` + ms.map(m => `<div class="cand"><span class="nm">${esc(m.name || "")}</span>
+        <span class="dim" style="font-size:12px">${esc([m.price_tier, ...(m.match || []).map(x => AML[x] || x)].filter(Boolean).join(" · "))}${m.is_active === false ? " · inactive" : ""}${m.has_company ? " · already has a Shopify company" : ""}</span>
+        <span class="sp"></span>
+        <a class="lnk" href="customers.html?id=${encodeURIComponent(m.customer_id)}" target="_blank" rel="noopener">Open</a>
+        ${isOpen(a) && can ? (m.has_company ? '<span class="dim" style="font-size:12px">has an account — reject as a duplicate</span>' : m.is_active === false ? '<span class="dim" style="font-size:12px">inactive — reactivate first</span>' : `<button class="pobtn" data-con="${esc(m.customer_id)}" data-cn="${esc(m.name || "")}">Same customer — connect…</button>`) : ""}</div>`).join("") + `</div>`;
+  }
+  let act = "";
+  if(isOpen(a) && can){
+    act = `<div class="sasec"><h4>Decide</h4>
+      ${a.already_approved ? `<div class="mgr" style="margin:0 0 8px"><b>This email or Shopify account already has an approved account.</b> Most likely the customer applied again instead of logging in. Reject it as a duplicate and tell them to log in with their approved account.</div>` : ""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="pobtn go" id="apNew">Approve as a new customer…</button>
+        <button class="pobtn" id="apEx">Connect to an existing customer…</button>
+        <span class="sp"></span>
+        <button class="pobtn" id="apRej">Reject…</button></div></div>`;
+  } else if(a.status === "approved" && can){
+    act = `<div class="sasec"><h4>Shopify</h4><div class="dim" style="font-size:12.5px">If the approval did not reach Shopify, send it again — it only updates the company from IMS.</div><div style="margin-top:8px"><button class="pobtn" id="apSync">Sync again</button></div></div>`;
+  } else if(a.status === "reject_pending" && can){
+    act = `<div class="sasec"><h4>Changed your mind?</h4><div class="dim" style="font-size:12.5px">Until the deletion starts, the rejection can be undone — the application goes back to the list.</div><div style="margin-top:8px"><button class="pobtn" id="apUndo">Undo the rejection…</button></div></div>`;
+  }
+  box.innerHTML = `<div class="card">
+    <div class="sabar"><h3>${esc(a.company_name || "—")}</h3>${astChip(a.status)}<span class="sp"></span><button class="pobtn" id="aToWide">☰ List</button></div>
+    <div class="sasec" style="border-top:0"><div class="todo">${esc((AST[a.status] || [a.status, "", ""])[2])}</div></div>
+    <div class="kv">${kv}</div>${alike}${act}</div>`;
+  document.getElementById("aToWide").onclick = showAppsWide;
+  box.querySelectorAll("[data-con]").forEach(b => { b.onclick = () => approveExisting(a, b.dataset.con, b.dataset.cn); });
+  const q = (i) => document.getElementById(i);
+  if(q("apNew")) q("apNew").onclick = () => approveNew(a);
+  if(q("apEx")) q("apEx").onclick = () => pickExisting(a);
+  if(q("apRej")) q("apRej").onclick = () => rejectApp(a);
+  if(q("apSync")) q("apSync").onclick = () => syncAgain(a);
+  if(q("apUndo")) q("apUndo").onclick = () => undoReject(a);
+}
+async function afterApp(){ await loadApps(); if(curApp) openApp(curApp); }
+
+/* EF 부르기 — 2xx 아니면 본문을 error.context 에서 읽는다 */
+async function efApprove(body){
+  const { data, error } = await sb.functions.invoke("shop-company", { body: Object.assign({ action: "application_approve" }, body) });
+  if(!error) return data || {};
+  let b = null; try { b = await error.context.json(); } catch(_) {}
+  return Object.assign({ ok: false, http_error: true }, b || { error: error.message });
+}
+function efResult(title, r){
+  const sy = r.sync || {}, ap = r.approve || {};
+  let h;
+  if(r.approved === false || r.stage === "approve" && !r.approved){
+    h = `<div class="msg err">Not approved — ${esc(r.error || ap.blocked || "blocked")}${ap.detail ? `<div class="dim" style="font-size:12px;margin-top:4px">${esc(JSON.stringify(ap.detail))}</div>` : ""}</div>`;
+  } else if(r.http_error || (!r.approved && r.error)){
+    h = `<div class="msg err">${esc(r.error || "Something went wrong")} <span class="dim">— nothing was saved unless the list says so</span></div>`;
+  } else {
+    h = `<div style="font-size:13px;line-height:1.6">Approved${r.customer_id ? ` — IMS customer <a class="lnk" href="customers.html?id=${encodeURIComponent(r.customer_id)}" target="_blank" rel="noopener">${esc(ap.customer_name || "open")}</a>` : ""}.</div>`
+      + (r.ok ? `<div class="dim" style="font-size:12.5px;margin-top:6px">Shopify updated: ${esc((sy.did || []).join(", ") || "nothing to change")}${(sy.deferred || []).length ? `<br>Added at the switch-over: ${esc(sy.deferred.join(", "))} (the login gets prices then)` : ""}</div>`
+        : `<div class="msg err" style="margin-top:8px">Shopify was not updated — ${esc(sy.error || sy.result || r.error || "unknown")}. Use <b>Sync again</b> on the application.</div>`)
+      + (ap.will_not_sync ? `<div class="mgr">The company sync will skip this customer: <b>${esc(ap.will_not_sync)}</b>. Look at the customer in Customers.</div>` : "");
+  }
+  modalOpen(`<h4>${esc(title)}</h4><div class="pbody">${h}</div><div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Close</button></div>`);
+  wireClose();
+}
+const planTxt = (p) => (p || []).map(x => x.action + (x.reason ? " (" + x.reason + ")" : "")).join(", ");
+
+/* 승인 — 새 손님(고쳐서 승인 1865) */
+async function approveNew(a){
+  modalOpen(`<h4>Approve as a new customer</h4><div class="pbody"><div class="msg">Checking…</div></div>`);
+  const p0 = await sb.rpc("shop_application_approve", { p_id: a.id, p_mode: "new", p_customer_id: null, p_fix: {}, p_ack_duplicate: false, p_commit: false });
+  if(p0.error){ modalErr("Cannot approve", p0.error); return; }
+  const base = (p0.data && p0.data.values) || {}, ba = base.address || {};
+  const F = [["name", "Customer name", base.name], ["contact_name", "Contact name", base.contact_name], ["phone", "Phone", base.phone]];
+  const AF = [["address1", "Street"], ["address2", "Street 2"], ["city", "City"], ["zoneCode", "Province (ON, AB…)"], ["zip", "Postal code"], ["countryCode", "Country (CA)"]];
+  modalOpen(`<h4>Approve as a new customer — ${esc(a.company_name || "")}</h4>
+    <div class="pbody"><div style="font-size:13px;line-height:1.55">IMS makes a new customer (Wholesale · 0 %) from the application and connects the Shopify company to it. Correct anything that is wrong first — IMS is the master, so the corrected values go to Shopify.</div>
+      <div class="fx">${F.map(f => `<label for="fx_${f[0]}">${esc(f[1])}</label><input id="fx_${f[0]}" value="${esc(f[2] || "")}">`).join("")}
+        ${AF.map(f => `<label for="fa_${f[0]}">${esc(f[1])}</label><input id="fa_${f[0]}" value="${esc(ba[f[0]] || "")}">`).join("")}</div>
+      <div id="apOut"></div><div id="apErr"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn" id="apChk">Check</button><button class="pobtn go" id="apGo" disabled>Approve</button></div>`);
+  wireClose();
+  const fixNow = () => {
+    const fx = {};
+    F.forEach(f => { const v = document.getElementById("fx_" + f[0]).value.trim(); if(v !== String(f[2] || "")) fx[f[0]] = v; });
+    const ad = {}; let ch = false;
+    AF.forEach(f => { const v = document.getElementById("fa_" + f[0]).value.trim(); if(v) ad[f[0]] = v; if(v !== String(ba[f[0]] || "")) ch = true; });
+    if(ch) fx.address = ad;
+    return fx;
+  };
+  let last = null;
+  const go = document.getElementById("apGo"), out = document.getElementById("apOut");
+  document.querySelectorAll("#modalBox .fx input").forEach(i => { i.oninput = () => { go.disabled = true; last = null; }; });
+  const check = async () => {
+    out.innerHTML = '<div class="msg" style="margin-top:8px">Checking…</div>'; document.getElementById("apErr").innerHTML = "";
+    const fx = fixNow();
+    const p = await sb.rpc("shop_application_approve", { p_id: a.id, p_mode: "new", p_customer_id: null, p_fix: fx, p_ack_duplicate: false, p_commit: false });
+    if(p.error){ out.innerHTML = `<div class="msg err" style="margin-top:8px">${esc(p.error.message)}</div>`; go.disabled = true; return; }
+    const d = p.data || {};
+    if(d.can_approve === false){ out.innerHTML = `<div class="msg err" style="margin-top:8px">Cannot approve yet — <b>${esc(d.blocked || "blocked")}</b>${d.detail ? `<div class="dim" style="font-size:12px">${esc(JSON.stringify(d.detail))}</div>` : ""}</div>`; go.disabled = true; return; }
+    out.innerHTML = (d.needs_ack ? `<label class="ack"><input type="checkbox" id="apAck"> <span>${Number(d.location_count) > 1 ? `The company has <b>${esc(String(d.location_count))} locations</b> in Shopify — IMS connects only the first one. I looked at the company in Shopify. ` : ""}${(d.matches || []).length ? `It looks like ${esc((d.matches || []).map(m => m.name).join(", "))} — I checked: <b>this is a different business</b>.` : ""}</span></label>` : "")
+      + `<div class="dim" style="font-size:12px;margin-top:8px">Shopify will get: ${esc(planTxt(d.plan) || "—")}</div>`
+      + (d.will_not_sync ? `<div class="mgr">The company sync will skip this customer: <b>${esc(d.will_not_sync)}</b>.</div>` : "");
+    last = { fix: fx, ack: !!d.needs_ack };
+    const ak = document.getElementById("apAck");
+    go.disabled = !!ak; if(ak) ak.onchange = () => { go.disabled = !ak.checked; };
+  };
+  document.getElementById("apChk").onclick = check;
+  go.onclick = async () => {
+    if(!last) return; go.disabled = true;
+    const ak = document.getElementById("apAck");
+    const r = await efApprove({ application_id: a.id, mode: "new", customer_id: null, fix: last.fix, ack_duplicate: !!(ak && ak.checked) });
+    if(r.http_error && !r.approved){ go.disabled = false; document.getElementById("apErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(r.error || "Could not approve")}</div>`; return; }
+    await afterApp(); efResult("Approve as a new customer", r);
+  };
+  await check();
+}
+
+/* 승인 — 기존 손님에 잇기 */
+function pickExisting(a){
+  modalOpen(`<h4>Connect ${esc(a.company_name || "the application")} to a customer</h4>
+    <div class="pbody"><input type="text" id="cpQ" placeholder="Search customer by name" autocomplete="off">
+      <div class="pick" id="cpList" style="max-height:260px;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px"><div class="msg">Type to search.</div></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button></div>`);
+  wireClose();
+  imsQ("#cpQ", async (t) => {
+    const box = document.getElementById("cpList"); if(!box) return;
+    if(!t){ box.innerHTML = '<div class="msg">Type to search.</div>'; return; }
+    const { data, error } = await sb.from("customer").select("id,name,price_tier").eq("is_active", true).ilike("name", `%${t}%`).order("name").limit(60);
+    if(error){ box.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
+    box.innerHTML = data.length ? data.map(x => `<div class="prow" data-cid="${x.id}" data-cn="${esc(x.name)}" style="padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px">${esc(x.name)} <span class="dim">· ${esc(x.price_tier || "")}</span></div>`).join("") : '<div class="msg">No customer matches.</div>';
+    box.querySelectorAll("[data-cid]").forEach(el => { el.onclick = () => approveExisting(a, el.dataset.cid, el.dataset.cn); });
+  });
+}
+async function approveExisting(a, cid, cname){
+  modalOpen(`<h4>Connect to an existing customer</h4><div class="pbody"><div class="msg">Checking…</div></div>`);
+  const p = await sb.rpc("shop_application_approve", { p_id: a.id, p_mode: "existing", p_customer_id: cid, p_fix: {}, p_ack_duplicate: false, p_commit: false });
+  if(p.error){ modalErr("Cannot connect", p.error); return; }
+  const d = p.data || {};
+  if(d.can_approve === false){ modalErr("Cannot connect", { message: d.blocked || "blocked" }); return; }
+  modalOpen(`<h4>Connect to an existing customer</h4>
+    <div class="pbody"><div style="font-size:13px;line-height:1.6">The application <b>${esc(a.company_name || "")}</b> <span class="dim">(${esc(a.email || "")})</span><br>becomes the Shopify company of <b>${esc(d.customer_name || cname || "")}</b>.
+      The company in Shopify takes that customer's name, address and payment terms from IMS — the application's own details are not used.</div>
+      ${d.needs_ack ? `<label class="ack"><input type="checkbox" id="exAck"> <span>The company has <b>${esc(String(d.location_count))} locations</b> in Shopify — IMS connects only the first one. I looked at the company in Shopify.</span></label>` : ""}
+      <div class="dim" style="font-size:12px;margin-top:8px">Shopify will get: ${esc(planTxt(d.plan) || "—")}</div>
+      ${d.will_not_sync ? `<div class="mgr">The company sync will skip this customer: <b>${esc(d.will_not_sync)}</b>.</div>` : ""}
+      <div id="exErr"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="exGo" ${d.needs_ack ? "disabled" : ""}>Connect</button></div>`);
+  wireClose();
+  const go = document.getElementById("exGo"), ak = document.getElementById("exAck");
+  if(ak) ak.onchange = () => { go.disabled = !ak.checked; };
+  go.onclick = async () => {
+    go.disabled = true;
+    const r = await efApprove({ application_id: a.id, mode: "existing", customer_id: cid, fix: {}, ack_duplicate: !!(ak && ak.checked) });
+    if(r.http_error && !r.approved){ go.disabled = false; document.getElementById("exErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(r.error || "Could not connect")}</div>`; return; }
+    await afterApp(); efResult("Connect to an existing customer", r);
+  };
+}
+
+/* Sync again(이미 approved) */
+async function syncAgain(a){
+  modalOpen(`<h4>Sync again</h4><div class="pbody"><div class="msg">Sending to Shopify…</div></div>`);
+  const r = await efApprove({ application_id: a.id });
+  await afterApp(); efResult("Sync again", r);
+}
+
+/* 거절 · 되돌리기(1864) */
+async function rejectApp(a){
+  modalOpen(`<h4>Reject — ${esc(a.company_name || "")}</h4><div class="pbody"><div class="msg">Checking…</div></div>`);
+  const p = await sb.rpc("shop_application_reject", { p_id: a.id, p_reason: null, p_commit: false });
+  if(p.error){ modalErr("Cannot reject", p.error); return; }
+  const d = p.data || {};
+  modalOpen(`<h4>Reject — ${esc(a.company_name || "")}</h4>
+    <div class="pbody"><div style="font-size:13px;line-height:1.55">${esc(d.message || "")}</div>
+      ${d.already_approved || a.already_approved ? `<div class="mgr">This email or account already has an approved account — tell the customer to log in with it.</div>` : ""}
+      <label class="dim" style="font-size:12px;display:block;margin-top:10px" for="rjNote">Why (kept in IMS · optional)</label>
+      <textarea id="rjNote" maxlength="400" placeholder="e.g. duplicate — already a customer · not a business"></textarea><div id="rjErr"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="rjGo">Reject</button></div>`);
+  wireClose();
+  document.getElementById("rjGo").onclick = async () => {
+    const go = document.getElementById("rjGo"); go.disabled = true;
+    const c = await sb.rpc("shop_application_reject", { p_id: a.id, p_reason: document.getElementById("rjNote").value.trim() || null, p_commit: true });
+    if(c.error){ go.disabled = false; document.getElementById("rjErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(c.error.message)}</div>`; return; }
+    modalClose(); await afterApp();
+  };
+}
+async function undoReject(a){
+  modalOpen(`<h4>Undo the rejection</h4><div class="pbody"><div class="msg">Checking…</div></div>`);
+  const p = await sb.rpc("shop_application_reject_undo", { p_id: a.id, p_commit: false });
+  if(p.error){ modalErr("Cannot undo", p.error); return; }
+  const d = p.data || {};
+  modalOpen(`<h4>Undo the rejection — ${esc(a.company_name || "")}</h4>
+    <div class="pbody"><div style="font-size:13px">The application goes back to <b>${esc(d.back_to === "hold" ? "Check first" : "Waiting")}</b> and its company stays in Shopify.</div><div id="udaErr"></div></div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" data-m="close">Cancel</button><button class="pobtn go" id="udaGo">Undo</button></div>`);
+  wireClose();
+  document.getElementById("udaGo").onclick = async () => {
+    const go = document.getElementById("udaGo"); go.disabled = true;
+    const c = await sb.rpc("shop_application_reject_undo", { p_id: a.id, p_commit: true });
+    if(c.error){ go.disabled = false; document.getElementById("udaErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(c.error.message)}</div>`; return; }
+    modalClose(); await afterApp();
+  };
+}
+
 /* ── 시작 ─────────────────────────────────────────── */
 imsAuth.start({ changePw: true }, async (client, meData) => {
   sb = client; me = meData; window.sb = sb;
@@ -449,7 +820,15 @@ imsAuth.start({ changePw: true }, async (client, meData) => {
   const fs = document.getElementById("fStore");
   fs.innerHTML = sts.map(s => `<option value="${esc(s.store_id)}">${esc((STORES[s.store_id] && (STORES[s.store_id].label || STORES[s.store_id].code)) || s.code)}</option>`).join("");
   fs.hidden = sts.length < 2;
-  fs.onchange = async () => { storeId = fs.value; curKey = null; await Promise.all([loadRows(), loadCounts()]); };
+  fs.onchange = async () => { storeId = fs.value; curKey = null; curApp = null; await Promise.all([loadRows(), loadCounts(), loadApps()]); };
+  /* sa v2 — 탭 · Applications */
+  document.querySelectorAll("#tabs [data-v]").forEach(b => { b.onclick = () => setView(b.dataset.v); });
+  document.getElementById("aSt").onchange = renderApps;
+  imsQ("#aQ", renderApps);
+  document.getElementById("anSt").onchange = () => { document.getElementById("aSt").value = document.getElementById("anSt").value; renderApps(); };
+  imsQ("#anQ", () => { document.getElementById("aQ").value = document.getElementById("anQ").value; renderApps(); });
+  document.getElementById("aBack").onclick = showAppsWide;
+  document.getElementById("aReload").onclick = loadApps;
   document.getElementById("fReason").onchange = render;
   document.getElementById("fDis").onchange = loadRows;
   imsQ("#fQ", render);
@@ -459,8 +838,10 @@ imsAuth.start({ changePw: true }, async (client, meData) => {
   document.getElementById("backWide").onclick = showWide;
   const ub = document.getElementById("fUnlink"); if(canSales()){ ub.hidden = false; ub.onclick = unlinkTool; }
   const want = imsParam("reason");
-  await Promise.all([loadRows(), loadCounts()]);
+  await Promise.all([loadRows(), loadCounts(), loadApps()]);
+  tabCounts();
   if(want){ document.getElementById("fReason").value = want; render(); }
+  if(imsParam("tab") === "applications"){ setView("app"); const ap = imsParam("app"); if(ap) openApp(ap); }
 });
 </script>
 </body>
