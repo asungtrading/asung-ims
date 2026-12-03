@@ -86,6 +86,10 @@
   .dhit.st-upcoming{border-style:dashed;border-color:var(--line)}
   .dhit.st-ended,.dhit.st-off,.dhit.loff{opacity:.55;border-color:var(--line)}
   .stx{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--muted)}
+  .stx.web{color:var(--good)}
+
+  /* dr v6 — 웹 SALE(판정 1835 · 1838 ~ 1840 · 1847) */
+  .webok{color:var(--good);font-weight:600}
 </style>
 <style id="imsDarkPalette">/* dk v1 — 다크 모드 자동 변환(판정 1279): 이 화면의 고정 색을 이름으로 · 라이트 값 = 원래 글자 그대로 · 다크 값 = 같은 색 계열의 어두운 판(밝은 바탕 → 짙은 바탕 · 밝은 테두리 → 중간 톤 · 짙은 글씨 → 밝은 글씨 · 회색은 공통 팔레트) · ims-ui.css ui v2 와 같은 조건(IMS · POS) */
 :root{--dk-bg-eef3ff:#eef3ff;--dk-bg-f4f6fa:#f4f6fa;--dk-bg-fdf0ef:#fdf0ef;--dk-bg-ffffff:#ffffff;--dk-ln-cfe9d7:#cfe9d7;--dk-ln-f3d3cf:#f3d3cf;--dk-tx-3b5bdb:#3b5bdb}
@@ -190,7 +194,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
    ⚠️ 쿠폰은 「오더 딜 + Coupon required」 딜에만(so_coupon_issue 가 거부) · 손님 검색은 customer 표 읽기 — sales 보기가 없으면 0 건일 수 있다
    ⚠️ 화면 글자 · 주석의 화면 문구는 영어 · 날짜 기본값 없음(빈 칸 = 상시)
    ───────────────────────────────────────────────────────────── */
-const DR_BUILD = "dr v5 · dk1";   // 대화 Claude — dr v5(deal-find-1 · asung-wms 20261202040000 · 판정 1824 ~ 1827 · 동료 요청 「제품으로 어느 세일에 들었나」 · Caleb 「모든 조건을 넣지 않고도 검색이 빠르게」): ① 검색 칸 하나 = 딜 이름 + SKU · 제품 이름 · 바코드(so_deal_find · 입력 뒤 110 ms · 늦게 온 답은 버림) — 제품이 걸리면 넓은 목록 위에 「제품 → 딜」 표(낱개 한 줄 · 세트는 ▸ 로 접음 · 세트 SKU 를 직접 치면 펼침 · 딜 칩 = % · 딜 이름 · 최소(세트는 singles) · 손님 범위 · 상태) · 딜 목록은 이름이 맞거나 제품으로 걸린 딜 ② 상태 거르기 Live now(켜짐 ∧ 시작함 ∧ 안 끝남) · Upcoming · Ended · Off · All(1825 — 전에는 시작 전 딜도 Live) ③ 제품 줄마다 Price check…(제품을 채워 열고 손님 칸에 커서 · 1827) · Price check 의 손님 · 제품 칸은 치는 대로 찾는다(Find 는 그대로) · so_quote_preview 무변 ← dr v4 · 대화 Claude — drx-1(판정 790 ~ 792 · asung-wms 20261027134231): 규칙 CSV 내보내기 두 가지 — 넓은 목록 「↓ Export rules… · ↓ Export products…」(지금 거르기에 보이는 딜 전부) · 상세 「↓ Rule CSV… · ↓ Products CSV…」(이 딜 하나 · 오더 딜은 제품 단추 없음) · 창구 deal_export 하나 · 칸 고르기는 ims-export.js(export v2) ← dr v3c:    // 대화 Claude — 판정 777(Caleb 「스크롤이 길어지니 기본으로 숨기는 캐롯을 두는게 좋지 않나?」): 딜 상세 Products 표에서 세트 줄(판정 302 — 낱개의 딜이 세트 줄에도 걸려 목록에 함께 나온다)을 기본으로 접는다 · 제목 줄의 ▸ sets N 으로 펼치기 · 펼침은 이 화면을 여는 동안 기억 ← dr v3b: 대화 Claude — tagn-1(판정 772 · asung-wms 20261026193518): 태그 이름 목록을 product_tag 63,515 줄을 1,000 줄씩 64 번 읽어 만들던 것(열 때 수 초) → 창구 product_tag_names() 한 번(1,193 개 · 정렬돼 온다 · 딜이 먼저 쓰는 태그 포함) ← dr v3a: 대화 Claude — 판정 721 · 722(Caleb 2026-10-25 「화면도 바꾼다」 · 「지금 뺀다」): 화면 글에서 Cin7 을 뺀다 — 원천 표시 cin7 → 「before IMS」(imsSrc) · 딜 머리 칩 · 동작 무변 ← dr v3: 대화 Claude — 판정 668(Caleb 「line 디스카운트에 벌크로 세일 항목을」 → 세 칸 SKU · % · at least · 「가」 딜 편집 안에서): 줄 딜 편집의 「Paste lines…」 — 붙여 넣은 목록을 (% · 최소) 가 같은 것끼리 한 줄로 · 같은 % · 최소의 켜진 줄이 이미 있으면 그 줄에 더한다 · 붙여 넣은 SKU = 그 줄의 Applies to(product) · 브랜드 · 태그 · Except · 손님 규칙은 안 건드린다 · 빨간 줄(없는 SKU · % 0 ~ 100 밖 · 0.3 같은 분수 · 같은 SKU 다른 값 · 이 딜의 다른 % 줄에 이미 있음)이 하나라도 있으면 더하지 않는다 · 더한 뒤에도 저장 전(so_deal_save 미리 보기 → 확인 → 저장 그대로 · DB 무변) ← dr v2: 대화 Claude — 가격 확인(미룬 120 · 판정 287 · 300 · 304): 넓은 목록 「Price check…」 창 — 손님 · 제품 · 수량 · 날짜 · 티어 → so_quote_preview(p_customer_id, p_product_id, p_qty, p_on, p_tier_id · 20261006193419 dsc-2 · 오더와 같은 DB 식) · 정가 · 할인 · 출처 · 단가 · 줄 합계 + 후보 표(딜 줄 · 손님 기본 · 세트 — 이김/짐과 까닭) · 오더 할인(단계 · 쿠폰)은 줄 층이 아니라 빠진다고 안내 ← dr v1b   // 화면 시험 손질 — 손님 검색 칸 두 곳: 크롬 주소 자동 완성 끄기(type=search · autocomplete=off) · Enter = 찾기 · 찾은 뒤 글자 남김 · 결과 위 안내 「Click a customer to add」 ← dr v1a   // 화면 시험 손질 — changed_elsewhere 막기에 토론토 시각 문장 + 「Load the latest version」 단추(최신 판을 다시 읽는다 · 내 변경은 버린다 · 판정 331) ← dr v1
+const DR_BUILD = "dr v6 · dk1";   // 대화 Claude — dr v6(b2b-5a-1 · asung-wms 20261203030428 · 판정 1835 · 1838 ~ 1840 · 1847 ~ 1849): 줄 딜에 「Website」 두 칸 — Show a SALE ribbon on asung.ca(web_sale · 기본 켜짐) · Show end date as(web_date_to · 비우면 To · From ~ To 안 · To 가 없으면 못 넣음) · 넓은 목록 Web 칸(SALE = 지금 리본 효력) · 왼쪽 목록 web 표지 · 상세 「Website (asung.ca)」 줄(효력 · 까닭 web_sale_why) · 찾기 칩 web 표지 · 오더 딜은 두 열쇠를 보내지 않음(지금 값 유지) · 바뀜 글 이름 붙임 ← dr v5 · 대화 Claude — dr v5(deal-find-1 · asung-wms 20261202040000 · 판정 1824 ~ 1827 · 동료 요청 「제품으로 어느 세일에 들었나」 · Caleb 「모든 조건을 넣지 않고도 검색이 빠르게」): ① 검색 칸 하나 = 딜 이름 + SKU · 제품 이름 · 바코드(so_deal_find · 입력 뒤 110 ms · 늦게 온 답은 버림) — 제품이 걸리면 넓은 목록 위에 「제품 → 딜」 표(낱개 한 줄 · 세트는 ▸ 로 접음 · 세트 SKU 를 직접 치면 펼침 · 딜 칩 = % · 딜 이름 · 최소(세트는 singles) · 손님 범위 · 상태) · 딜 목록은 이름이 맞거나 제품으로 걸린 딜 ② 상태 거르기 Live now(켜짐 ∧ 시작함 ∧ 안 끝남) · Upcoming · Ended · Off · All(1825 — 전에는 시작 전 딜도 Live) ③ 제품 줄마다 Price check…(제품을 채워 열고 손님 칸에 커서 · 1827) · Price check 의 손님 · 제품 칸은 치는 대로 찾는다(Find 는 그대로) · so_quote_preview 무변 ← dr v4 · 대화 Claude — drx-1(판정 790 ~ 792 · asung-wms 20261027134231): 규칙 CSV 내보내기 두 가지 — 넓은 목록 「↓ Export rules… · ↓ Export products…」(지금 거르기에 보이는 딜 전부) · 상세 「↓ Rule CSV… · ↓ Products CSV…」(이 딜 하나 · 오더 딜은 제품 단추 없음) · 창구 deal_export 하나 · 칸 고르기는 ims-export.js(export v2) ← dr v3c:    // 대화 Claude — 판정 777(Caleb 「스크롤이 길어지니 기본으로 숨기는 캐롯을 두는게 좋지 않나?」): 딜 상세 Products 표에서 세트 줄(판정 302 — 낱개의 딜이 세트 줄에도 걸려 목록에 함께 나온다)을 기본으로 접는다 · 제목 줄의 ▸ sets N 으로 펼치기 · 펼침은 이 화면을 여는 동안 기억 ← dr v3b: 대화 Claude — tagn-1(판정 772 · asung-wms 20261026193518): 태그 이름 목록을 product_tag 63,515 줄을 1,000 줄씩 64 번 읽어 만들던 것(열 때 수 초) → 창구 product_tag_names() 한 번(1,193 개 · 정렬돼 온다 · 딜이 먼저 쓰는 태그 포함) ← dr v3a: 대화 Claude — 판정 721 · 722(Caleb 2026-10-25 「화면도 바꾼다」 · 「지금 뺀다」): 화면 글에서 Cin7 을 뺀다 — 원천 표시 cin7 → 「before IMS」(imsSrc) · 딜 머리 칩 · 동작 무변 ← dr v3: 대화 Claude — 판정 668(Caleb 「line 디스카운트에 벌크로 세일 항목을」 → 세 칸 SKU · % · at least · 「가」 딜 편집 안에서): 줄 딜 편집의 「Paste lines…」 — 붙여 넣은 목록을 (% · 최소) 가 같은 것끼리 한 줄로 · 같은 % · 최소의 켜진 줄이 이미 있으면 그 줄에 더한다 · 붙여 넣은 SKU = 그 줄의 Applies to(product) · 브랜드 · 태그 · Except · 손님 규칙은 안 건드린다 · 빨간 줄(없는 SKU · % 0 ~ 100 밖 · 0.3 같은 분수 · 같은 SKU 다른 값 · 이 딜의 다른 % 줄에 이미 있음)이 하나라도 있으면 더하지 않는다 · 더한 뒤에도 저장 전(so_deal_save 미리 보기 → 확인 → 저장 그대로 · DB 무변) ← dr v2: 대화 Claude — 가격 확인(미룬 120 · 판정 287 · 300 · 304): 넓은 목록 「Price check…」 창 — 손님 · 제품 · 수량 · 날짜 · 티어 → so_quote_preview(p_customer_id, p_product_id, p_qty, p_on, p_tier_id · 20261006193419 dsc-2 · 오더와 같은 DB 식) · 정가 · 할인 · 출처 · 단가 · 줄 합계 + 후보 표(딜 줄 · 손님 기본 · 세트 — 이김/짐과 까닭) · 오더 할인(단계 · 쿠폰)은 줄 층이 아니라 빠진다고 안내 ← dr v1b   // 화면 시험 손질 — 손님 검색 칸 두 곳: 크롬 주소 자동 완성 끄기(type=search · autocomplete=off) · Enter = 찾기 · 찾은 뒤 글자 남김 · 결과 위 안내 「Click a customer to add」 ← dr v1a   // 화면 시험 손질 — changed_elsewhere 막기에 토론토 시각 문장 + 「Load the latest version」 단추(최신 판을 다시 읽는다 · 내 변경은 버린다 · 판정 331) ← dr v1
 
 let sb = null, canEdit = false;
 let deals = [], today = null, activeCustomers = 0;
@@ -269,6 +273,24 @@ function statusChip(d){
   if(st === "upcoming") return '<span class="chip">upcoming</span>';
   return '<span class="chip good">on</span>';
 }
+/* dr v6 — 웹 SALE 효력의 까닭(so_deal_web_sale_why · 판정 1838 · 1839 · 1848) */
+const WEB_WHY = {
+  ok: "Shows a SALE ribbon on asung.ca",
+  switch_off: "Website SALE is turned off for this deal",
+  deal_off: "The deal is off",
+  not_in_period: "Not in its dates today",
+  order_level: "Order discounts never show on the website",
+  coupon: "Coupon deals never show on the website",
+  no_plain_line: "Only quantity or case lines — one unit is not cheaper, so no ribbon",
+  customer_rule: "Limited to some customers or a branch — no ribbon",
+  tier: "Not for the Wholesale price tier — no ribbon",
+};
+function webCell(d){
+  if(d.is_order_level) return '<span class="dim">—</span>';
+  if(d.web_sale_effective) return '<span class="chip good" title="Shows a SALE ribbon on asung.ca">SALE</span>';
+  if(d.web_sale === false) return '<span class="dim" title="Website SALE is turned off for this deal">off</span>';
+  return `<span class="dim" title="${escA(WEB_WHY[d.web_sale_why] || "")}">—</span>`;
+}
 
 /* dr v3c — 판정 777: 딜 상세 Products 표의 세트 줄 접기 · 펼치기(다시 그려도 이 화면을 여는 동안 기억) */
 let drShowSets = false;
@@ -322,14 +344,14 @@ function renderWide(errMsg){
   const rows = filtered();
   box.innerHTML = rows.length ? `<table><thead><tr>
       <th>Name</th><th>Type</th><th>Period</th><th class="num">Lines / tiers</th><th class="num">Products</th>
-      <th class="num">Customers</th><th class="num">Coupons left</th><th class="num">Open orders</th><th>Status</th></tr></thead>
+      <th class="num">Customers</th><th class="num">Coupons left</th><th class="num">Open orders</th><th>Web</th><th>Status</th></tr></thead>
     <tbody>${rows.map(d => `<tr data-id="${escA(d.id)}" class="${dealStatus(d) === "live" ? "" : "off"}">
       <td class="nmc">${esc(d.name)}</td><td>${esc(typeText(d))}</td><td>${esc(period(d))}</td>
       <td class="num">${d.is_order_level ? esc(d.tiers) + " tier" + (d.tiers === 1 ? "" : "s") : esc(d.lines_on) + (d.lines_off ? ` <span class="dim">+${esc(d.lines_off)} off</span>` : "")}</td>
       <td class="num">${d.product_n === null ? '<span class="dim">—</span>' : esc(Number(d.product_n).toLocaleString())}</td>
       <td class="num">${d.all_customers ? '<span class="dim">all</span> ' : ""}${esc(Number(d.customer_n).toLocaleString())}</td>
       <td class="num">${d.coupon_required ? esc(d.coupons_unused) : '<span class="dim">—</span>'}</td>
-      <td class="num">${esc(d.open_orders_n)}</td><td>${statusChip(d)}</td></tr>`).join("")}</tbody></table>`
+      <td class="num">${esc(d.open_orders_n)}</td><td>${webCell(d)}</td><td>${statusChip(d)}</td></tr>`).join("")}</tbody></table>`
     : `<div class="msg">${deals.length ? "No deals match." : "No deals yet."}</div>`;
   box.querySelectorAll("tbody tr").forEach(tr => { tr.onclick = () => openDeal(tr.dataset.id); });
   document.getElementById("wfoot").textContent =
@@ -339,7 +361,7 @@ function renderList(){
   const rows = filtered();
   const box = document.getElementById("rows");
   box.innerHTML = rows.length ? rows.map(d => `<div class="row ${d.id === curId ? "cur" : ""}" data-id="${escA(d.id)}">
-      <div class="nm2">${esc(d.name)}${{ off: '<span class="tag off">off</span>', ended: '<span class="tag disc">ended</span>', upcoming: '<span class="tag">upcoming</span>' }[dealStatus(d)] || ""}</div>
+      <div class="nm2">${esc(d.name)}${{ off: '<span class="tag off">off</span>', ended: '<span class="tag disc">ended</span>', upcoming: '<span class="tag">upcoming</span>' }[dealStatus(d)] || ""}${d.web_sale_effective ? '<span class="tag" title="Shows a SALE ribbon on asung.ca">web</span>' : ""}</div>
       <div class="sub2">${esc(typeText(d))} · ${esc(period(d))}</div></div>`).join("")
     : '<div class="msg">No deals match.</div>';
   box.querySelectorAll(".row").forEach(el => {
@@ -386,7 +408,7 @@ function renderFind(){
       const mn = minText(h, p.is_set);
       const st = STX[d.status] || d.status;
       return `<span class="dhit st-${esc(d.status)}${h.line_on ? "" : " loff"}" data-deal="${escA(d.deal_id)}" title="Open ${escA(d.name)} — line ${esc(h.line_no)}">
-        <b>${esc(Number(h.pct))}%</b><span>${esc(d.name)}</span>${mn ? `<span class="dc">${esc(mn)}</span>` : ""}<span class="dc">${esc((d.customers && d.customers.text) || "")}</span>${h.line_on ? "" : '<span class="stx">line off</span>'}${st ? `<span class="stx">${esc(st)}</span>` : ""}</span>`;
+        <b>${esc(Number(h.pct))}%</b><span>${esc(d.name)}</span>${mn ? `<span class="dc">${esc(mn)}</span>` : ""}<span class="dc">${esc((d.customers && d.customers.text) || "")}</span>${h.line_on ? "" : '<span class="stx">line off</span>'}${st ? `<span class="stx">${esc(st)}</span>` : ""}${d.web_sale_effective ? '<span class="stx web" title="Shows a SALE ribbon on asung.ca">web</span>' : ""}</span>`;
     }).join("");
   };
   const pcb = p => `<button class="xbtn" data-pc="${escA(p.product_id)}" data-pcsku="${escA(p.sku)}" data-pcname="${escA(p.name || "")}" title="What does one customer pay? The product is filled in — pick the customer">Price check…</button>`;
@@ -477,6 +499,14 @@ function render(){
 const navBtns = () => `<button class="pobtn" data-act="toglist" title="Show or hide the list on the left">&#9776; List</button>
   <button class="pobtn" data-act="wide">&lsaquo; All deals</button>`;
 
+/* dr v6 — 상세의 Website 줄: 지금 리본 효력 · 손님에게 보일 끝 날(판정 1847 · 1848) */
+function webRead(d){
+  const endTxt = d.web_date_to ? `“Sale ends” shows ${esc(d.web_date_to)}${d.date_to && d.web_date_to !== d.date_to ? ` <span class="dim">(prices until ${esc(d.date_to)})</span>` : ""}`
+    : d.date_to ? `“Sale ends” shows ${esc(d.date_to)}` : '<span class="dim">no end date to show</span>';
+  if(cur.web_sale_effective) return `<span class="webok">SALE ribbon on</span> · ${endTxt}`;
+  if(d.web_sale === false) return `Off — no SALE ribbon${d.web_date_to ? ` <span class="dim">· end date to show ${esc(d.web_date_to)}</span>` : ""}`;
+  return `<span class="dim">${esc(WEB_WHY[cur.web_sale_why] || "No ribbon")}</span>${d.web_date_to ? ` <span class="dim">· end date to show ${esc(d.web_date_to)}</span>` : ""}`;
+}
 function renderRead(){
   const d = cur.deal, L = labMap();
   const ended = d.date_to && today && d.date_to < today;
@@ -492,6 +522,7 @@ function renderRead(){
       <div class="nm">${esc(d.name)}</div><div class="chips">${chips.join("")}</div>
       <table class="kv" style="margin-top:10px"><tbody>
         <tr><td>Period</td><td>${esc(period(d))}</td></tr>
+        ${d.is_order_level ? "" : `<tr><td>Website (asung.ca)</td><td>${webRead(d)}</td></tr>`}
         <tr><td>Open orders using it</td><td class="mono">${esc(cur.open_orders_n)}</td></tr>
         <tr><td>Note</td><td>${d.note ? esc(d.note) : '<span class="dim">—</span>'}</td></tr>
         <tr><td>Last saved</td><td>${imsTs(cur.updated_at)}</td></tr>
@@ -600,7 +631,7 @@ function blankLab(){ return { brands:{}, categories:{}, products:{}, customers:{
 function newEd(isOrder){
   return {
     isNew: true, dirty: false, updatedAt: null,
-    head: { id:null, name:"", is_active:true, date_from:"", date_to:"", is_order_level: !!isOrder, kind:"pct", coupon_required:false, note:"" },
+    head: { id:null, name:"", is_active:true, date_from:"", date_to:"", is_order_level: !!isOrder, kind:"pct", coupon_required:false, note:"", web_sale:true, web_date_to:"" },
     tiers: isOrder ? [{ tier_no:1, min_amount:"0", pct:"", note:null }] : [],
     lines: isOrder ? [] : [{ id:null, line_no:1, pct:"", min_qty_mode:"none", min_qty:"", note:null, is_active:true, targets:[], _new:true }],
     rules: [], lab: blankLab(), add:{}, radd:{ kind:"include", target:"customer", value:"" }, picks:null,
@@ -611,7 +642,8 @@ function edFromCur(){
   return {
     isNew: false, dirty: false, updatedAt: cur.updated_at,
     head: { id:d.id, name:d.name || "", is_active:!!d.is_active, date_from:d.date_from || "", date_to:d.date_to || "", is_order_level:!!d.is_order_level,
-            kind:d.kind || "pct", coupon_required:!!d.coupon_required, note:d.note || "" },
+            kind:d.kind || "pct", coupon_required:!!d.coupon_required, note:d.note || "",
+            web_sale: d.web_sale !== false, web_date_to: d.web_date_to || "" },   // dr v6
     tiers: (d.tiers || []).map(t => ({ tier_no:t.tier_no, min_amount:num2(t.min_amount), pct:num2(t.pct), note:t.note })),
     lines: (d.lines || []).map(l => ({ id:l.id, line_no:l.line_no, pct:num2(l.pct), min_qty_mode:l.min_qty_mode || "none", min_qty:num2(l.min_qty), note:l.note,
             is_active:!!l.is_active, targets:(l.targets || []).map(t => ({ kind:t.kind, target:t.target, tag:t.tag, brand_id:t.brand_id, product_id:t.product_id, category_id:t.category_id, note:t.note })), _new:false })),
@@ -632,6 +664,7 @@ function buildBundle(){
     coupon_required: h.is_order_level ? !!h.coupon_required : false,
     note: h.note.trim() ? h.note.trim() : null,
   };
+  if(!h.is_order_level){ deal.web_sale = !!h.web_sale; deal.web_date_to = h.web_date_to || null; }   // dr v6 — 오더 딜은 열쇠를 안 보낸다(지금 값 유지)
   deal.tiers = h.is_order_level
     ? ed.tiers.map(t => ({ tier_no: t.tier_no, min_amount: asNum(t.min_amount), pct: asNum(t.pct), note: t.note || null }))
     : [];
@@ -679,9 +712,12 @@ function renderEdit(){
         <input type="checkbox" data-f="h:coupon_required" ${h.is_order_level && h.coupon_required ? "checked" : ""} ${h.is_order_level ? "" : "disabled"}> ${h.is_order_level ? "Only with a coupon code" : '<span class="dim">order discounts only</span>'}</label>
       <span>From</span><input type="date" class="ein" data-f="h:date_from" value="${escA(h.date_from)}">
       <span>To</span><input type="date" class="ein" data-f="h:date_to" value="${escA(h.date_to)}">
+      ${h.is_order_level ? "" : `<span>Website SALE</span><label class="ck" title="Puts this deal's products in the IMS Sale collection — the SALE ribbon on asung.ca. Only deals for every Wholesale customer with a plain (no minimum) line show it.">
+        <input type="checkbox" data-f="h:web_sale" ${h.web_sale ? "checked" : ""}> Show a SALE ribbon on asung.ca</label>
+      <span>Show end date as</span><input type="date" class="ein" data-f="h:web_date_to" value="${escA(h.web_date_to)}" ${h.date_to ? `max="${escA(h.date_to)}"` : h.web_date_to ? "" : "disabled"} ${h.date_from ? `min="${escA(h.date_from)}"` : ""} title="What customers see in “Sale ends”. Leave empty to use To. Prices still follow From – To.">`}
       <span>Note</span><textarea class="ein full" data-f="h:note">${esc(h.note)}</textarea>
     </div>
-    <div class="note">Empty dates = always on. Dates are checked against the order date.</div></div>`;
+    <div class="note">Empty dates = always on. Dates are checked against the order date.${h.is_order_level ? "" : " “Show end date as” is the date customers see in “Sale ends” on asung.ca — leave it empty to use To. Prices still follow From – To (an extra day after the advertised date is fine)."}</div></div>`;
 
   let mid = "";
   if(h.is_order_level){
@@ -764,6 +800,14 @@ function setDirty(){
   const h = document.getElementById("dirtyHint");
   if(h) h.textContent = "Unsaved changes.";
 }
+/* dr v6 — From · To 가 바뀌면 「Show end date as」 의 범위만 고친다(다시 그리지 않음 · 값은 지우지 않는다 — 벗어나면 서버가 막는다) */
+function webEndRefresh(){
+  const el = document.querySelector('[data-f="h:web_date_to"]'); if(!el) return;
+  const h = ed.head;
+  el.disabled = !h.date_to && !h.web_date_to;
+  if(h.date_to) el.max = h.date_to; else el.removeAttribute("max");
+  if(h.date_from) el.min = h.date_from; else el.removeAttribute("min");
+}
 function wireEdit(box){
   box.querySelectorAll("[data-f]").forEach(el => {
     const ev = (el.type === "checkbox" || el.tagName === "SELECT") ? "change" : "input";
@@ -775,6 +819,7 @@ function wireEdit(box){
       else if(k === "l") ed.lines[Number(a)][b] = v;
       setDirty();
       if(k === "l" && b === "min_qty_mode") render();   // 수량 칸이 나타나거나 사라진다
+      if(k === "h" && (a === "date_to" || a === "date_from")) webEndRefresh();   // dr v6
     });
   });
   box.querySelectorAll('[data-la$=":value"]').forEach(el => {
@@ -916,7 +961,7 @@ function chgText(c, L){
   const amt = v => v === null || v === undefined ? "" : `$${Number(v).toFixed(2)}`;
   if(c.part === "head"){
     if(c.action === "added") return `New deal "${c.name}"`;
-    if(c.action === "changed") return `${c.field}: ${c.old === null || c.old === undefined ? "—" : c.old} → ${c.new === null || c.new === undefined ? "—" : c.new}`;
+    if(c.action === "changed") return `${{ web_sale: "Website SALE", web_date_to: "Show end date as" }[c.field] || c.field}: ${c.old === null || c.old === undefined ? "—" : c.old} → ${c.new === null || c.new === undefined ? "—" : c.new}`;
     return null;
   }
   if(c.part === "tier"){
