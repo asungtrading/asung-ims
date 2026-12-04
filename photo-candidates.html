@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-ims-mode="ims">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo candidates · Asung IMS</title>
+<link rel="stylesheet" href="ims-ui.css">
+<style>
+  /* 이 화면에만 있는 것 — 공통은 ims-ui.css · 후보 카드 모양은 ims-photo.js */
+  .pcw{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+  .pcbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px}
+  .pcbar h2{margin:0;font-size:16px}
+  .pcbar .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .pcbar .tabs .pobtn.on{background:var(--ims-sel-bg,#eef3ff);border-color:var(--ims-brand,#3b5bdb);color:var(--ims-brand,#3b5bdb)}
+  .pcbar input[type=search]{flex:0 1 260px;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:inherit;font-size:12.5px}
+  .pcsum{font-size:12.5px;color:var(--muted);padding:0 14px 6px}
+  .pchelp{font-size:12px;color:var(--muted);padding:10px 14px 14px;line-height:1.55;border-top:1px solid var(--line)}
+  .pchelp b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="brand">ASUNG IMS</span>
+  <span class="dim" style="font-size:10.5px" id="buildTag"></span>
+  <span class="sp"></span>
+  <span class="who" id="who"></span>
+  <button title="Main menu">☰ Menu</button>
+  <button id="logoutBtn">Sign Out</button>
+</header>
+
+<div class="pcw">
+  <div class="card">
+    <div class="pcbar">
+      <h2>Photo candidates</h2>
+      <span class="chip warn" id="openN" hidden></span>
+      <span class="sp"></span>
+      <div class="tabs" id="tabs">
+        <button class="pobtn" data-st="pending">Waiting for review</button>
+        <button class="pobtn" data-st="failed">Copy failed</button>
+        <button class="pobtn" data-st="approved">Approved</button>
+        <button class="pobtn" data-st="rejected">Rejected</button>
+        <button class="pobtn" data-st="all">All</button>
+      </div>
+      <input type="search" id="q" placeholder="Filter by SKU, name or sender">
+      <button class="pobtn" id="refresh">Refresh</button>
+    </div>
+    <div class="pcsum" id="sum"></div>
+    <div id="listBox"><div class="msg">Loading…</div></div>
+    <div class="pchelp">
+      Photos sent from the photo app wait here until someone with the Photo key decides.
+      <b>Make main photo</b> — it becomes the product's main photo; the old main photo is turned off, not deleted.
+      <b>Add as extra</b> — it goes after the other photos; if the product has no photo yet it becomes the main one.
+      An approved photo is checked and put on the product within a minute — and goes to the web store too if the product is listed there.
+      A rejected photo can still be approved for 7 days, until its original file is cleared.
+      <b>Copy failed</b> shows why; fix it, then press <b>Try again</b>. A photo marked <b>AI generated</b> was redrawn by an AI step — check the label text before you approve it.
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="ims-config.js"></script>
+<script src="ims-ui.js?v=src1"></script>
+<script src="ims-auth.js"></script>
+<script src="ims-photo.js?v=1"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+   Photo candidates — 사진 앱이 올린 후보를 한곳에서 (photo-2b · 2026-12-04 · 판정 photo-2 1 가)
+   창구 · 그리기 · 단추 = ims-photo.js(products.html 의 후보 칸과 같은 코드)
+   열쇠 photo(보기 photo:read) — admin 도 켜야 열린다(창구 photo_gate · 메뉴 nav v33)
+   거르기 다섯: Waiting(pending) · Copy failed(approved + copy_state failed) · Approved · Rejected · All — 서버가 거른다
+   찾기 칸은 받은 줄(최대 500)을 화면에서 거른다(SKU · 이름 · 보낸 사람 · 읽은 코드)
+   주소 ?st=failed 처럼 거르기를 정해 열 수 있다(ops 알림 「photos not copied … open Photo candidates」)
+   ───────────────────────────────────────────────────────────── */
+const PC_BUILD = "2026-12-04 · pc v1";
+const VIEWS = {
+  pending:  { status: "pending",  empty: "No photos are waiting for review." },
+  failed:   { status: "approved", copyState: "failed", empty: "No photo copy has failed." },
+  approved: { status: "approved", empty: "No approved photos yet." },
+  rejected: { status: "rejected", empty: "No rejected photos." },
+  all:      { status: "all",      empty: "No photos from the app yet." },
+};
+let sb = null, view = "pending", q = "", ctl = null;
+
+function matchQ(r){
+  if(!q) return true;
+  const s = q.toLowerCase();
+  return [r.sku, r.name, r.uploaded_by, r.scanned_code, r.decided_by].some(v => String(v || "").toLowerCase().includes(s));
+}
+function paintTabs(){
+  document.querySelectorAll("#tabs [data-st]").forEach(b => b.classList.toggle("on", b.dataset.st === view));
+}
+function open(){
+  if(ctl) ctl.stop();
+  paintTabs();
+  const box = document.getElementById("listBox");
+  const el = document.createElement("div");      // 거르기마다 새 자리(ims-photo.js 의 단추 잇기는 자리마다 한 번)
+  el.innerHTML = '<div class="msg">Loading…</div>';
+  box.replaceChildren(el);
+  const v = VIEWS[view];
+  ctl = imsPhoto.mount(el, {
+    sb, status: v.status, copyState: v.copyState || null, limit: 500, emptyText: q ? "Nothing matches the filter." : v.empty,
+    filter: matchQ,
+    onData: (data, error, rows) => {
+      const sum = document.getElementById("sum"), on = document.getElementById("openN");
+      if(error || !data){ sum.textContent = ""; on.hidden = true; return; }
+      const n = data.open_total || 0;
+      on.hidden = !n; on.textContent = n + " waiting";
+      const total = (data.rows || []).length;
+      sum.textContent = (q ? `${rows.length} of ${total} shown` : `${total} shown`) + (total >= data.limit ? ` — only the first ${data.limit}` : "")
+        + (data.can_decide ? "" : " · you can look but not decide (read-only Photo key)")
+        + (data.scope === "mine" ? " · only the photos you sent" : "");
+    },
+  });
+  ctl.reload();
+}
+
+imsAuth.start({ changePw:true }, async (client, me) => {
+  sb = client;
+  imsHeader(me);
+  document.getElementById("buildTag").textContent = PC_BUILD;
+  if(!imsAuth.canView("photo")){
+    document.getElementById("listBox").innerHTML = '<div class="msg err">This screen needs the Photo key. An admin can switch it on in Settings → Staff (admins need it too).</div>';
+    document.getElementById("tabs").hidden = true;
+    return;
+  }
+  const p = new URLSearchParams(location.search);
+  if(VIEWS[p.get("st")]) view = p.get("st");
+  document.querySelectorAll("#tabs [data-st]").forEach(b => b.onclick = () => {
+    if(view === b.dataset.st) return;
+    view = b.dataset.st;
+    history.replaceState(null, "", location.pathname + (view === "pending" ? "" : "?st=" + view));
+    open();
+  });
+  document.getElementById("refresh").onclick = () => { if(ctl) ctl.reload(); };
+  imsQ("#q", v => { q = (v || "").trim(); open(); });
+  open();
+});
+</script>
+</body>
+</html>
