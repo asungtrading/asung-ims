@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## 고객 찾기 · 더하기
-<!-- screen: customers.html · BUILD 2026-11-26 · cs pl v1 -->
+<!-- screen: customers.html · BUILD 2026-12-07 · cs sp v1 · dk1 -->
 <!-- who: sales, office -->
 
 **무엇인가**
@@ -46,6 +46,8 @@
 - **Price list** › **Change** 는 고객에 가격표(SKU 마다 합의한 가격)를 붙이거나 뗍니다 — **None — use tier prices**. 그 줄에 가격표 이름이, 없으면 **none — tier prices** 가 보입니다. [가격표](07-settings.md#set-price-lists)를 보세요.
 - **Set parent** 는 이 고객을 본사의 매장으로 만듭니다. 본사에서 **+ Add store** 를 누르면 **Add a store to …** 창이 열립니다: 매장을 고르고, 본사에 청구하려면 **Send its invoices to …** 를 체크한 채 두고, **Add store** 를 누릅니다. **Detach** 는 매장을 떼어 냅니다.
 - **Deactivate** 는 고객을 끕니다. **Activate** 는 다시 켭니다.
+- **Other store** › **Link…** 를 누르면 **Same person on the other store — …** 창이 열립니다. "Pick this person's customer on the other web store (an AONE customer for a wholesale customer, or the other way round)."(다른 웹 숍의 이 사람 고객을 고른다 · 도매 고객이면 AONE 고객, 거꾸로도) IMS 가 두 고객과 가격 등급, 이메일 · 전화 · 이름이 같은지(✓ · ✗)를 보여 줍니다. 하나도 같지 않으면 경고합니다: "Nothing matches between the two — make sure it really is the same person."(같은 것이 없다 · 정말 같은 사람인지 확인) **Link** 를 누릅니다.
+- **Other store** › **Unlink** 는 표시를 뗍니다: "They stay two separate customers — only the "same person" mark goes."(두 고객은 그대로 · 「같은 사람」 표시만 없어진다)
 
 **매니저 이상**
 - **Backorder emails**: **Turn on** / **Turn off** — 백오더 물건을 보낼 수 있게 되면 고객에게 메일이 가는지
@@ -60,6 +62,8 @@
 - **On account**(받아 둔 돈)는 고객이 이미 냈지만 어느 인보이스에도 안 붙은 돈입니다: 더 낸 돈(오버페이), 미리 낸 돈(선결제), IMS 이전부터 받아 둔 돈(IMS 이전의 크레딧 · 반품 크레딧 포함). **Credit** 은 IMS 에서 발행한 크레딧 노트 중 아직 안 쓴 몫입니다. 둘 다 다음 인보이스가 발행될 때 저절로 붙습니다.
 - 고객 상세의 **Balance** 카드는 통화마다 **Open invoices** · **Open A/R** · **Overdue** · **Credit owed** · **Money on account** · **Held for orders** · **Available to use**(받아 둔 돈 + 크레딧 − 오더에 잡아 둔 돈)와 기한 지난 인보이스를 보여 줍니다. 기한 지난 인보이스가 있으면 머리에 칩이 보입니다. 다른 고객에게 청구되는 고객은 그렇게 적혀 있습니다 — 잔액은 그쪽에 있습니다.
 - 통화가 섞여 있으면 목록은 숫자를 그대로 더합니다 — 환산하지 않습니다.
+- **Other store**(다른 숍) 줄은 "The same person's customer on the other web store (aonebeauty.com ↔ asung.ca)."(같은 사람의 다른 웹 숍 고객)를 보여 줍니다 — 이름 · 가격 등급 · 이은 길("linked by hand" 손으로 · "linked when the web order's customer was created" 웹 오더 고객을 만들 때 · "linked when the sign-up was approved" 가입 승인 때)과 누가 · 언제. 이름을 누르면 그 고객이 열립니다. "Shown only — prices, balances and payment terms stay separate."(보이기만 · 가격 · 잔액 · 결제 조건은 따로) 숍마다 오더는 그 숍의 자기 고객으로 갑니다.
+- 한 고객은 한 고객하고만 이을 수 있습니다. 같은 숍 쪽 고객 둘은 이을 수 없습니다 — 두 숍의 한 사람이 아니라 중복입니다. 꺼진 고객 · 다른 고객으로 합쳐진 고객도 이을 수 없습니다.
 - **Display name**(표시 이름)은 QuickBooks 의 고객 이름으로도 쓰입니다 — QuickBooks 가 보내는 문서에서 고객이 볼 수 있습니다. 비어 있으면 이름(Name)을 씁니다. 화면 글: "Also used as this customer's name in QuickBooks, so customers may see it. If QuickBooks already has another customer with the same name, put a different name here (e.g. add the city), then Retry the send."(QuickBooks 에 같은 이름의 다른 고객이 있으면 여기에 다른 이름을 — 예: 도시를 붙여 — 넣고 다시 보낸다) 콜론 · 탭 · 줄바꿈은 넣지 마세요 — QuickBooks 가 거부합니다.
 
 **조심할 것**
@@ -1123,7 +1127,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-web-orders"></a>
 ## 웹 오더
-<!-- screen: shopify-orders.html · BUILD 2026-12-07 · wo ch v1 · dk1 ; so.html · BUILD 2026-12-01 · so wl v4 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-07 · wo ch v2 · dk1 ; so.html · BUILD 2026-12-01 · so wl v4 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1157,9 +1161,11 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 
 **Needs review — 같은 이메일이 다른 웹 숍 고객에게 있을 때**
 IMS 는 웹 오더의 이메일을 그 웹 숍 쪽 고객하고만 맞춥니다: aonebeauty.com 오더는 **AONE** 고객과, asung.ca 오더는 그 밖의 가격 등급 고객과. 이메일이 다른 숍 쪽 고객에게만 있으면 그 고객을 쓰지 않고 오더를 멈춥니다: "… customer(s) on the other store's price tier use the email … — attach this order to one of them, or create a new customer for this store"(다른 숍 가격 등급의 고객이 이 이메일을 쓴다 · 그 고객에 붙이거나 이 숍의 새 고객을 만든다)
-1. 카드 맨 앞에 그 이메일의 고객이 "same email, other store"(같은 이메일 · 다른 숍)와 가격 등급을 달고 나오고, 그 뒤에 닮은 고객이 나옵니다.
+1. 카드 맨 앞에 그 이메일의 고객이 "same email, other store"(같은 이메일 · 다른 숍)와 가격 등급을 달고 나오고, 그 뒤에 닮은 고객이 나옵니다. 다른 숍 고객과 이미 이어진 고객에는 "linked to … on the other store"(다른 숍의 …와 이어짐)가 붙습니다([고객 찾기 · 더하기](#sales-customers) 참고).
 2. 물어봅니다: 이 오더에 그 고객의 가격 · 할인 · 결제 조건을 써도 되나? 대개는 아닙니다 — 두 웹 숍에서 사는 사람은 숍마다 고객이 하나씩입니다. 이메일이 같아도 정상입니다.
-3. 이 숍의 고객을 따로 만들려면 **Create as new customer…** 를 누릅니다. 창에 새 고객이 받을 가격 등급이 보입니다: "Use this when this person needs a separate customer for this store — the customer with the same email belongs to the other store."(이 숍의 고객이 따로 필요할 때 · 같은 이메일 고객은 다른 숍 것) **Create new customer** 를 누릅니다.
+3. 이 숍의 고객을 따로 만들려면 **Create as new customer…** 를 누릅니다. 창에 새 고객이 받을 가격 등급이 보입니다: "Use this when this person needs a separate customer for this store — the customer with the same email belongs to the other store."(이 숍의 고객이 따로 필요할 때 · 같은 이메일 고객은 다른 숍 것)
+   - "Is this the same person as the other store's customer?"(다른 숍 고객과 같은 사람인가?) 아래는 처음에 **No — not the same person**(같은 사람 아님)이 골라져 있습니다. 같은 사람이면 **Same person as** *이름* (*등급*) **— make a separate customer for this store and link the two**(이 숍의 고객을 따로 만들고 둘을 잇는다)를 고릅니다. "Linking only marks them as the same person — prices, balances and payment terms stay separate."(잇기는 같은 사람 표시뿐 · 가격 · 잔액 · 결제 조건은 따로)
+   - **Create new customer** 를 누릅니다. 이었으면 "New customer made and linked to … on the other store."(새 고객을 만들고 다른 숍의 …와 이었다)가 나옵니다. 두 고객 모두 **Other store** 줄에 보입니다.
 4. 그 고객이 정말 이 숍의 오더도 받아야 할 때만 그 고객을 누릅니다. 창이 경고합니다: "This customer is on the other store's price tier. All later orders from this Shopify account will go to this customer too — its prices, discounts and payment terms."(다른 숍 등급의 고객 · 이 Shopify 계정의 뒤 오더가 모두 이 고객의 가격 · 할인 · 결제 조건으로 간다)
 - **Another customer…** 는 모든 고객에서 찾습니다.
 
@@ -1235,7 +1241,7 @@ IMS 는 웹 오더의 이메일을 그 웹 숍 쪽 고객하고만 맞춥니다:
 
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts(Shopify 계정 정리)
-<!-- screen: shopify-accounts.html · BUILD 2026-12-07 · sa v3 ; ims-auth.js · BUILD nav v33 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-07 · sa v5 ; ims-auth.js · BUILD nav v33 -->
 <!-- who: office, sales, manager -->
 
 **무엇인가**
@@ -1280,16 +1286,16 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 |---|---|
 | Waiting | 새 신청. 새 고객으로 또는 이미 있는 고객에 이어 승인하거나, 거절합니다. |
 | Check first | IMS 에 이미 있는 고객 같거나, 회사에 위치가 둘 이상입니다. 보이는 고객을 보고 정합니다. |
-| Approved | IMS 고객이 만들어지거나 이어졌고, Shopify 회사가 IMS 내용을 가졌습니다. |
+| Approved | IMS 고객이 만들어지거나 이어졌고, Shopify 회사가 IMS 내용을 가졌습니다. 로그인은 바꾸는 날 회사가 다 이어진 뒤 가격을 봅니다. |
 | Rejected — deleting soon | 거절 10 ~ 20 분 뒤 Shopify 에서 회사를 지웁니다. 그 전까지 되돌릴 수 있습니다. |
 | Rejected | 거절하고 Shopify 에서 지웠습니다. 다시 신청하면 새 신청이 생깁니다. |
 | Gone from Shopify | 누가 정하기 전에 Shopify 에서 회사를 지웠습니다. |
 
 1. 상태를 고르거나(탭을 열면 **Waiting (to decide)**) **Company · contact · email** 로 찾고, 신청을 누릅니다.
 2. **Decide** 아래: **Approve as a new customer…**(새 고객으로 승인) · **Connect to an existing customer…**(있는 고객에 잇기) · **Reject…**(거절). **Customers in IMS that look alike** 아래 **Same customer — connect…** 는 그 고객에 잇습니다.
-3. **Approve as a new customer…** — 틀린 칸을 먼저 고치고("IMS is the master, so the corrected values go to Shopify" · IMS 가 기준이라 고친 값이 Shopify 로 간다) **Check** → **Approve** 를 누릅니다. 결과 창이 Shopify 에 간 것을 말합니다. "Shopify was not updated" 가 나오면 신청에서 **Sync again** 을 누릅니다.
-4. **Connect to an existing customer…** — 고객을 찾아 **Connect** 를 누릅니다. "The company in Shopify takes that customer's name, address and payment terms from IMS — the application's own details are not used."(Shopify 회사는 그 고객의 이름 · 주소 · 결제 조건을 IMS 에서 받는다 · 신청서 내용은 안 쓴다)
-5. **Reject…** — **Why** 는 적지 않아도 됩니다("kept in IMS" · IMS 에 남는다). **Reject** 를 누릅니다. 지우기가 시작되기 전까지 **Undo the rejection…** 으로 되돌립니다.
+3. **Approve as a new customer…** — 틀린 칸을 먼저 고치고("IMS is the master, so the corrected values go to Shopify" · IMS 가 기준이라 고친 값이 Shopify 로 간다) **Check** → **Approve** 를 누릅니다. **Send approval email — how to sign in, payment and our terms (goes out once the account is open in Shopify)**(승인 메일 · 로그인 방법 · 결제 · 조건 · Shopify 에서 계정이 열리면 나감)는 처음에 켜져 있습니다. 결과 창이 Shopify 에 간 것을 말합니다. "Shopify was not updated" 가 나오면 신청에서 **Sync again** 을 누릅니다.
+4. **Connect to an existing customer…** — 고객을 찾아 **Connect** 를 누릅니다. "The company in Shopify takes that customer's name, address and payment terms from IMS — the application's own details are not used."(Shopify 회사는 그 고객의 이름 · 주소 · 결제 조건을 IMS 에서 받는다 · 신청서 내용은 안 쓴다) **Send approval email — tick it if this person is waiting to hear from us (off when they already order with us)**(연락을 기다리는 사람이면 켠다 · 이미 우리와 주문하는 사람이면 끈다)는 처음에 꺼져 있습니다.
+5. **Reject…** — **Why** 는 적지 않아도 됩니다("kept in IMS" · IMS 에 남는다). **Send decline email — a short note that we can't approve it now (your reason above is never included). Untick for a duplicate.**(거절 안내 · 지금은 승인할 수 없다는 짧은 글 · 위의 까닭은 절대 안 실린다 · 중복이면 끈다)는 처음에 켜져 있습니다 — 이메일이나 계정에 이미 승인된 계정이 있으면 꺼져 있습니다. **Reject** 를 누릅니다. 지우기가 시작되기 전까지 **Undo the rejection…** 으로 되돌립니다.
 - "This email or Shopify account already has an approved account" — 대개 로그인 대신 다시 신청한 고객입니다. 중복으로 거절하고 승인된 계정으로 로그인하라고 알려 줍니다.
 - Shopify 에서 위치가 둘 이상인 회사: IMS 는 첫 위치만 잇습니다. Shopify 에서 회사를 본 뒤 체크 칸을 켭니다.
 
@@ -1297,11 +1303,23 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 **Check** 를 누르면 IMS 가 신청 이메일과 닮은 고객을 찾습니다:
 1. **이 숍 쪽 고객이 같은 이메일을 쓴다** — 새 고객 승인이 거부됩니다: "The application's e-mail already belongs to … — connect the application to that customer instead, or reject it as a duplicate — nothing was saved"(이미 그 고객의 이메일 · 그 고객에 잇거나 중복으로 거절 · 저장 안 됨). **Connect to an existing customer…** 를 쓰거나 중복으로 **Reject…** 합니다.
 2. **이메일은 다르지만 이름 · 전화 · 동네가 닮았다** — "Looks like a customer already in IMS"(이미 있는 고객 같다)와 고객들이 나옵니다. 같은 사업체면 **Connect to this customer…** 를 누릅니다. 아니면 "I checked: this is a different business — make a new Wholesale customer."(다른 사업체임을 확인했다 · 새 도매 고객을 만든다)를 체크하고 **Approve** 를 누릅니다.
-3. **같은 이메일이 다른 숍 고객에게만 있다**(예: aonebeauty.com 고객) — 같은 상자에 "the same e-mail is used by a customer on the other store … Do not connect this wholesale sign-up to that customer."(다른 숍 고객이 같은 이메일을 쓴다 · 이 도매 가입을 그 고객에 잇지 마라)가 붙습니다. 그 고객에는 잇기 단추가 없습니다. 체크하고 승인하면 그 사람은 숍마다 고객이 하나씩, 이메일은 같게 됩니다. 정상입니다 — 숍마다 오더가 자기 고객으로 갑니다.
+3. **같은 이메일이 다른 숍 고객에게만 있다**(예: aonebeauty.com 고객) — 같은 상자에 "the same e-mail is used by a customer on the other store … Do not connect this wholesale sign-up to that customer."(다른 숍 고객이 같은 이메일을 쓴다 · 이 도매 가입을 그 고객에 잇지 마라)가 붙습니다. 그 고객에는 잇기 단추가 없습니다. "Same person as the other store's customer?"(다른 숍 고객과 같은 사람인가?) 아래에서 고릅니다:
+   - **No — not the same person**(처음 값) — "I checked: this is a different business — make a new Wholesale customer." 를 체크하고 승인합니다. 또는
+   - **Same person as** *이름* (*등급*) **— make a separate customer for this store and link the two** — 상자에 "A new Wholesale customer is made for this store and linked to … as the same person."(이 숍의 새 도매 고객을 만들고 …와 같은 사람으로 잇는다)가 나옵니다(**Not the same person** 은 고른 것을 되돌린다). 닮은 고객이 더 있으면 "I checked: the other look-alikes are different businesses."(나머지 닮은 고객은 다른 사업체임을 확인했다)를 체크하고 승인합니다.
+   어느 쪽이든 그 사람은 숍마다 고객이 하나씩, 이메일은 같게 됩니다. 정상입니다 — 숍마다 오더가 자기 고객으로 갑니다. "Linking only marks them as the same person — prices, balances and payment terms stay separate." 이은 것은 **Customers** 의 **Other store** 줄에 보입니다.
+
+**신청한 사람에게 가는 메일**
+승인하거나 거절하면 IMS 가 신청한 사람에게 메일을 보냅니다 — 보내는 주소 ims@asung.ca · 답장은 info@asung.ca. 글은 [Settings › Documents](07-settings.md#set-documents)에서 정합니다.
+- 승인 메일은 Shopify 에서 회사가 다 이어졌을 때 한 번 나갑니다 — 그때부터 손님이 로그인해 가격을 봅니다. 로그인 방법 · 결제 · 우리 조건을 알려 줍니다.
+- 거절 메일은 거절이 실제로 실행될 때(**Reject** 10 ~ 20 분 뒤) 나갑니다. 적은 까닭은 절대 싣지 않습니다. 되돌린 거절에는 안 나갑니다.
+- 승인 메일은 **Approve as a new customer…** · **Connect to an existing customer…** 에서만 나갑니다 — 바꾸는 날 한꺼번에 이은 계정에는 안 나갑니다.
+- 숍의 메일이 꺼져 있는 동안은 체크 칸마다 "— emails are switched off for this store for now; nothing will be sent"(지금 이 숍은 메일이 꺼져 있다 · 아무것도 안 나간다)가 붙습니다. 꺼진 동안 정한 신청은 뒤에 켜도 메일이 안 나갑니다.
+- 신청의 **Notice to them**(안내 메일) 줄이 결과를 보여 줍니다: "Approval email sent …" · "Decline email sent …"(시각 · 주소와 함께 보냄) · "… queued …"(대기) · 빨간 글의 실패와 까닭 · "Approval email goes out when the Shopify company is fully connected"(회사가 다 이어지면 나감) · "Decline email goes out when the rejection is carried out"(거절이 실행되면 나감) · "No email (not chosen)"(안 고름). 실패했으면 IT 에 알립니다.
 
 **주의**
 - 정리된 줄이나 신청은 저절로 목록에서 빠집니다.
 - 가격 등급과 꺼진 고객은 **Customers** 에서 매니저만 바꿉니다.
+- 중복 신청은 **Send decline email** 을 끕니다 — 이미 승인된 계정이 있으니 로그인만 하면 됩니다.
 
 <a id="sales-cancel"></a>
 ## 오더 취소
@@ -1406,4 +1424,4 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 - **Orders** 는 오더의 돈을 인보이스 목록처럼 나눕니다: **Lines** · **Order discount** · **Freight & charges** · **Surcharge** · **Before tax** · **Tax** · **Total incl. tax** · **Currency**.
 - 이 파일은 내부용입니다. 고객에게는 인쇄 문서를 보냅니다([인쇄와 메일](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951 -->

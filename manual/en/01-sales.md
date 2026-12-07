@@ -5,7 +5,7 @@
 
 <a id="sales-customers"></a>
 ## Find or add a customer
-<!-- screen: customers.html · BUILD 2026-11-26 · cs pl v1 -->
+<!-- screen: customers.html · BUILD 2026-12-07 · cs sp v1 · dk1 -->
 <!-- who: sales, office -->
 
 **What it is**
@@ -46,6 +46,8 @@ Before a new order, when a customer calls with a change, or when a new customer 
 - **Price list** › **Change** puts a price list on the customer (agreed prices per SKU) or takes it off — **None — use tier prices**. The line shows the list's name, or **none — tier prices**. See [Price lists](07-settings.md#set-price-lists).
 - **Set parent** makes this customer a store of a head office. On a head office, **+ Add store** opens **Add a store to …**: pick the store, leave **Send its invoices to …** ticked to bill the head office, and press **Add store**. **Detach** takes a store off.
 - **Deactivate** turns a customer off. **Activate** turns it back on.
+- **Other store** › **Link…** opens **Same person on the other store — …**. "Pick this person's customer on the other web store (an AONE customer for a wholesale customer, or the other way round)." IMS shows both customers with their price tiers and whether the e-mail, phone and name match (✓ or ✗). When nothing matches it warns: "Nothing matches between the two — make sure it really is the same person." Press **Link**.
+- **Other store** › **Unlink** takes the mark off: "They stay two separate customers — only the "same person" mark goes."
 
 **Managers and above**
 - **Backorder emails**: **Turn on** / **Turn off** — whether the customer gets an email when backordered items can ship.
@@ -60,6 +62,8 @@ Before a new order, when a customer calls with a change, or when a new customer 
 - **On account** is money the customer already paid that is not attached to an invoice: an overpayment, a prepayment, or money kept for the customer from before IMS (this includes credits and return credits from before IMS). **Credit** is credit notes issued in IMS that are not used yet. Both attach themselves when the next invoice is issued.
 - The **Balance** card on a customer shows, per currency, **Open invoices**, **Open A/R**, **Overdue**, **Credit owed**, **Money on account**, **Held for orders** and **Available to use** (money on account + credit owed − held for orders), and the overdue invoices. A chip at the top shows when invoices are past due. A customer billed to another customer says so — the balance is kept there.
 - When currencies are mixed, the list adds the numbers as they are — it does not convert them.
+- **Other store** shows "The same person's customer on the other web store (aonebeauty.com ↔ asung.ca)." — its name, price tier and how it was linked: "linked by hand", "linked when the web order's customer was created" or "linked when the sign-up was approved", with who and when. Click the name to open that customer. "Shown only — prices, balances and payment terms stay separate." Each shop's orders keep going to that shop's own customer.
+- A customer can be linked to one customer only. Two customers on the same shop's side cannot be linked — they are duplicates, not one person on two shops. A customer that is turned off, or was merged into another customer, cannot be linked.
 - **Display name** is also the customer's name in QuickBooks, so customers may see it on what QuickBooks sends. When it is empty, the name is used. The screen says: "Also used as this customer's name in QuickBooks, so customers may see it. If QuickBooks already has another customer with the same name, put a different name here (e.g. add the city), then Retry the send." Do not use a colon, a tab or a line break in it — QuickBooks refuses the name.
 
 **Watch out**
@@ -1123,7 +1127,7 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 <a id="sales-web-orders"></a>
 ## Web orders
-<!-- screen: shopify-orders.html · BUILD 2026-12-07 · wo ch v1 · dk1 ; so.html · BUILD 2026-12-01 · so wl v4 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-07 · wo ch v2 · dk1 ; so.html · BUILD 2026-12-01 · so wl v4 -->
 <!-- who: office -->
 
 **What it is**
@@ -1157,9 +1161,11 @@ Before IMS makes a new customer from a web order, it looks for customers that ma
 
 **Needs review — the same email at the other web shop**
 IMS matches a web order's email only with customers on that web shop's side: aonebeauty.com orders with **AONE** customers, asung.ca orders with customers on any other price tier. If the email belongs only to a customer on the other shop's side, IMS does not use that customer and stops the order: "… customer(s) on the other store's price tier use the email … — attach this order to one of them, or create a new customer for this store".
-1. The card lists the customers with that email first, marked "same email, other store" with their price tier, then any customers that look alike.
+1. The card lists the customers with that email first, marked "same email, other store" with their price tier, then any customers that look alike. A customer already linked to someone on the other shop also shows "linked to … on the other store" (see [Find or add a customer](#sales-customers)).
 2. Ask: may this order use that customer's prices, discounts and payment terms? Most often not — a person who buys on both web shops has one customer for each shop, even with the same email. That is normal.
-3. For a separate customer for this shop, press **Create as new customer…**. The window shows the price tier the new customer gets: "Use this when this person needs a separate customer for this store — the customer with the same email belongs to the other store." Press **Create new customer**.
+3. For a separate customer for this shop, press **Create as new customer…**. The window shows the price tier the new customer gets: "Use this when this person needs a separate customer for this store — the customer with the same email belongs to the other store."
+   - Under "Is this the same person as the other store's customer?" **No — not the same person** is chosen at the start. If it is the same person, choose **Same person as** *name* (*tier*) **— make a separate customer for this store and link the two**. "Linking only marks them as the same person — prices, balances and payment terms stay separate."
+   - Press **Create new customer**. When you linked them, IMS says "New customer made and linked to … on the other store." The link shows on both customers under **Other store**.
 4. Only if that customer really should take this shop's orders, press it. The window warns: "This customer is on the other store's price tier. All later orders from this Shopify account will go to this customer too — its prices, discounts and payment terms."
 - **Another customer…** searches all customers.
 
@@ -1235,7 +1241,7 @@ Customer A ordered 10 of SKU-99001 on the web shop and now wants 6. Open SO-9900
 
 <a id="sales-shopify-accounts"></a>
 ## Shopify Accounts
-<!-- screen: shopify-accounts.html · BUILD 2026-12-07 · sa v3 ; ims-auth.js · BUILD nav v33 -->
+<!-- screen: shopify-accounts.html · BUILD 2026-12-07 · sa v5 ; ims-auth.js · BUILD nav v33 -->
 <!-- who: office, sales, manager -->
 
 **What it is**
@@ -1280,16 +1286,16 @@ Wholesale applications sent with the form on the website. The line on top says "
 |---|---|
 | Waiting | A new application. Approve it — as a new customer or connected to a customer already in IMS — or reject it. |
 | Check first | It looks like a customer already in IMS, or its company has more than one location. Look at the customers shown before you decide. |
-| Approved | The IMS customer is made or connected, and its Shopify company carries the IMS details. |
+| Approved | The IMS customer is made or connected, and its Shopify company carries the IMS details. The login gets prices once the company is fully connected at the switch-over. |
 | Rejected — deleting soon | The company is deleted from Shopify 10 to 20 minutes after the rejection. Until then the rejection can be undone. |
 | Rejected | Rejected and deleted from Shopify. If the business applies again, a new application appears. |
 | Gone from Shopify | Someone deleted the company in Shopify before anyone decided. |
 
 1. Choose a status (**Waiting (to decide)** when the tab opens), or search **Company · contact · email**. Press an application.
 2. Under **Decide**: **Approve as a new customer…**, **Connect to an existing customer…** or **Reject…**. Under **Customers in IMS that look alike**, **Same customer — connect…** connects it to that customer.
-3. **Approve as a new customer…** — correct anything wrong in the fields first ("IMS is the master, so the corrected values go to Shopify"), press **Check**, then **Approve**. The result window says what Shopify got. If it says "Shopify was not updated", press **Sync again** on the application.
-4. **Connect to an existing customer…** — search the customer, then **Connect**. "The company in Shopify takes that customer's name, address and payment terms from IMS — the application's own details are not used."
-5. **Reject…** — **Why** is optional ("kept in IMS"). Press **Reject**. **Undo the rejection…** works until the deletion starts.
+3. **Approve as a new customer…** — correct anything wrong in the fields first ("IMS is the master, so the corrected values go to Shopify"), press **Check**, then **Approve**. **Send approval email — how to sign in, payment and our terms (goes out once the account is open in Shopify)** is ticked at the start. The result window says what Shopify got. If it says "Shopify was not updated", press **Sync again** on the application.
+4. **Connect to an existing customer…** — search the customer, then **Connect**. "The company in Shopify takes that customer's name, address and payment terms from IMS — the application's own details are not used." **Send approval email — tick it if this person is waiting to hear from us (off when they already order with us)** is not ticked at the start.
+5. **Reject…** — **Why** is optional ("kept in IMS"). **Send decline email — a short note that we can't approve it now (your reason above is never included). Untick for a duplicate.** is ticked at the start — not ticked when the email or account already has an approved account. Press **Reject**. **Undo the rejection…** works until the deletion starts.
 - "This email or Shopify account already has an approved account" — most likely the customer applied again instead of logging in. Reject it as a duplicate and tell them to log in with their approved account.
 - A company with more than one location in Shopify: IMS connects only the first one. Tick the box after looking at the company in Shopify.
 
@@ -1297,11 +1303,23 @@ Wholesale applications sent with the form on the website. The line on top says "
 When you press **Check**, IMS looks for the application's email and for customers that look alike:
 1. **A customer on this shop's side has the same email** — approving as new is refused: "The application's e-mail already belongs to … — connect the application to that customer instead, or reject it as a duplicate — nothing was saved". Use **Connect to an existing customer…**, or **Reject…** it as a duplicate.
 2. **The email is different, but the name, phone or area look alike** — "Looks like a customer already in IMS" with the customers. If one is the same business, press **Connect to this customer…**. If not, tick "I checked: this is a different business — make a new Wholesale customer." and press **Approve**.
-3. **The same email is only on a customer of the other shop** (for example an aonebeauty.com customer) — the same box, with "the same e-mail is used by a customer on the other store … Do not connect this wholesale sign-up to that customer." That customer has no connect button. Tick the box and approve: the person then has one customer for each shop with the same email. That is normal — each shop's orders go to its own customer.
+3. **The same email is only on a customer of the other shop** (for example an aonebeauty.com customer) — the same box, with "the same e-mail is used by a customer on the other store … Do not connect this wholesale sign-up to that customer." That customer has no connect button. Under "Same person as the other store's customer?" choose:
+   - **No — not the same person** (the start), tick "I checked: this is a different business — make a new Wholesale customer." and approve; or
+   - **Same person as** *name* (*tier*) **— make a separate customer for this store and link the two**. The box then reads "A new Wholesale customer is made for this store and linked to … as the same person." (**Not the same person** undoes the choice). If other customers look alike too, tick "I checked: the other look-alikes are different businesses." and approve.
+   Either way the person then has one customer for each shop with the same email. That is normal — each shop's orders go to its own customer. "Linking only marks them as the same person — prices, balances and payment terms stay separate." The link shows under **Other store** in **Customers**.
+
+**Emails to the applicant**
+IMS emails the applicant when you approve or reject — from ims@asung.ca; replies go to info@asung.ca. The words are set in [Settings › Documents](07-settings.md#set-documents).
+- The approval email goes once, when the company is fully connected in Shopify — then the customer can sign in and see prices. It tells them how to sign in, the payment and our terms.
+- The decline email goes when the rejection is carried out (10 to 20 minutes after **Reject**). It never includes your reason. An undone rejection sends nothing.
+- The approval email goes only from **Approve as a new customer…** and **Connect to an existing customer…** — not to accounts connected in bulk at the switch-over.
+- While emails are switched off for the shop, each tick box says "— emails are switched off for this store for now; nothing will be sent". An application decided while they are off gets no email later, even after they are switched on.
+- The application's **Notice to them** line shows what happened: "Approval email sent …" or "Decline email sent …" with the time and the address, "… queued …", a failure in red with the reason, "Approval email goes out when the Shopify company is fully connected", "Decline email goes out when the rejection is carried out", or "No email (not chosen)". If one failed, tell IT.
 
 **Watch out**
 - A row or an application that is sorted leaves the list by itself.
 - Price tiers and inactive customers are changed only in **Customers**, by managers.
+- Tick **Send decline email** off for a duplicate — the person already has an approved account and should just sign in.
 
 <a id="sales-cancel"></a>
 ## Cancel an order
@@ -1406,4 +1424,4 @@ Most sales screens can download a spreadsheet (CSV).
 - **Orders** splits each order's money like the invoice list: **Lines**, **Order discount**, **Freight & charges**, **Surcharge**, **Before tax**, **Tax**, **Total incl. tax**, **Currency**.
 - These files are for internal use. Send customers the printed documents (see [Print and email](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951 -->

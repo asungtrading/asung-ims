@@ -188,6 +188,43 @@ IMS 는 라벨 프린터로 바코드 라벨을 찍습니다 — 물건 · 선�
 - "A SKU already in another family moves out of it into this one — you will be asked to confirm. If that old family is on Shopify, the SKU drops from that Shopify product until this new family is listed."(다른 패밀리에 있던 SKU 는 이 패밀리로 옮겨진다 · 그 패밀리가 Shopify 에 있으면 새 패밀리가 올라갈 때까지 그 제품에서 빠진다)
 - "Two members of one family cannot have the same option values."(한 패밀리의 두 제품은 옵션 값이 같을 수 없다)
 
+<a id="stock-photo-candidates"></a>
+## 사진 후보(Photo candidates)
+<!-- screen: photo-candidates.html · BUILD 2026-12-07 · pc v2 ; ims-photo.js · ph v2 ; ims-auth.js · BUILD nav v33 -->
+<!-- who: manager, admin -->
+
+**무엇인가**
+사진 앱으로 찍은 제품 사진은 저절로 제품에 붙지 않습니다. 누가 정할 때까지 **Inventory ▾** › **Photo candidates** 에서 기다립니다. "Photos of the same product sit together on one card."(같은 제품의 사진은 카드 하나에 모인다)
+
+**누가**
+`photo` 권한이 있는 사람이 정합니다. admin 도 이 권한을 따로 켜야 합니다. 없으면 메뉴가 안 보입니다.
+
+**카드에 보이는 것**
+- 카드 머리: 제품 SKU(누르면 제품이 열린다) · 이름 · 지금 대표 사진(**Now**) · 카드의 사진 수 · 기다리는 사진이 둘 이상이면 **Reject all (N)…**.
+- 사진마다: 그림 · 보낸 시각과 보낸 사람(내 것은 "(you)") · 단추 **Main** · **Extra** · **✕**. 사진에 마우스를 올리면 크기가 보이고, 누르면 크게 보입니다.
+- 사진의 **AI**: "An AI step made this picture — check that the label text and the product look right"(AI 가 다시 그린 그림 · 라벨 글자와 제품이 맞는지 확인) — 승인 전에 봅니다.
+- 사진의 **app: main** · **app: extra**: "What the photo app suggested — you can choose differently"(사진 앱의 제안 · 다르게 골라도 된다)
+
+**어떻게**
+1. 탭을 고릅니다: **Waiting for review**(기다림) · **Copy failed**(복사 실패) · **Approved**(승인) · **Rejected**(거부) · **All**. **Filter by SKU, name or sender** 로 좁힙니다.
+2. 기다리는 사진에서:
+   - **Main** — "it becomes the product's main photo; the old main photo is turned off, not deleted."(제품의 대표 사진이 된다 · 옛 대표는 꺼질 뿐 지우지 않는다)
+   - **Extra** — "it goes after the other photos; if the product has no photo yet it becomes the main one."(다른 사진 뒤에 · 사진이 없던 제품이면 대표가 된다)
+   - **✕** — 거부합니다.
+3. **Reject all (N)…** 은 그 제품의 기다리는 사진을 모두 거부합니다. 까닭을 적을 수 있습니다 — "the person who sent them can see it"(보낸 사람이 본다).
+4. "An approved photo is checked and put on the product within a minute — and goes to the web store too if the product is listed there."(승인한 사진은 1 분 안에 검사해 제품에 붙는다 · 웹 숍에 올라간 제품이면 웹에도 간다)
+
+**거부는 지우기가 아니다**
+- 거부한 사진은 **Rejected** 탭에 남습니다. "A rejected photo can still be approved for 7 days, until its original file is cleared."(거부한 사진도 원본 파일이 지워지기 전 7 일 동안은 승인할 수 있다) — 그 사진에서 **As main** · **As extra** 를 누릅니다.
+- 7 일이 지나면 "File cleared — can no longer be approved"(파일이 지워져 더는 승인할 수 없다)가 보입니다.
+
+**Copy failed(복사 실패)**
+**Copy failed** 에 제품에 붙이지 못한 까닭이 나옵니다. 고친 뒤 **Try again** 을 누릅니다.
+
+**조심할 것**
+- 웹 숍에 올라간 제품은 새 대표 사진이 몇 분 안에 웹에도 갑니다. **Main** 을 누르기 전에 사진을 봅니다.
+- **Products** 의 제품 화면에도 그 제품의 앱 사진이 **Photos** 바로 위 **Photos from the app** 에 보입니다(`photo` 권한) — [제품](#stock-products) 참고.
+
 <a id="stock-sheet"></a>
 ## 여러 제품을 한꺼번에 고치기(Product Sheet)
 <!-- screen: product-sheet.html · BUILD sheet v2c -->
@@ -398,4 +435,4 @@ B급 재고는 포장이 상한 물건을 같은 SKU 로 B급 bin 에 둔 것입
 - [재고 찾기](#stock-availability)의 **↓ CSV** 는 필터에 맞는 제품을 모두 내려받습니다.
 - **Product Sheet** 는 반대 방향입니다: 엑셀에서 표로 붙여 넣습니다([Product Sheet](#stock-sheet)).
 
-<!-- rulings: 49, 50, 53, 83, 145, 176, 194, 200, 202, 204, 205, 206, 209, 210, 247, 257, 258, 885, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 567, 578, 629, 631, 632, 637, 638, 642, 644, 645, 646, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 735, 759, 762, 763, 899, 908, 1111, 1170, 1171, 1172, 1173, 1177, 1179, 1186, 1187, 1188, 1232, 1514, 1759 -->
+<!-- rulings: 49, 50, 53, 83, 145, 176, 194, 200, 202, 204, 205, 206, 209, 210, 247, 257, 258, 885, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 567, 578, 629, 631, 632, 637, 638, 642, 644, 645, 646, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 735, 759, 762, 763, 899, 908, 1111, 1170, 1171, 1172, 1173, 1177, 1179, 1186, 1187, 1188, 1232, 1514, 1759, 1883, 1945 -->
