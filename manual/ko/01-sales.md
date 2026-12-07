@@ -1123,7 +1123,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-web-orders"></a>
 ## 웹 오더
-<!-- screen: shopify-orders.html · BUILD 2026-12-01 · wo split v1e ; so.html · BUILD 2026-12-01 · so wl v4 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-07 · wo ch v1 · dk1 ; so.html · BUILD 2026-12-01 · so wl v4 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1154,6 +1154,15 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 4. 정말 새 사람이면 **Create as new customer…** 를 누릅니다. 창에 Shopify 의 이름 · 이메일 · 전화 · 도시 · 우편번호와 닮은 고객들이 보입니다. "Your name is kept on the order as the person who confirmed this."(누른 사람의 이름이 오더에 남는다) **Create new customer** 를 누르면 오더가 평소대로 이어집니다.
 - 웹 오더가 멈춰 있는 동안(판매 오더 없이 Waiting · Needs review · Error) 그 수량은 웹 숍에 보이는 재고에서 빠집니다 — 두 번 팔리지 않게. 판매 오더가 만들어지면 그 오더의 예약이 이어받습니다.
 
+
+**Needs review — 같은 이메일이 다른 웹 숍 고객에게 있을 때**
+IMS 는 웹 오더의 이메일을 그 웹 숍 쪽 고객하고만 맞춥니다: aonebeauty.com 오더는 **AONE** 고객과, asung.ca 오더는 그 밖의 가격 등급 고객과. 이메일이 다른 숍 쪽 고객에게만 있으면 그 고객을 쓰지 않고 오더를 멈춥니다: "… customer(s) on the other store's price tier use the email … — attach this order to one of them, or create a new customer for this store"(다른 숍 가격 등급의 고객이 이 이메일을 쓴다 · 그 고객에 붙이거나 이 숍의 새 고객을 만든다)
+1. 카드 맨 앞에 그 이메일의 고객이 "same email, other store"(같은 이메일 · 다른 숍)와 가격 등급을 달고 나오고, 그 뒤에 닮은 고객이 나옵니다.
+2. 물어봅니다: 이 오더에 그 고객의 가격 · 할인 · 결제 조건을 써도 되나? 대개는 아닙니다 — 두 웹 숍에서 사는 사람은 숍마다 고객이 하나씩입니다. 이메일이 같아도 정상입니다.
+3. 이 숍의 고객을 따로 만들려면 **Create as new customer…** 를 누릅니다. 창에 새 고객이 받을 가격 등급이 보입니다: "Use this when this person needs a separate customer for this store — the customer with the same email belongs to the other store."(이 숍의 고객이 따로 필요할 때 · 같은 이메일 고객은 다른 숍 것) **Create new customer** 를 누릅니다.
+4. 그 고객이 정말 이 숍의 오더도 받아야 할 때만 그 고객을 누릅니다. 창이 경고합니다: "This customer is on the other store's price tier. All later orders from this Shopify account will go to this customer too — its prices, discounts and payment terms."(다른 숍 등급의 고객 · 이 Shopify 계정의 뒤 오더가 모두 이 고객의 가격 · 할인 · 결제 조건으로 간다)
+- **Another customer…** 는 모든 고객에서 찾습니다.
+
 **경고**
 웹 오더나 그 판매 오더에 경고가 붙을 수 있습니다. 경고 글이 할 일을 말합니다. 끝나면 **Mark checked** 를 누릅니다. **Reopen** 은 다시 엽니다. 자주 보는 것:
 - "Discount differs from IMS rules" · "List price differs from IMS" — Shopify 가격을 지킵니다.
@@ -1171,6 +1180,7 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 - "Pickup branch differs from the customer's region — order confirmed as chosen; check with the customer"(픽업 브랜치가 고객 지역과 다르다 — 고른 대로 확정 · 고객에게 확인) — 예: 온타리오 고객이 **Pickup - Edmonton** 을 골랐습니다. 고객에게 물어봅니다. 맞으면 **Mark checked**. 잘못 누른 것이면 **Unconfirm** → **Change warehouse** → **Confirm**.
 - "Pickup order held for review — not confirmed; check branch, ship-to and tax, then Confirm"(픽업 오더 검토 대기 — 확정 안 됨 · 브랜치 · 배송지 · 세금을 보고 Confirm) — Shopify 에서 픽업으로 들어왔는데 맞지 않는 오더입니다: 픽업 브랜치가 고객 지역이 아니거나, 고객의 주를 모르거나, 배송 주소도 있거나, 배송 선택과 어긋납니다. 판매 오더는 초안으로 남습니다. 판매 오더에서 브랜치 · 배송지 · 세금을 고치고 **Confirm** 을 누른 뒤 **Mark checked**.
 - "Pickup order — the web pickup carrier is not set or is switched off; carrier left empty"(웹 픽업 운송사가 없거나 꺼져 있다 — 운송사 비움) — 판매 오더에서 운송사 **Pickup** 을 고르고 매니저에게 알립니다.
+- "Cart delivery choice differs from the order note — IMS used the cart choice"(장바구니의 배송 선택이 오더 메모와 다르다 — IMS 는 장바구니 선택을 썼다) — 메모를 읽고, 고객이 다른 쪽을 원했으면 판매 오더에서 창고와 운송사를 바꿉니다.
 
 취소([오더 취소](#sales-cancel)):
 - "Cancelled in IMS — Shopify order still open because money was taken; settle the money first"(IMS 에서 취소 — 돈을 받아서 Shopify 오더는 열린 채 · 돈부터 정리)
@@ -1181,6 +1191,7 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 - "Price differs from the IMS catalog price — the Shopify price was kept; check this line"(IMS 카탈로그 가격과 다르다 — Shopify 가격을 지킴 · 이 라인 확인)
 - "Customer's own IMS price is lower than the catalog price — the lower IMS price was used"(고객의 IMS 가격이 더 낮아 그 가격을 썼다) — 할 일은 없습니다. 알려 주는 것입니다.
 - "B2B order — IMS could not tell which catalog this customer is on; prices were checked the old way"(고객의 카탈로그를 몰라 예전 방식으로 가격을 봤다)
+- "Order from an account that is not a company — prices are not the company catalog; check prices, then Confirm"(회사가 아닌 계정의 오더 — 회사 카탈로그 가격이 아니다 · 가격을 보고 Confirm) — 가격을 보고 **Confirm** 을 누를 때까지 판매 오더는 초안으로 남습니다.
 
 **판매 오더에서**
 웹 오더의 판매 오더에는 **Shopify** 꼬리표와 Shopify 내용 카드가 있습니다. **Paid in Shopify** 도 거기 있습니다.
@@ -1221,6 +1232,76 @@ IMS 는 웹 오더로 새 고객을 만들기 직전에 같은 사람일 수 있
 - 더 원하는 제품을 원래 판매 오더에 손으로 넣지 않습니다. Shopify 오더에는 없는 채로 IMS 에서만 나가게 됩니다.
 - 웹 라인의 Shopify 할인은 그대로 남습니다. 수량을 바꿔도 할인은 같습니다.
 - 카드로 낸 웹 오더의 돈은 크레딧 노트의 **Refund to card (Shopify)…** 로 돌려줍니다 — [크레딧 노트](#sales-credits).
+
+<a id="sales-shopify-accounts"></a>
+## Shopify Accounts(Shopify 계정 정리)
+<!-- screen: shopify-accounts.html · BUILD 2026-12-07 · sa v3 ; ims-auth.js · BUILD nav v33 -->
+<!-- who: office, sales, manager -->
+
+**무엇인가**
+IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어, 그 고객의 로그인이 자기 가격을 보게 합니다. **Sales ▾** › **Shopify Accounts** 에는 이 회사 동기화가 스스로 정하지 못한 것과, 웹사이트에서 들어온 도매 신청이 보입니다. 탭은 둘이고 탭마다 남은 수가 붙습니다: **Accounts to sort**(정리할 계정) · **Applications**(신청).
+
+**누가**
+`sales` 권한이 있으면 봅니다. 잇기 · 새로 만들기 · 두기 · 승인 · 거절은 `sales` 를 write 로 가져야 합니다. 가격 등급 바꾸기 · 꺼진 고객 다시 켜기는 매니저가 **Customers** 에서 합니다 — 화면에 "Manager needed"(매니저 필요)가 나옵니다.
+
+**Accounts to sort**
+위 줄이 수를 셉니다: "… to sort"(정리할 것) · 둔 것 · 규칙으로 빠져 세기만 하는 것(직원 계정 · wholesale 태그 없는 계정). "Sort every row before the B2B switch-over — then each wholesale customer on Shopify has a company and keeps seeing prices."(B2B 바꾸는 날 전에 모두 정리 · 그러면 도매 고객마다 회사가 있어 계속 가격을 본다)
+1. **Reason**(이유)으로 필터하거나 **Name · email** 로 찾습니다. **Show set aside** 는 둔 줄도 보입니다. **Clear** 는 필터를 지웁니다.
+2. 줄을 누릅니다. 상세 맨 위에 할 일이 나오고, 그 아래 고객이나 Shopify 계정, 고를 고객들이 나옵니다.
+3. 이유가 말하는 대로 합니다:
+
+| 이유 | 할 일 |
+|---|---|
+| Email on several customers | 이 로그인이 주문할 대표 고객 하나를 고릅니다 — **Link to this customer…**. 체인은 본사가 맨 위입니다. |
+| Email on an inactive customer | 매니저: **Customers** 에서 그 고객을 다시 켭니다. 또는 다른 켜진 고객에 잇습니다. |
+| Looks like an existing customer | 아래 참고. |
+| Account has no email · Account has no name · Customer could not be made | **Link to a customer…** 로 찾아 잇습니다. 이름 없는 가입은 Shopify 에 이름을 채우면 다시 시도합니다. |
+| Not on a wholesale tier | 매니저: 도매 고객이면 **Customers** 에서 가격 등급을 바꿉니다. 아니면 줄을 둡니다. |
+| Address incomplete · No address · Province not recognised · Country not recognised | **Customers** 에서 주소를 고칩니다(예: ON · AB · QC). |
+| Customer inactive | 매니저: 아직 사는 고객이면 **Customers** 에서 다시 켭니다. |
+| Payment term not matched · No catalog for the tier · No market for the tier | IT 에 묻습니다. |
+
+4. 이을 때 창이 그 계정이 누구 것인지 말합니다: "At the switch-over this account orders for that customer — that customer's prices and payment terms."(바꾸는 날부터 이 계정은 그 고객의 가격 · 결제 조건으로 주문한다) **Link** 를 누르면 줄이 목록에서 빠집니다.
+
+**Looks like an existing customer(이미 있는 고객 같다)**
+가입 계정으로 새 고객을 만들려는데 IMS 에 이미 있는 고객 같을 때입니다. 후보마다 까닭이 붙습니다: "same phone"(같은 전화) · "same name"(같은 이름) · "similar name nearby"(가까운 곳의 비슷한 이름) · "same postal code"(같은 우편번호) · "same email, other store"(같은 이메일 · 다른 숍).
+- 같은 고객이면 **Same customer — link…** 를 누릅니다.
+- "same email, other store" 에 등급 **AONE** 이 붙으면 그 고객은 aonebeauty.com 고객입니다. 도매 가입은 다른 고객입니다 — 그 고객에 잇지 않습니다.
+- 새 사업체면 **It is a new business — create as new customer…** → **Create as new** 를 누릅니다. "The next company sync makes a new IMS customer (Wholesale · 0 %) from it."(다음 회사 동기화가 새 도매 고객을 만든다)
+
+**두기 · 되돌리기**
+- **Set aside…**(두기) — "nothing changes for this account; the row leaves the list and no Shopify company is made"(아무것도 안 바뀌고 줄만 빠진다 · 회사는 안 만든다). **Why**(까닭)는 적지 않아도 됩니다. **Show set aside** 를 켜면 **Bring back…** 으로 다시 목록에 넣습니다(이유가 아직 맞으면).
+- **Undo a link…**(잇기 되돌리기) — 잘못 이은 것. Shopify 고객 링크(또는 번호)를 붙여 넣고 **Check** → **Undo the link** 를 누릅니다. "Only a link made by staff can be undone, and only before the account is added to a company in Shopify."(직원이 이은 것만 · Shopify 에서 회사에 붙기 전에만)
+
+**Applications(신청)**
+웹사이트 양식으로 들어온 도매 신청입니다. 위 줄에 "… to decide"(정할 것) · 먼저 볼 것 · "Read from Shopify every 10 minutes · last …"(10 분마다 Shopify 에서 읽음)가 나옵니다.
+
+| 상태 | 뜻 |
+|---|---|
+| Waiting | 새 신청. 새 고객으로 또는 이미 있는 고객에 이어 승인하거나, 거절합니다. |
+| Check first | IMS 에 이미 있는 고객 같거나, 회사에 위치가 둘 이상입니다. 보이는 고객을 보고 정합니다. |
+| Approved | IMS 고객이 만들어지거나 이어졌고, Shopify 회사가 IMS 내용을 가졌습니다. |
+| Rejected — deleting soon | 거절 10 ~ 20 분 뒤 Shopify 에서 회사를 지웁니다. 그 전까지 되돌릴 수 있습니다. |
+| Rejected | 거절하고 Shopify 에서 지웠습니다. 다시 신청하면 새 신청이 생깁니다. |
+| Gone from Shopify | 누가 정하기 전에 Shopify 에서 회사를 지웠습니다. |
+
+1. 상태를 고르거나(탭을 열면 **Waiting (to decide)**) **Company · contact · email** 로 찾고, 신청을 누릅니다.
+2. **Decide** 아래: **Approve as a new customer…**(새 고객으로 승인) · **Connect to an existing customer…**(있는 고객에 잇기) · **Reject…**(거절). **Customers in IMS that look alike** 아래 **Same customer — connect…** 는 그 고객에 잇습니다.
+3. **Approve as a new customer…** — 틀린 칸을 먼저 고치고("IMS is the master, so the corrected values go to Shopify" · IMS 가 기준이라 고친 값이 Shopify 로 간다) **Check** → **Approve** 를 누릅니다. 결과 창이 Shopify 에 간 것을 말합니다. "Shopify was not updated" 가 나오면 신청에서 **Sync again** 을 누릅니다.
+4. **Connect to an existing customer…** — 고객을 찾아 **Connect** 를 누릅니다. "The company in Shopify takes that customer's name, address and payment terms from IMS — the application's own details are not used."(Shopify 회사는 그 고객의 이름 · 주소 · 결제 조건을 IMS 에서 받는다 · 신청서 내용은 안 쓴다)
+5. **Reject…** — **Why** 는 적지 않아도 됩니다("kept in IMS" · IMS 에 남는다). **Reject** 를 누릅니다. 지우기가 시작되기 전까지 **Undo the rejection…** 으로 되돌립니다.
+- "This email or Shopify account already has an approved account" — 대개 로그인 대신 다시 신청한 고객입니다. 중복으로 거절하고 승인된 계정으로 로그인하라고 알려 줍니다.
+- Shopify 에서 위치가 둘 이상인 회사: IMS 는 첫 위치만 잇습니다. Shopify 에서 회사를 본 뒤 체크 칸을 켭니다.
+
+**새 고객으로 승인 — 세 경우**
+**Check** 를 누르면 IMS 가 신청 이메일과 닮은 고객을 찾습니다:
+1. **이 숍 쪽 고객이 같은 이메일을 쓴다** — 새 고객 승인이 거부됩니다: "The application's e-mail already belongs to … — connect the application to that customer instead, or reject it as a duplicate — nothing was saved"(이미 그 고객의 이메일 · 그 고객에 잇거나 중복으로 거절 · 저장 안 됨). **Connect to an existing customer…** 를 쓰거나 중복으로 **Reject…** 합니다.
+2. **이메일은 다르지만 이름 · 전화 · 동네가 닮았다** — "Looks like a customer already in IMS"(이미 있는 고객 같다)와 고객들이 나옵니다. 같은 사업체면 **Connect to this customer…** 를 누릅니다. 아니면 "I checked: this is a different business — make a new Wholesale customer."(다른 사업체임을 확인했다 · 새 도매 고객을 만든다)를 체크하고 **Approve** 를 누릅니다.
+3. **같은 이메일이 다른 숍 고객에게만 있다**(예: aonebeauty.com 고객) — 같은 상자에 "the same e-mail is used by a customer on the other store … Do not connect this wholesale sign-up to that customer."(다른 숍 고객이 같은 이메일을 쓴다 · 이 도매 가입을 그 고객에 잇지 마라)가 붙습니다. 그 고객에는 잇기 단추가 없습니다. 체크하고 승인하면 그 사람은 숍마다 고객이 하나씩, 이메일은 같게 됩니다. 정상입니다 — 숍마다 오더가 자기 고객으로 갑니다.
+
+**주의**
+- 정리된 줄이나 신청은 저절로 목록에서 빠집니다.
+- 가격 등급과 꺼진 고객은 **Customers** 에서 매니저만 바꿉니다.
 
 <a id="sales-cancel"></a>
 ## 오더 취소
@@ -1325,4 +1406,4 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 - **Orders** 는 오더의 돈을 인보이스 목록처럼 나눕니다: **Lines** · **Order discount** · **Freight & charges** · **Surcharge** · **Before tax** · **Tax** · **Total incl. tax** · **Currency**.
 - 이 파일은 내부용입니다. 고객에게는 인쇄 문서를 보냅니다([인쇄와 메일](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935 -->

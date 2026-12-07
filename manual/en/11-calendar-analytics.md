@@ -19,6 +19,7 @@ This chapter is for everyone who uses IMS mode. The **Calendar** is the first IM
 - [What "net sales" means](#an-net-sales)
 - [About these numbers](#an-gaps)
 - [CSV, Print and PDF](#an-export)
+- [The Operations tab](#an-operations)
 
 <a id="cal-start"></a>
 ## The Calendar
@@ -226,11 +227,11 @@ If their email address is not a company address, the email has only the link —
 
 <a id="an-start"></a>
 ## Analytics
-<!-- screen: analytics.html · BUILD 2026-11-17 · an v7 ; ims-auth.js · BUILD nav v24 -->
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14 ; ims-auth.js · BUILD nav v24 -->
 <!-- who: manager, admin, accounting -->
 
 **What it is**
-**Analytics** shows company-wide sales: by month, by day, year against year, by branch, by brand and by customer. It has two tabs: **Sales overview** and **Customers**. It reads all sales history from 2022.
+**Analytics** shows company-wide sales: by month, by day, year against year, by branch, by brand and by customer. It has six tabs: **Sales overview**, **Customers**, **Products**, **Channels**, **Website** and **Operations**. It reads all sales history from 2022. **Operations** counts from Nov 1, 2026 (see [The Operations tab](#an-operations)).
 
 **Who**
 People with the `analytics` key. The key is switched on person by person — admins and supervisors need it switched on too. **GP %** and cost show only to people who also have the `cost` key.
@@ -238,11 +239,11 @@ Without the key, the screen says "Analytics is not switched on for you".
 
 **How**
 1. In IMS mode, press **Analytics** on the menu (after **Action Centre**).
-2. Press a tab: **Sales overview** or **Customers**.
+2. Press a tab.
 3. Choose:
-   - **Period** — see [The periods](#an-periods). **This month** is chosen when the screen opens.
-   - **Branch** — **All branches** or one branch
-   - **Brand** — type the brand's exact name, or leave **All brands**
+   - **Period** — see [The periods](#an-periods). **This month** is chosen when the screen opens (**Operations**: the last 7 days the first time).
+   - **Branch** — **All branches** or one branch. **Website** has no branch filter.
+   - **Brand** — type the brand's exact name, or leave **All brands**. **Website** and **Operations** have no brand filter.
 4. Press **Show**.
 
 **Good to know**
@@ -456,4 +457,56 @@ The last card lists what is missing or different in the data for the period you 
 **Good to know**
 - Printing is always on white, also in the dark theme.
 
-<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756 -->
+<a id="an-operations"></a>
+## The Operations tab
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14 -->
+<!-- who: manager, admin, accounting -->
+
+**What it is**
+**Operations** shows, day by day, what happened in the business: orders coming in, work in the warehouse, changes to orders, money, POS and stock. Each item is a row, each day is a column, and the **Period** column on the right is the whole range. The newest day is on the right, next to **Period**.
+
+**Who**
+People with the `analytics` key — also for the lists behind the numbers, which show customer names, amounts and payments. There are no cost columns here.
+
+**How**
+1. In **Analytics**, press the **Operations** tab.
+2. The first time you open it, the period is the last 7 days. Choose another period if you like — **This week**, **Last week**, **This month**, **Last month** or **Custom dates…**.
+3. Choose **Branch** — **All branches** or one branch. There is no brand filter on this tab.
+4. Press **Show**.
+
+**What you see**
+Six groups, one under the other:
+
+| Group | Items |
+|---|---|
+| Coming in | **Orders in** · **New and returning customers** · **Web sign-ups and B2B applications** |
+| Work | **Confirmed** · **Shipped** · **Open at end of day** · **Backorders** · **Backorder share of orders in** |
+| Changes | **Changes after confirm** · **Shipped as first confirmed** · **Merges and splits** |
+| Money | **Invoices** · **Credit notes** · **Payments received** |
+| POS | **POS** |
+| Stock and shipping | **PO receipts** · **Transfers** · **Stock adjustments** · **Freightcom shipments** |
+
+- An item's row shows its first column. Press **▸** to open the rest of its columns (for example **Orders in** by store, or **Open at end of day** by stage). **Orders in** and **Open at end of day** are open when the tab opens. **Expand all** and **Collapse all** open or close every item.
+- Rest the pointer on **ⓘ** next to an item to read exactly what it counts.
+- Notes under the table say what to keep in mind for the period you chose.
+
+**The list behind a number**
+1. Press a blue number in a day column. A window lists the orders, customers, lines or documents behind it — "Click a blue number to see that day's list."
+2. Each row links to its screen (the sales order, invoice, credit note, payment, receipt, transfer, adjustment or customer). The link opens in a new tab, so Analytics stays as it was.
+3. The total at the top is the number you pressed. **CSV** downloads the list.
+- The **Period** column has no list. Zero, empty and "—" cannot be pressed.
+- A list shows up to 1,000 rows: "Showing the first 1,000 of …". The total still counts them all.
+
+**Good to know**
+- Operations counts from **Nov 1, 2026**. An earlier start is cut: "Counted from Nov 1, 2026 — the IMS has no operations record before that." A period longer than 93 days is cut to the 93 days ending on its last day.
+- The numbers are counted when you open the tab. Today's column says **today** and keeps moving: "Today is still in progress — its numbers will keep moving".
+- *Italic* numbers in **Open at end of day** are approximate: "Approximate — worked out from timestamps (before Nov 20, 2026)".
+- "—" means there is no number for that day. **Wholesale approved** is recorded from Dec 7, 2026: "Wholesale approvals are recorded from Dec 7, 2026 — earlier days show —".
+- Web sign-ups and wholesale approvals are read from Shopify once a day, early in the morning. Today's account numbers fill in after the next morning: "Sign-ups and wholesale approvals are read from Shopify once a day — account numbers fill in after the next morning's 05:10 read".
+- **Wholesale approved** counts asung.ca accounts on the day the wholesale tag was first put on them — by staff or by the sign-up app. Staff accounts and aonebeauty.com accounts are not counted.
+- With a branch chosen, an order counts for the branch it is in now. If an order is moved to another branch, the earlier days' branch numbers change; the all-branches total stays the same. **Web sign-ups and B2B applications** have no branch.
+- Some days can still change later: **Backorder share of orders in** is counted on the day the order came in, and **Shipped as first confirmed** can move when something happens to an order after it shipped.
+- A changed quantity on a line is not recorded yet, so it does not show under **Changes after confirm**.
+- **CSV** at the top downloads the whole table, one row per item column.
+
+<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912, 1913, 1929, 1930, 1931, 1932, 1933 -->

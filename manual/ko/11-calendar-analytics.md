@@ -21,6 +21,7 @@
 - [「순매출」의 뜻](#an-net-sales)
 - [About these numbers(이 숫자에 대해)](#an-gaps)
 - [CSV · 인쇄 · PDF](#an-export)
+- [Operations 탭(운영)](#an-operations)
 
 <a id="cal-start"></a>
 ## 달력
@@ -228,11 +229,11 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 <a id="an-start"></a>
 ## Analytics
-<!-- screen: analytics.html · BUILD 2026-11-17 · an v7 ; ims-auth.js · BUILD nav v24 -->
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14 ; ims-auth.js · BUILD nav v24 -->
 <!-- who: manager, admin, accounting -->
 
 **무엇인가**
-**Analytics** 는 회사 전체 매출을 보여 줍니다: 달마다 · 날마다 · 연도 비교 · 브랜치 · 브랜드 · 손님. 탭은 둘 — **Sales overview**(매출 개요) · **Customers**(손님)입니다. 2022 년부터의 판매 이력을 모두 읽습니다.
+**Analytics** 는 회사 전체 매출을 보여 줍니다: 달마다 · 날마다 · 연도 비교 · 브랜치 · 브랜드 · 손님. 탭은 여섯 — **Sales overview**(매출 개요) · **Customers**(손님) · **Products**(제품) · **Channels**(채널) · **Website**(웹사이트) · **Operations**(운영)입니다. 2022 년부터의 판매 이력을 모두 읽습니다. **Operations** 는 2026 년 11 월 1 일부터 셉니다([Operations 탭](#an-operations) 참고).
 
 **누가**
 `analytics` 권한이 있는 사람. 한 사람씩 켭니다 — admin · supervisor 도 켜야 합니다. **GP %** 와 원가는 `cost` 권한도 있는 사람에게만 보입니다.
@@ -240,11 +241,11 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 
 **어떻게**
 1. IMS 모드 메뉴에서 **Analytics** 를 누릅니다(**Action Centre** 다음).
-2. 탭을 누릅니다: **Sales overview** 또는 **Customers**.
+2. 탭을 누릅니다.
 3. 고릅니다:
-   - **Period**(기간) — [기간 목록](#an-periods) 참고. 화면을 열면 **This month** 가 골라져 있습니다.
-   - **Branch** — **All branches** 또는 브랜치 하나
-   - **Brand** — 브랜드 이름을 정확히 적거나 **All brands** 로 둠
+   - **Period**(기간) — [기간 목록](#an-periods) 참고. 화면을 열면 **This month** 가 골라져 있습니다(**Operations** 는 처음 열 때 지난 7 일).
+   - **Branch** — **All branches** 또는 브랜치 하나. **Website** 에는 브랜치 고르기가 없습니다.
+   - **Brand** — 브랜드 이름을 정확히 적거나 **All brands** 로 둠. **Website** · **Operations** 에는 브랜드 고르기가 없습니다.
 4. **Show** 를 누릅니다.
 
 **알아 둘 것**
@@ -458,4 +459,56 @@ IMS 모드에 로그인하는 모든 사람. 돈 쪽은 내 권한이 여는 만
 **알아 둘 것**
 - 인쇄는 다크 화면에서도 늘 흰 바탕입니다.
 
-<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756 -->
+<a id="an-operations"></a>
+## Operations 탭(운영)
+<!-- screen: analytics.html · BUILD 2026-12-07 · an v14 -->
+<!-- who: manager, admin, accounting -->
+
+**무엇인가**
+**Operations** 는 날마다 회사에서 생긴 일을 보여 줍니다: 들어온 오더 · 창고 일 · 오더 고침 · 돈 · POS · 재고. 항목이 줄이고, 날짜가 칸이고, 오른쪽 **Period** 칸이 고른 기간 전체입니다. 가장 최근 날이 오른쪽 **Period** 옆에 있습니다.
+
+**누가**
+`analytics` 권한이 있는 사람 — 숫자 뒤 목록도 마찬가지입니다(손님 이름 · 금액 · 결제가 보입니다). 이 탭에는 원가 칸이 없습니다.
+
+**어떻게**
+1. **Analytics** 에서 **Operations** 탭을 누릅니다.
+2. 처음 열면 기간이 지난 7 일입니다. 다른 기간을 골라도 됩니다 — **This week** · **Last week** · **This month** · **Last month** · **Custom dates…**.
+3. **Branch** 를 고릅니다 — **All branches** 또는 브랜치 하나. 이 탭에는 브랜드 고르기가 없습니다.
+4. **Show** 를 누릅니다.
+
+**무엇이 보이나**
+묶음 여섯이 위아래로 있습니다:
+
+| 묶음 | 항목 |
+|---|---|
+| Coming in(들어옴) | **Orders in**(들어온 오더) · **New and returning customers**(새 손님 · 다시 온 손님) · **Web sign-ups and B2B applications**(웹 가입 · B2B 신청) |
+| Work(일) | **Confirmed**(확정) · **Shipped**(출고) · **Open at end of day**(그날 끝 진행 중) · **Backorders**(백오더) · **Backorder share of orders in**(들어온 오더 중 백오더 몫) |
+| Changes(고침) | **Changes after confirm**(확정 뒤 고침) · **Shipped as first confirmed**(처음 확정대로 출고) · **Merges and splits**(합치기 · 나누기) |
+| Money(돈) | **Invoices**(인보이스) · **Credit notes**(크레딧 노트) · **Payments received**(받은 결제) |
+| POS | **POS** |
+| Stock and shipping(재고 · 배송) | **PO receipts**(PO 입고) · **Transfers**(트랜스퍼) · **Stock adjustments**(재고 조정) · **Freightcom shipments**(Freightcom 예약) |
+
+- 항목 줄에는 그 항목의 첫 칸이 보입니다. **▸** 를 누르면 나머지 칸이 열립니다(예: **Orders in** 의 스토어별 · **Open at end of day** 의 단계별). **Orders in** 과 **Open at end of day** 는 처음부터 열려 있습니다. **Expand all** · **Collapse all** 은 모든 항목을 열거나 닫습니다.
+- 항목 옆 **ⓘ** 에 마우스를 올리면 그 항목이 무엇을 세는지 나옵니다.
+- 표 아래 알림 글은 고른 기간에 알아 둘 것을 말합니다.
+
+**숫자 뒤 목록**
+1. 날짜 칸의 파란 숫자를 누릅니다. 그 숫자를 만든 오더 · 손님 · 라인 · 문서 목록 창이 열립니다 — "Click a blue number to see that day's list."(파란 숫자를 누르면 그날 목록)
+2. 줄마다 그 화면으로 가는 링크가 있습니다(판매 오더 · 인보이스 · 크레딧 노트 · 결제 · 입고 · 트랜스퍼 · 재고 조정 · 손님). 링크는 새 탭에서 열려 Analytics 는 그대로 남습니다.
+3. 위의 합계가 누른 숫자입니다. **CSV** 는 목록을 내려받습니다.
+- **Period** 칸은 목록이 없습니다. 0 · 빈칸 · "—" 는 누를 수 없습니다.
+- 목록은 1,000 줄까지 보입니다: "Showing the first 1,000 of …". 합계는 전부를 셉니다.
+
+**알아 둘 것**
+- Operations 는 **2026 년 11 월 1 일**부터 셉니다. 더 이른 시작은 잘립니다: "Counted from Nov 1, 2026 — the IMS has no operations record before that."(11 월 1 일 앞은 기록이 없다) 93 일보다 긴 기간은 끝 날까지의 93 일로 줄어듭니다.
+- 숫자는 탭을 열 때 셉니다. 오늘 칸에는 **today** 가 붙고 계속 움직입니다: "Today is still in progress — its numbers will keep moving"(오늘은 아직 진행 중)
+- **Open at end of day** 의 *기울어진* 숫자는 근사값입니다: "Approximate — worked out from timestamps (before Nov 20, 2026)"(11 월 20 일 앞은 시각으로 거꾸로 셈)
+- "—" 는 그날 숫자가 없다는 뜻입니다. **Wholesale approved**(도매 승인)는 2026 년 12 월 7 일부터 기록합니다: "Wholesale approvals are recorded from Dec 7, 2026 — earlier days show —"
+- 웹 가입과 도매 승인은 하루 한 번 이른 아침에 Shopify 에서 읽습니다. 오늘의 계정 숫자는 다음 날 아침에 찹니다: "Sign-ups and wholesale approvals are read from Shopify once a day — account numbers fill in after the next morning's 05:10 read"
+- **Wholesale approved** 는 asung.ca 계정에 wholesale 태그가 처음 붙은 날에 셉니다 — 직원이 붙였든 가입 앱이 붙였든 같습니다. 직원 계정과 aonebeauty.com 계정은 세지 않습니다.
+- 브랜치를 고르면 오더는 **지금** 있는 브랜치로 셉니다. 오더를 다른 브랜치로 옮기면 지난 날의 브랜치 숫자가 바뀝니다 — 전체 합은 그대로입니다. **Web sign-ups and B2B applications** 는 브랜치가 없습니다.
+- 어떤 날은 뒤에 바뀔 수 있습니다: **Backorder share of orders in** 은 오더가 들어온 날에 세고, **Shipped as first confirmed** 는 출고 뒤에 오더에 생긴 일로 옮겨질 수 있습니다.
+- 라인 수량을 고친 것은 아직 기록되지 않아 **Changes after confirm** 에 나오지 않습니다.
+- 위의 **CSV** 는 표 전체를 내려받습니다(항목의 칸마다 한 줄).
+
+<!-- rulings: 1325, 1337, 1303, 1305, 1306, 1307, 1308, 1311, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1274, 1275, 1277, 1281, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296, 1297, 1299, 1300, 1301, 1302, 714, 1636, 1637, 1638, 1639, 1708, 1709, 1710, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 1887, 1888, 1889, 1890, 1891, 1892, 1893, 1894, 1895, 1896, 1897, 1898, 1899, 1900, 1901, 1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909, 1910, 1911, 1912, 1913, 1929, 1930, 1931, 1932, 1933 -->
