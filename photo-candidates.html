@@ -16,6 +16,11 @@
   .pcsum{font-size:12.5px;color:var(--muted);padding:0 14px 6px}
   .pchelp{font-size:12px;color:var(--muted);padding:10px 14px 14px;line-height:1.55;border-top:1px solid var(--line)}
   .pchelp b{color:var(--ink)}
+  .pchelp summary{cursor:pointer;color:var(--ink);font-weight:600;list-style:none}
+  .pchelp summary::-webkit-details-marker{display:none}
+  .pchelp summary::before{content:"▸ ";color:var(--muted)}
+  .pchelp details[open] summary::before{content:"▾ "}
+  .pchelp details p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -47,14 +52,16 @@
     </div>
     <div class="pcsum" id="sum"></div>
     <div id="listBox"><div class="msg">Loading…</div></div>
-    <div class="pchelp">
-      Photos sent from the photo app wait here until someone with the Photo key decides.
-      <b>Make main photo</b> — it becomes the product's main photo; the old main photo is turned off, not deleted.
-      <b>Add as extra</b> — it goes after the other photos; if the product has no photo yet it becomes the main one.
+    <div class="pchelp"><details><summary>How this works</summary><p>
+      Photos sent from the photo app wait here until someone with the Photo key decides. Photos of the same product sit together on one card.
+      <b>Main</b> — it becomes the product's main photo; the old main photo is turned off, not deleted.
+      <b>Extra</b> — it goes after the other photos; if the product has no photo yet it becomes the main one.
       An approved photo is checked and put on the product within a minute — and goes to the web store too if the product is listed there.
       A rejected photo can still be approved for 7 days, until its original file is cleared.
-      <b>Copy failed</b> shows why; fix it, then press <b>Try again</b>. A photo marked <b>AI generated</b> was redrawn by an AI step — check the label text before you approve it.
-    </div>
+      <b>Reject all</b> rejects every photo of that product that is still waiting.
+      <b>Copy failed</b> shows why; fix it, then press <b>Try again</b>. A photo marked <b>AI</b> was redrawn by an AI step — check the label text before you approve it.
+      Point at a photo to see its size; click it to see it large.
+    </p></details></div>
   </div>
 </div>
 
@@ -62,7 +69,7 @@
 <script src="ims-config.js"></script>
 <script src="ims-ui.js?v=src1"></script>
 <script src="ims-auth.js"></script>
-<script src="ims-photo.js?v=1"></script>
+<script src="ims-photo.js?v=2"></script>
 <script>
 /* ─────────────────────────────────────────────────────────────
    Photo candidates — 사진 앱이 올린 후보를 한곳에서 (photo-2b · 2026-12-04 · 판정 photo-2 1 가)
@@ -72,7 +79,7 @@
    찾기 칸은 받은 줄(최대 500)을 화면에서 거른다(SKU · 이름 · 보낸 사람 · 읽은 코드)
    주소 ?st=failed 처럼 거르기를 정해 열 수 있다(ops 알림 「photos not copied … open Photo candidates」)
    ───────────────────────────────────────────────────────────── */
-const PC_BUILD = "2026-12-04 · pc v1";
+const PC_BUILD = "2026-12-07 · pc v2";   // 대화 Claude — pc v2(판정 1945 = A): 같은 제품의 후보를 카드 하나로(ims-photo.js ph v2 · grouped) · 「Reject all (N)…」 · 설명은 「How this works」 로 접음 · 수 줄 = 사진 수 · 제품 수 · DB 무변 ← pc v1
 const VIEWS = {
   pending:  { status: "pending",  empty: "No photos are waiting for review." },
   failed:   { status: "approved", copyState: "failed", empty: "No photo copy has failed." },
@@ -99,7 +106,7 @@ function open(){
   box.replaceChildren(el);
   const v = VIEWS[view];
   ctl = imsPhoto.mount(el, {
-    sb, status: v.status, copyState: v.copyState || null, limit: 500, emptyText: q ? "Nothing matches the filter." : v.empty,
+    sb, status: v.status, copyState: v.copyState || null, limit: 500, grouped: true, emptyText: q ? "Nothing matches the filter." : v.empty,
     filter: matchQ,
     onData: (data, error, rows) => {
       const sum = document.getElementById("sum"), on = document.getElementById("openN");
@@ -107,7 +114,8 @@ function open(){
       const n = data.open_total || 0;
       on.hidden = !n; on.textContent = n + " waiting";
       const total = (data.rows || []).length;
-      sum.textContent = (q ? `${rows.length} of ${total} shown` : `${total} shown`) + (total >= data.limit ? ` — only the first ${data.limit}` : "")
+      const prods = new Set(rows.map(r => r.product_id || r.sku)).size;
+      sum.textContent = (q ? `${rows.length} of ${total} photos` : `${total} photo${total === 1 ? "" : "s"}`) + ` · ${prods} product${prods === 1 ? "" : "s"}` + (total >= data.limit ? ` — only the first ${data.limit}` : "")
         + (data.can_decide ? "" : " · you can look but not decide (read-only Photo key)")
         + (data.scope === "mine" ? " · only the photos you sent" : "");
     },
