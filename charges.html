@@ -108,7 +108,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
 
 /* ⚠️ Which build is running. The browser's line numbers have not matched the file
    more than once, so the screen says its own version out loud. */
-const CHG_BUILD = "2026-11-23 · chg due v1 · dk1";   // 대화 Claude — chg due v1(판정 1569 · 1578 · asung-wms po-due-2 · po_doc_due_set): 확정 비용 청구서의 More ▾ 에 「Change due date…」 — inv due v2 와 같은 창 ← chg am v1a: chg am v1a(Caleb 화면 시험 17055): 서버 경고 unallocated · no_allocs 에 글이 없어 코드가 빨간 오류처럼 찍혔다(단추 정리 전부터 · 경고 카드는 무변이었다) → WARN_TEXT 두 줄 · 두 코드뿐이면 노란 안내(chip warn)로 · 그 밖의 경고는 빨강 그대로 ← 2026-11-21 · chg am v1 · dk1:   // 대화 Claude — chg am v1(actmenu-1 · 판정 1508 · 1509 · 1513 과 같은 규칙 · invoices.html inv am v1 과 같은 꼴): 상세 단추 정리 — Draft 앞 = Add a purchase order · Spread by amount · Confirm / More = Cancel · Delete · Confirmed 앞 = Pay(파랑으로 바뀜) · Apply deposit / More = Mark settled outside IMS · ─ · Reopen · Cancel · Cancelled 앞 = Restore / More = Delete(확정된 적 없을 때) · 보이는 조건 그대로 · Cancel · Delete 빨강 · 옛 ims-ui.js 는 평평한 단추 ← 2026-11-21 · chg dep v1 · dk1:   // 대화 Claude — chg dep v1(sd-1 · sd-23): invoices.html inv dep v1 과 같은 선급금 적용 블록 · 상세 단추 · 칸 Deposits applied · 표 · Void · 목록 Deposit 칸 ← 2026-11-21 · chg out v1 · dk1:   // 대화 Claude — chg out v1(po-outside-1 · 판정 1483 ~ 1485 · asung-wms 7c89a10): Settled outside IMS — invoices.html inv out v1 과 같은 블록(outsideLoad · outsideCard · outsideOpen · outsideVoid) · 상세 단추 · 칸 Settled outside · 기록 표 · 목록 Outside 칸 · QuickBooks 로 아무것도 안 보냄 ← 2026-11-09 · chg kind v1 · dk1:   // 대화 Claude — chg kind v1(판정 1135 · chg-fix-1 · 청구서 17038 동료 리포트): 초안 상세의 Kind 를 고르기 칸으로(저장은 saveHead · DB 트리거 po_charge_kind_lock 이 초안 밖을 거부) ← chg duty v2(Caleb 같은 날 · DB 무변): 관세 칸이 비면 「Duty (before tax) is required — type 0 if the bill has no duty」 · 경고 total_amount_zero 를 사람 말로(관세 0 · GST 만 있는 CBSA 청구서는 흔하다 — 경고일 뿐 막지 않는다) ← chg duty v1(Caleb 2026-11-02 집 「화면이 헷갈릴 것 같아」 · DB 무변): Kind = duty 일 때만 칸 이름 Duty (before tax) · GST on import · 안내 문장 CBSA 용 · Check 가 제안값을 빈 GST 칸에 채우지 않고 멈춘다(제안값 = 관세 × 세율 · 수입 GST 는 물건값 + 관세에 매겨 다르다) · 상세 머리 · 합계 칸 이름도 같게 · 제안값 안내 숨김 ← 2026-11-01 · chg sup v1: 판정 950(Caleb 2026-11-01 · sup-buy-1): 공급처 고르기는 Purchasable(is_purchasable) = Yes 만 — Charges 목록 Supplier 거르기 · 새 Charge 의 Billed by(Purchasable · 거래 중단 아님 · 「Show all suppliers」 로 전부) ← 2026-10-24 · chg docs v1:   // 대화 Claude — drive-3(판정 691 · 698 · 703 · 708): 빌 상세 맨 아래 Documents 구역(공용 ims-podocs.js · 빌 원본과 함께 온 서류 · 드라이브는 경비처 CHARGE 폴더 · 확정 때 PO 바로가기) ← 2026-10-22 · chg gone v1: 대화 Claude — Caleb 「새로 고침을 하면 목록이 사라진다」(inv gone v1 과 같은 손질): 목록으로 돌아가면 주소의 ?… 를 지우고(replaceState · 새로 고침이 지운 문서를 다시 열지 않게) · 없는 문서면 안내 + 목록 단추 ← 2026-10-08 · chg tx v1: 대화 Claude — 비용 청구서 세금(po-tax-2 8c3343d): 두 칸 Before tax(total_amount · 원가로 가는 몫) · Tax(청구서에 찍힌 값 · 사람이 적는다) · 만들기 창 Tax 칸 + Check 가 제안값(tax_suggested)을 빈 칸에 미리 채운다 · 규칙(제안 재료) 고르기 · 머리 Tax · Tax rule 고치기(PostgREST · 짝 트리거) · 합계 Before tax · Tax · Total with tax · 경고 두 문장 · 목록 Total incl. tax ← exchange rate · 대화 Claude — 외화 비용 초안에 환율 칸(확정 창구가 「Enter the rate on the charge (\"Exchange rate\")」 로 거부하는데 넣을 칸이 없었다 · 2026-09-29 ⑱ 시험에서 드러남) ← 「Toronto date」(2026-09-23)
+const CHG_BUILD = "2026-12-07 · chg tf v1 · dk1";   // 대화 Claude — chg tf v1(chg-tf-0 조사 · 판정 1953 A · DB 무변): 운임 청구서를 트랜스퍼에도 — 줄 없는 초안에 「Add a transfer」(트랜스퍼 번호 그대로 · tf_charge_alloc_add) · 빌 모양을 줄에서 읽는다(PO 줄 있으면 지금 그대로 · 트랜스퍼만이면 PO 추가 · Spread · Cancel · Restore 를 가리고 금액 · 빼기 · 머리 · 확정 · 되돌리기 · 지우기를 tf_* 창구로 · transfer 권한일 때만) · 섞인 빌을 화면이 막는다(DB 는 안 막는다) · 트랜스퍼 줄은 Transfers 링크 · 상태 · 기준 칸 「—」 · 경고 글 넷 + no_allocs 새 글 · 목록 Orders 칸에 TRF 번호(두 번째 읽기 · TRF 검색은 미룸) ← 2026-11-23 · chg due v1 · dk1:   // 대화 Claude — chg due v1(판정 1569 · 1578 · asung-wms po-due-2 · po_doc_due_set): 확정 비용 청구서의 More ▾ 에 「Change due date…」 — inv due v2 와 같은 창 ← chg am v1a: chg am v1a(Caleb 화면 시험 17055): 서버 경고 unallocated · no_allocs 에 글이 없어 코드가 빨간 오류처럼 찍혔다(단추 정리 전부터 · 경고 카드는 무변이었다) → WARN_TEXT 두 줄 · 두 코드뿐이면 노란 안내(chip warn)로 · 그 밖의 경고는 빨강 그대로 ← 2026-11-21 · chg am v1 · dk1:   // 대화 Claude — chg am v1(actmenu-1 · 판정 1508 · 1509 · 1513 과 같은 규칙 · invoices.html inv am v1 과 같은 꼴): 상세 단추 정리 — Draft 앞 = Add a purchase order · Spread by amount · Confirm / More = Cancel · Delete · Confirmed 앞 = Pay(파랑으로 바뀜) · Apply deposit / More = Mark settled outside IMS · ─ · Reopen · Cancel · Cancelled 앞 = Restore / More = Delete(확정된 적 없을 때) · 보이는 조건 그대로 · Cancel · Delete 빨강 · 옛 ims-ui.js 는 평평한 단추 ← 2026-11-21 · chg dep v1 · dk1:   // 대화 Claude — chg dep v1(sd-1 · sd-23): invoices.html inv dep v1 과 같은 선급금 적용 블록 · 상세 단추 · 칸 Deposits applied · 표 · Void · 목록 Deposit 칸 ← 2026-11-21 · chg out v1 · dk1:   // 대화 Claude — chg out v1(po-outside-1 · 판정 1483 ~ 1485 · asung-wms 7c89a10): Settled outside IMS — invoices.html inv out v1 과 같은 블록(outsideLoad · outsideCard · outsideOpen · outsideVoid) · 상세 단추 · 칸 Settled outside · 기록 표 · 목록 Outside 칸 · QuickBooks 로 아무것도 안 보냄 ← 2026-11-09 · chg kind v1 · dk1:   // 대화 Claude — chg kind v1(판정 1135 · chg-fix-1 · 청구서 17038 동료 리포트): 초안 상세의 Kind 를 고르기 칸으로(저장은 saveHead · DB 트리거 po_charge_kind_lock 이 초안 밖을 거부) ← chg duty v2(Caleb 같은 날 · DB 무변): 관세 칸이 비면 「Duty (before tax) is required — type 0 if the bill has no duty」 · 경고 total_amount_zero 를 사람 말로(관세 0 · GST 만 있는 CBSA 청구서는 흔하다 — 경고일 뿐 막지 않는다) ← chg duty v1(Caleb 2026-11-02 집 「화면이 헷갈릴 것 같아」 · DB 무변): Kind = duty 일 때만 칸 이름 Duty (before tax) · GST on import · 안내 문장 CBSA 용 · Check 가 제안값을 빈 GST 칸에 채우지 않고 멈춘다(제안값 = 관세 × 세율 · 수입 GST 는 물건값 + 관세에 매겨 다르다) · 상세 머리 · 합계 칸 이름도 같게 · 제안값 안내 숨김 ← 2026-11-01 · chg sup v1: 판정 950(Caleb 2026-11-01 · sup-buy-1): 공급처 고르기는 Purchasable(is_purchasable) = Yes 만 — Charges 목록 Supplier 거르기 · 새 Charge 의 Billed by(Purchasable · 거래 중단 아님 · 「Show all suppliers」 로 전부) ← 2026-10-24 · chg docs v1:   // 대화 Claude — drive-3(판정 691 · 698 · 703 · 708): 빌 상세 맨 아래 Documents 구역(공용 ims-podocs.js · 빌 원본과 함께 온 서류 · 드라이브는 경비처 CHARGE 폴더 · 확정 때 PO 바로가기) ← 2026-10-22 · chg gone v1: 대화 Claude — Caleb 「새로 고침을 하면 목록이 사라진다」(inv gone v1 과 같은 손질): 목록으로 돌아가면 주소의 ?… 를 지우고(replaceState · 새로 고침이 지운 문서를 다시 열지 않게) · 없는 문서면 안내 + 목록 단추 ← 2026-10-08 · chg tx v1: 대화 Claude — 비용 청구서 세금(po-tax-2 8c3343d): 두 칸 Before tax(total_amount · 원가로 가는 몫) · Tax(청구서에 찍힌 값 · 사람이 적는다) · 만들기 창 Tax 칸 + Check 가 제안값(tax_suggested)을 빈 칸에 미리 채운다 · 규칙(제안 재료) 고르기 · 머리 Tax · Tax rule 고치기(PostgREST · 짝 트리거) · 합계 Before tax · Tax · Total with tax · 경고 두 문장 · 목록 Total incl. tax ← exchange rate · 대화 Claude — 외화 비용 초안에 환율 칸(확정 창구가 「Enter the rate on the charge (\"Exchange rate\")」 로 거부하는데 넣을 칸이 없었다 · 2026-09-29 ⑱ 시험에서 드러남) ← 「Toronto date」(2026-09-23)
 let TAX_RULES = [];           // chg tx v1 — active purchase tax rules
 console.log("charges.html build:", CHG_BUILD);
 
@@ -214,8 +214,12 @@ async function loadWide(){
     box.innerHTML = '<div class="msg">No charges match.</div>';
     pgW.render({ range:"#wrange", prev:"#wprev", next:"#wnext" }, loadWide); return;
   }
+  /* chg tf v1 — 트랜스퍼 빌은 뷰의 po_numbers 가 비어 있다 → 두 번째 읽기로 TRF 번호를 채운다(읽기 실패면 「—」 그대로) */
+  const seqW = ++wideSeq;
+  const tfNums = await trfNumbersOf(data.filter(r => !r.po_numbers).map(r => r.id));
+  if(seqW !== wideSeq) return;
   box.innerHTML = `<table><thead><tr>
-      <th>Number</th><th>Kind</th><th>Date</th><th>Due</th><th>Supplier</th><th>Orders</th>
+      <th>Number</th><th>Kind</th><th>Date</th><th>Due</th><th>Supplier</th><th title="Purchase orders or transfers">Orders</th>
       <th class="num">Total incl. tax</th><th class="num">Allocated</th><th class="num">Not allocated</th>
       <th class="num">Paid</th><th class="num" title="Settled in QuickBooks by hand (journal entry) — not a payment in IMS">Outside</th><th class="num" title="Supplier deposits applied">Deposit</th><th class="num">Balance</th><th>Status</th>
     </tr></thead><tbody>${data.map(r => `<tr data-id="${r.id}">
@@ -225,7 +229,7 @@ async function loadWide(){
         <td>${dim(r.charge_date)}</td>
         <td>${dim(r.due_date)}</td>
         <td>${esc(r.supplier_name)}</td>
-        <td class="mono" style="font-size:11.5px">${dim(r.po_numbers)}</td>
+        <td class="mono" style="font-size:11.5px">${r.po_numbers ? dim(r.po_numbers) : dim(tfNums[r.id])}</td>
         <td class="num" title="Before tax ${money(r.total_amount)} · tax ${money(r.tax_amount || 0)}">${money(r.total_with_tax ?? r.total_amount)} <span class="dim">${esc(r.currency_code || "")}</span></td>
         <td class="num">${money(r.alloc_sum)}</td>
         <td class="num">${gapCell(r.unallocated)}</td>
@@ -241,6 +245,22 @@ async function loadWide(){
       unlike an invoice, the balance does not wait for confirmation. Outside is what was settled in QuickBooks by hand (Settled outside IMS) — it comes off the Balance but is not a payment here.</div>`;
   box.querySelectorAll("tbody tr").forEach(el => { el.onclick = () => openChg(el.dataset.id); });
   pgW.render({ range:"#wrange", prev:"#wprev", next:"#wnext" }, loadWide);
+}
+
+let wideSeq = 0;   // chg tf v1
+async function trfNumbersOf(ids){
+  const out = {};
+  if(!ids.length) return out;
+  try{
+    const a = await sb.from("po_charge_alloc").select("charge_id,transfer_id").in("charge_id", ids).not("transfer_id", "is", null);
+    if(a.error || !(a.data || []).length) return out;
+    const t = await sb.from("inv_transfer").select("id,transfer_number").in("id", [...new Set(a.data.map(x => x.transfer_id))]);
+    if(t.error) return out;
+    const num = {}; (t.data || []).forEach(x => { num[x.id] = x.transfer_number; });
+    a.data.forEach(x => { const n = num[x.transfer_id]; if(!n) return; const l = out[x.charge_id] = out[x.charge_id] || []; if(!l.includes(n)) l.push(n); });
+    Object.keys(out).forEach(k => { out[k] = out[k].sort().join(", "); });
+  }catch(e){ /* 번호는 보조 — 못 읽으면 「—」 */ }
+  return out;
 }
 
 /* ── Detail ────────────────────────────────────────── */
@@ -266,9 +286,16 @@ async function loadDetail(id){
   if(!data){ box.innerHTML = '<div class="card"><div class="msg">That charge is gone — it was deleted, or the link is old.<div style="margin-top:12px"><button class="pobtn" onclick="showWide()">‹ Back to the list</button></div></div></div>'; return; }
 
   const h = data.header, m = data.money || {};
+  /* chg tf v1 — 빌 모양은 줄에서 읽는다(chg-tf-0 · 판정 1953):
+     hasPo = PO 줄이 있다 → 지금 그대로(po_* 창구) · tfMode = 트랜스퍼 줄만 → tf_* 창구 · transfer 권한일 때만 고친다
+     ⚠️ DB 의 po_charge_alloc_add 는 트랜스퍼 줄이 있는 빌에 PO 를 더하는 것을 막지 않는다 — 단추를 가려 화면이 막는다 */
+  const allocsArr = data.allocs || [];
+  const hasPo = allocsArr.some(a => a.po_id), hasTf = allocsArr.some(a => a.transfer_id);
+  const tfMode = hasTf && !hasPo;
+  const canTf = !!(window.imsAuth && imsAuth.canWrite && imsAuth.canWrite("transfer"));
   /* ⚠️ Only a draft can be edited. Confirming says "lay this split down on cost", and the
      allocation RPCs refuse anything else. The screen hides the inputs so nobody tries. */
-  const ed = h.status === "draft";
+  const ed = h.status === "draft" && (!tfMode || canTf);
   const gap = Number(m.unallocated);
   const balanced = gap === 0;
 
@@ -279,8 +306,9 @@ async function loadDetail(id){
   const acts = ['<button class="pobtn" data-act="wide">&lsaquo; All charges</button>'];
   const more = [], risky = [];
   if(ed){
-    acts.push('<button class="pobtn" data-act="addpo">Add a purchase order</button>');
-    if((data.allocs || []).length)
+    if(!hasTf) acts.push('<button class="pobtn" data-act="addpo">Add a purchase order</button>');
+    if(!hasPo && canTf) acts.push('<button class="pobtn" data-act="addtf">Add a transfer</button>');   // chg tf v1
+    if(allocsArr.length && !tfMode)
       acts.push('<button class="pobtn" data-act="spread">Spread by amount</button>');
     acts.push(`<button class="pobtn go" data-act="confirm"${balanced ? "" : " disabled title=\"The split has to add up to the total first\""}>Confirm</button>`);
   }
@@ -289,14 +317,15 @@ async function loadDetail(id){
   if(owing && dep && dep.can_edit) acts.push('<button class="pobtn" data-act="deposit">Apply deposit…</button>');   // chg dep v1 — 선급금이 남은 공급처만
   if(owing && outside && outside.can_edit) more.push('<button class="pobtn" data-act="outside">Mark settled outside IMS…</button>');   // chg out v1
   if(h.status === "confirmed" && imsAuth.canWrite("purchasing")) more.push('<button class="pobtn" data-act="due">Change due date…</button>');   // chg due v1 — 판정 1569
-  if(h.status === "confirmed") risky.push('<button class="pobtn" data-act="reopen">Reopen</button>');
-  if(h.status !== "cancelled") risky.push('<button class="pobtn bad" data-act="cancel">Cancel</button>');
+  if(h.status === "confirmed" && (!tfMode || canTf)) risky.push('<button class="pobtn" data-act="reopen">Reopen</button>');
+  /* chg tf v1 · 판정 1953 A — 트랜스퍼 빌에는 Cancel · Restore 가 없다(Transfers 화면과 같은 규칙: 확정 전 Delete · 확정 뒤 Reopen 또는 상쇄 빌) */
+  if(h.status !== "cancelled" && !tfMode) risky.push('<button class="pobtn bad" data-act="cancel">Cancel</button>');
   /* ⭐ Restore lives in the detail only — on the list it would sit against every cancelled
      row and a stray click would put a dead document back into the books. */
-  if(h.status === "cancelled") acts.push('<button class="pobtn" data-act="restore">Restore</button>');
+  if(h.status === "cancelled" && !tfMode) acts.push('<button class="pobtn" data-act="restore">Restore</button>');
   /* ⭐⭐ Delete only while the document was never confirmed. What actually refuses is
      po_doc_delete; this only keeps a pointless button off the screen. */
-  if(!h.confirmed_at) risky.push('<button class="pobtn bad" data-act="delete">Delete</button>');
+  if(!h.confirmed_at && (!tfMode || canTf)) risky.push('<button class="pobtn bad" data-act="delete">Delete</button>');
   acts.push(menu("More", more.concat(more.length && risky.length ? ["<hr>"] : [], risky)));
 
   const kvL = [
@@ -331,7 +360,19 @@ async function loadDetail(id){
   /* ⭐ Allocations. base is the order's line total before discount — the yardstick the
      proportional split uses. Other charges is what other charge documents have already
      put on that same order, which is the thing you want to know before typing a number. */
-  const allocs = (data.allocs || []).map(a => `<tr>
+  /* chg tf v1 — 트랜스퍼 줄: 링크는 Transfers · 기준 칸 둘은 「—」(트랜스퍼 운임은 도착한 재고에 얹힌다) · 메모 칸은 읽기만 */
+  const tfRow = (a) => `<tr>
+      <td><a class="lnk mono" href="transfers.html?id=${encodeURIComponent(a.transfer_id)}" title="Open Transfers">${esc(a.transfer_number || "")}</a></td>
+      <td><span class="tag">${esc(a.transfer_status || "")}</span></td>
+      <td class="num"><span class="dim">—</span></td>
+      <td class="num"><span class="dim">—</span></td>
+      <td class="num">${ed
+          ? `<input class="qin" type="number" step="any" value="${esc(a.amount)}" data-prev="${esc(a.amount)}" data-alloc="${a.alloc_id}" data-tf="1">`
+          : money(a.amount)}</td>
+      <td>${dim(a.note)}</td>
+      ${ed ? `<td><button class="xbtn" data-adel="${a.alloc_id}" data-tf="1" title="Take this transfer off">&#10005;</button></td>` : ""}
+    </tr>`;
+  const allocs = allocsArr.map(a => a.transfer_id ? tfRow(a) : `<tr>
       <td><a class="lnk mono" href="po.html?po=${encodeURIComponent(a.po_number)}" title="Open this purchase order">${esc(a.po_number)}</a></td>
       <td><span class="tag">${esc(a.po_status)}</span></td>
       <td class="num">${money(a.base_amount)}</td>
@@ -400,13 +441,21 @@ async function loadDetail(id){
         ${outside && Number((outside.doc || {}).outside_total) ? `<div class="g" title="Settled in QuickBooks by hand — see Settled outside IMS below. Not a payment in IMS."><b>${money(outside.doc.outside_total)}</b><span>Settled outside</span></div>` : ""}
         <div class="g"><b>${money(m.unpaid)}</b><span>Balance incl. tax</span></div>
       </div>
-      ${!balanced && ed ? `<div class="invsub">&#9888; The split has to add up to the amount before tax before this charge can be confirmed.
-        Adjust a row, or press <strong>Spread by amount</strong> to divide the whole total again in proportion to the orders.</div>` : ""}
+      ${!balanced && ed ? (tfMode
+        ? `<div class="invsub">&#9888; The transfers have to add up to the amount before tax before this charge can be confirmed. Adjust a row.</div>`
+        : `<div class="invsub">&#9888; The split has to add up to the amount before tax before this charge can be confirmed.
+        Adjust a row, or press <strong>Spread by amount</strong> to divide the whole total again in proportion to the orders.</div>`) : ""}
+      ${tfMode ? `<div class="invsub">This charge is on transfers. Its cost goes onto the stock when the receiving warehouse completes the arrival. It has no Cancel — delete it while it is a draft, or reopen it.${canTf ? "" : " <strong>Changing it needs the transfer permission.</strong>"}</div>` : ""}
       <div class="invsub"><div class="invgrid">${kvTbl(kvL)}${kvTbl(kvR)}</div></div>
       <div id="headMsg" style="padding:0 14px 10px;font-size:12.5px"></div>
     </div>
     ${warn}
-    ${tbl("Purchase orders", (data.allocs||[]).length,
+    ${tfMode ? tbl("Transfers", allocsArr.length,
+      [["Transfer",""],["Status",""],["Order value","num"],["Other charges","num"],["Amount","num"],["Note",""]].concat(ed?[["",""]]:[]),
+      allocs,
+      "Each amount is added to the cost of the stock that transfer carried, when the receiving warehouse completes the arrival. " +
+      "Editing one amount moves that row only; the others stay where they are.")
+    : tbl("Purchase orders", allocsArr.length,
       [["Order",""],["Status",""],["Order value","num"],["Other charges","num"],["Amount","num"],["Note",""]].concat(ed?[["",""]]:[]),
       allocs,
       "Order value is the order's lines before discount — the yardstick the proportional split uses. " +
@@ -429,12 +478,13 @@ async function loadDetail(id){
       const a = b.dataset.act;
       if(a === "wide")    showWide();
       if(a === "addpo")   openAddPo(h.id);
+      if(a === "addtf")   openAddTf(h.id);   // chg tf v1
       if(a === "spread")  spread(h.id);
-      if(a === "confirm") confirmChg(h.id, true);
-      if(a === "reopen")  confirmChg(h.id, false);
+      if(a === "confirm") confirmChg(h.id, true, tfMode);
+      if(a === "reopen")  confirmChg(h.id, false, tfMode);
       if(a === "cancel")  cancelChg(h);
       if(a === "restore") restoreChg(h);
-      if(a === "delete")  deleteChg(h);
+      if(a === "delete")  deleteChg(h, tfMode);
       if(a === "pay")     window.location.href = "payments.html?doc=" + encodeURIComponent(h.charge_number);
       if(a === "outside") outsideOpen("charge", h.charge_number, outside, h.id);   // chg out v1
       if(a === "due")     dueChangeOpen("charge", h.id, h.charge_number, h.due_date);   // chg due v1
@@ -444,11 +494,11 @@ async function loadDetail(id){
   box.querySelectorAll("[data-ovoid]").forEach(b => { b.onclick = () => outsideVoid(b.dataset.ovoid, outside); });   // chg out v1
   box.querySelectorAll("[data-dvoid]").forEach(b => { b.onclick = () => depApplyVoid(dep, b.dataset.dvoid); });   // chg dep v1
   if(ed){
-    box.querySelectorAll("input[data-head]").forEach(i => { i.onchange = () => saveHead(h.id, i); });
-    box.querySelectorAll("select[data-head]").forEach(i => { i.onchange = () => { if(i.value !== i.dataset.prev) saveHead(h.id, i); }; });
+    box.querySelectorAll("input[data-head]").forEach(i => { i.onchange = () => saveHead(h.id, i, tfMode); });
+    box.querySelectorAll("select[data-head]").forEach(i => { i.onchange = () => { if(i.value !== i.dataset.prev) saveHead(h.id, i, tfMode); }; });
     box.querySelectorAll("input[data-alloc]").forEach(i => { i.onchange = () => saveAlloc(i); });
     box.querySelectorAll("input[data-anote]").forEach(i => { i.onchange = () => saveAllocNote(i); });
-    box.querySelectorAll("[data-adel]").forEach(b => { b.onclick = () => removeAlloc(b.dataset.adel); });
+    box.querySelectorAll("[data-adel]").forEach(b => { b.onclick = () => removeAlloc(b.dataset.adel, b.dataset.tf === "1"); });
   }
 }
 
@@ -458,10 +508,15 @@ const WARN_TEXT = {
   tax_amount_zero_with_rate: "The biller's tax rule has a rate but Tax is 0 — type the tax printed on the bill (leave 0 only if the bill really has none)",
   tax_amount_not_given: "No tax was entered — saved as 0",
   total_amount_zero: "The amount before tax is 0 — nothing goes onto the cost of the goods; only the tax is owed (fine for a bill that really has none)",   // chg duty v2
-  no_allocs: "No purchase order is on this charge yet — press Add a purchase order",   // chg am v1a — 글이 없어 코드가 찍혔다
-  unallocated: "Part of the amount before tax is not split onto a purchase order yet"   // chg am v1a
+  no_allocs: "No order or transfer is on this charge yet — press Add a purchase order or Add a transfer",   // chg tf v1 ← chg am v1a — 글이 없어 코드가 찍혔다
+  unallocated: "Part of the amount before tax is not split onto a purchase order or transfer yet",   // chg am v1a · chg tf v1
+  /* chg tf v1 — 트랜스퍼 빌 경고(Transfers 화면 WARN_TEXT 와 같은 글) */
+  transfer_not_arrived_yet:          "This transfer has not arrived yet. You can save and confirm the charge now — it is added to the cost of the stock automatically the moment the receiving warehouse completes the arrival.",
+  cost_not_on_stock_not_arrived_yet: "Confirmed. It is not on the stock cost yet because the transfer has not arrived — it will be added automatically when the receiving warehouse completes the arrival.",
+  cost_dropped_no_basis:             "Part of this charge could not be added to any stock — nothing that arrived can carry it (for example everything on that transfer was lost or returned).",
+  alloc_on_cancelled_transfer:       "One of the transfers on this charge is cancelled."
 };
-const WARN_SOFT = ["no_allocs", "unallocated"];   // chg am v1a — 초안에서 할 일을 알리는 것 · 이 둘뿐이면 노란 안내
+const WARN_SOFT = ["no_allocs", "unallocated", "transfer_not_arrived_yet", "cost_not_on_stock_not_arrived_yet"];   // chg am v1a — 초안에서 할 일을 알리는 것 · 이 둘뿐이면 노란 안내
 const WARN_DUTY = {   // chg duty v2 — Kind = duty 일 때만 다른 말
   total_amount_zero: "No duty on this bill — nothing goes onto the cost of the goods; only the GST on import is owed (fine for a CBSA bill with GST only)"
 };
@@ -482,7 +537,7 @@ function taxOptions(curId, curName, blankLabel){
       means RLS or a filter swallowed it, and that must not look like success.
    ⚠️ Draft only. The back end does not lock the head yet (Kind excepted — trigger po_charge_kind_lock,
       판정 1135); for the other fields the screen is the only guard, so do not open these inputs on a confirmed document. */
-async function saveHead(id, inp){
+async function saveHead(id, inp, tf){
   const field = inp.dataset.head;
   /* ⚠️ total_amount and charge_date are NOT NULL. Blanking them would come back as a
      constraint error the person cannot act on, so put the old value back instead. */
@@ -491,12 +546,36 @@ async function saveHead(id, inp){
     say("headMsg", "err", "That field cannot be left empty.");
     return;
   }
+  if(tf){ await saveHeadTf(id, inp, field); return; }   // chg tf v1
   // chg tx v1 — 규칙: id 를 쓰면 짝 트리거가 이름을 채운다 · 비울 때는 둘 다 null(짝 CHECK)
   const patch = field === "tax_rule_id"
     ? (inp.value ? { tax_rule_id: inp.value } : { tax_rule_id: null, tax_rule: null })
     : { [field]: inp.value === "" ? null : inp.value };
   const res = await imsSaved(sb.from("po_charge").update(patch).eq("id", id).select("id"));
   if(!res.ok){ say("headMsg", "err", res.reason); return; }
+  if(inp.dataset.prev !== undefined) inp.dataset.prev = inp.value;
+  say("headMsg", "on", "Saved");
+  reload();
+}
+
+/* chg tf v1 — 트랜스퍼 빌의 머리는 tf_charge_update(Transfers 화면의 Edit 와 같은 창구 · transfer 권한 · 바뀐 칸만)
+   ⚠️ 세율 규칙은 이름으로 보낸다(짝 트리거가 id 를 푼다) · 비우면 이름 · id 둘 다 ""(짝 CHECK) — transfers.html openChargeEdit 와 같은 꼴 */
+const TF_NUM = ["total_amount", "tax_amount", "exchange_rate"];
+async function saveHeadTf(id, inp, field){
+  let patch;
+  if(field === "tax_rule_id"){
+    const r = TAX_RULES.find(x => x.id === inp.value);
+    patch = inp.value ? { tax_rule: r ? r.name : "" } : { tax_rule: "", tax_rule_id: "" };
+    if(inp.value && !r){ inp.value = inp.dataset.prev || ""; say("headMsg", "err", "That tax rule is not active — pick another."); return; }
+  } else if(TF_NUM.includes(field)){
+    const v = inp.value.trim();
+    if(v !== "" && !isFinite(Number(v))){ inp.value = inp.dataset.prev || ""; say("headMsg", "err", "That is not a number."); return; }
+    patch = { [field]: v === "" ? null : Number(v) };
+  } else {
+    patch = { [field]: inp.value === "" ? null : inp.value };
+  }
+  const { error } = await sb.rpc("tf_charge_update", { p_charge_id: id, p_patch: patch });
+  if(error){ if(inp.dataset.prev !== undefined) inp.value = inp.dataset.prev; say("headMsg", "err", error.message); return; }
   if(inp.dataset.prev !== undefined) inp.dataset.prev = inp.value;
   say("headMsg", "on", "Saved");
   reload();
@@ -513,13 +592,19 @@ async function saveAlloc(inp){
   if(!isFinite(val)){ inp.value = prev; return; }
   if(String(val) === String(Number(prev))) return;
   inp.disabled = true;
-  const { data, error } = await sb.rpc("po_charge_alloc_update",
+  const tf = inp.dataset.tf === "1";   // chg tf v1 — 트랜스퍼 줄은 tf_charge_alloc_update
+  const { data, error } = await sb.rpc(tf ? "tf_charge_alloc_update" : "po_charge_alloc_update",
     { p_alloc_id: inp.dataset.alloc, p_amount: val });
   inp.disabled = false;
   if(error){ inp.value = prev; docErr(error); return; }
   inp.dataset.prev = String(val);
   const y = window.scrollY; await reload(); window.scrollTo(0, y);
-  if(data) say("headMsg", "", `${data.po_number}: ${data.amount_before} → ${data.amount} · not allocated ${data.unallocated}`);
+  if(data) say("headMsg", "", allocMsg(data, `${data.amount_before ?? prev} → ${data.amount ?? val}`));
+}
+/* chg tf v1 — 창구의 답: PO 줄은 po_number · 트랜스퍼 줄은 transfer_number(없으면 이름 없이) */
+function allocMsg(data, what){
+  const who = data.transfer_number || data.po_number || "";
+  return (who ? who + ": " : "") + what + (data.unallocated !== undefined && data.unallocated !== null ? ` · not allocated ${data.unallocated}` : "");
 }
 
 async function saveAllocNote(inp){
@@ -531,12 +616,13 @@ async function saveAllocNote(inp){
   say("headMsg", "on", "Saved");
 }
 
-async function removeAlloc(allocId){
-  if(!confirm("Remove this purchase order from the charge?\n\nThe amount goes back into what is not allocated.")) return;
-  const { data, error } = await sb.rpc("po_charge_alloc_delete", { p_alloc_id: allocId });
+async function removeAlloc(allocId, tf){
+  if(!confirm(tf ? "Take this transfer off the charge?\n\nThe amount goes back into what is not allocated."
+                 : "Remove this purchase order from the charge?\n\nThe amount goes back into what is not allocated.")) return;
+  const { data, error } = await sb.rpc(tf ? "tf_charge_alloc_delete" : "po_charge_alloc_delete", { p_alloc_id: allocId });   // chg tf v1
   if(error){ docErr(error); return; }
   const y = window.scrollY; await reload(); window.scrollTo(0, y);
-  if(data) say("headMsg", "", `${data.po_number} removed (${data.amount_removed}) · not allocated ${data.unallocated}`);
+  if(data) say("headMsg", "", allocMsg(data, "removed" + (data.amount_removed !== undefined ? ` (${data.amount_removed})` : "")));
 }
 
 /* ⭐ Spread runs only when a person presses it. No save calls it for them — that is the
@@ -553,14 +639,17 @@ async function spread(id){
    ⚠️ Confirming is refused while the split disagrees with the total. That is stricter than
       an invoice's Diff, and on purpose: on an invoice the supplier's printed total wins,
       but both numbers here are ours, so a gap just means the entry is unfinished. */
-async function confirmChg(id, on){
-  const msg = on
-    ? "Confirm this charge?\n\nThe split is then settled and will be laid down on cost. Amounts and allocations can no longer be edited."
-    : "Reopen this charge for editing?";
+async function confirmChg(id, on, tf){
+  /* chg tf v1 — 트랜스퍼 빌은 tf_charge_confirm(Transfers 화면과 같은 글 · 같은 규칙) */
+  const msg = tf
+    ? (on ? "Confirm this charge?\n\nIt is put onto the cost of the stock that arrived. Once it is on stock cost it cannot be reopened — you would enter an offsetting charge instead."
+          : "Reopen this charge to draft?\n\nThis works only while nothing of it is on stock cost yet and nothing is paid.")
+    : (on ? "Confirm this charge?\n\nThe split is then settled and will be laid down on cost. Amounts and allocations can no longer be edited."
+          : "Reopen this charge for editing?");
   if(!confirm(msg)) return;
-  const { data, error } = await sb.rpc("po_charge_confirm", { p_charge_id: id, p_confirm: on });
+  const { data, error } = await sb.rpc(tf ? "tf_charge_confirm" : "po_charge_confirm", { p_charge_id: id, p_confirm: on });
   if(error){ docErr(error); return; }
-  if(data && (data.warnings || []).length) alert("⚠ " + data.warnings.join("\n⚠ "));
+  if(data && (data.warnings || []).length) alert("⚠ " + data.warnings.map(w => warnText(w, false)).join("\n⚠ "));
   reload();
 }
 
@@ -584,9 +673,11 @@ async function restoreChg(h){
   reload();
 }
 
-async function deleteChg(h){
+async function deleteChg(h, tf){
   if(!confirm(`Delete charge ${h.charge_number}?\n\nThe document and its allocations disappear for good. The number becomes free for this supplier again.`)) return;
-  const { data, error } = await sb.rpc("po_doc_delete", { p_target:"charge", p_id:h.id });
+  const { data, error } = tf   // chg tf v1 — 트랜스퍼 빌은 tf_charge_delete
+    ? await sb.rpc("tf_charge_delete", { p_charge_id: h.id })
+    : await sb.rpc("po_doc_delete", { p_target:"charge", p_id:h.id });
   if(error){ docErr(error); return; }
   const n = (data && data.allocs_deleted) || 0;
   alert(`${h.charge_number} is deleted.` + (n ? `\n${n} allocation(s) went with it.` : ""));
@@ -639,6 +730,47 @@ function openAddPo(chgId){
   };
   imsQ("#poQ", draw);
   draw();
+}
+
+/* ── chg tf v1 — Adding a transfer to a charge ──────────
+   Only on a charge with no purchase order (the button is hidden otherwise — the DB would allow the mix, the screen does not).
+   The number is looked up exactly (TRF-00012); the row goes in with the amount typed (blank = 0). Needs the transfer permission. */
+function openAddTf(chgId){
+  modalOpen(`
+    <h4>Add a transfer to this charge</h4>
+    <div class="pbody">
+      <div class="frow"><label>Transfer number</label><input id="tfNum" placeholder="TRF-00012" autocomplete="off"></div>
+      <div class="frow"><label>Amount</label><input id="tfAmt" type="number" step="any" placeholder="before tax — blank = 0"></div>
+      <div class="dim" style="font-size:12.5px;margin-top:10px">
+        The amount goes onto the cost of the stock this transfer carries, when the receiving warehouse completes the arrival.
+        A charge on transfers cannot also carry purchase orders.
+      </div>
+      <div id="tfMsg" style="margin-top:10px;font-size:12.5px"></div>
+    </div>
+    <div class="pfoot"><span class="sp"></span>
+      <button class="pobtn" onclick="modalClose()">Close</button>
+      <button class="pobtn go" id="tfGo">Add</button>
+    </div>`);
+  const go = async () => {
+    const num = document.getElementById("tfNum").value.trim().toUpperCase();
+    const amtS = document.getElementById("tfAmt").value.trim();
+    if(!num){ say("tfMsg", "err", "Enter a transfer number."); return; }
+    if(amtS !== "" && !isFinite(Number(amtS))){ say("tfMsg", "err", "The amount is not a number."); return; }
+    const btn = document.getElementById("tfGo"); btn.disabled = true;
+    say("tfMsg", "", "Adding…");
+    const { data: tx, error: e1 } = await sb.from("inv_transfer").select("id,transfer_number").eq("transfer_number", num).limit(2);
+    if(e1){ say("tfMsg", "err", e1.message); btn.disabled = false; return; }
+    if(!tx || tx.length !== 1){ say("tfMsg", "err", `Transfer ${num} not found.`); btn.disabled = false; return; }
+    const { data, error } = await sb.rpc("tf_charge_alloc_add", { p_charge_id: chgId, p_transfer_id: tx[0].id, p_amount: amtS === "" ? 0 : Number(amtS) });
+    if(error){ say("tfMsg", "err", error.message); btn.disabled = false; return; }
+    modalClose();
+    await reload();
+    say("headMsg", "on", `${(data && data.transfer_number) || tx[0].transfer_number} added` + (data && data.unallocated !== undefined && data.unallocated !== null ? ` · not allocated ${data.unallocated}` : ""));
+    if(data && (data.warnings || []).length) alert(data.warnings.map(w => warnText(w, false)).join("\n"));
+  };
+  document.getElementById("tfGo").onclick = go;
+  document.getElementById("tfNum").addEventListener("keydown", e => { if(e.key === "Enter") go(); });
+  document.getElementById("tfNum").focus();
 }
 
 /* ── Creating a charge ─────────────────────────────────
