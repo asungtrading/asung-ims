@@ -163,7 +163,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--sa-pic
    ⭐ 등급 바꾸기 · 꺼진 손님 다시 켜기는 Customers 화면에서 master 만(1819) — 이 화면은 안내 + 링크
    ⚠️ 화면 글자는 영어 · 시각은 imsTs(토론토) · 판단(모자란 칸 · 후보 순서 · 숨김)은 DB 가 한다 — 화면이 다시 계산하지 않는다
    ───────────────────────────────────────────────────────────── */
-const SA_BUILD = "2026-12-03 · sa v2a";   // 대화 Claude — sa v2a(화면 시험): 거르기에 안 맞는 신청을 열면 거르기를 All 로 ← sa v2:   // 대화 Claude — sa v2(b2b-4d-3 · 판정 1859 ~ 1871): 위 탭 「Accounts to sort | Applications」 — Applications = Shopify 폼(회사 + 연락처)으로 들어온 신청 · 승인(새 손님 · 고쳐서 승인 1865 · 기존 손님에 잇기) · 거절 · 되돌리기 · Sync again · 겹침(hold · 1867) · 이미 승인된 계정 · 위치 둘 이상(1871) · 읽기 shop_application_list · 미리 보기 shop_application_approve / _reject / _reject_undo(p_commit false) · 승인 commit 은 EF shop-company application_approve(직원 세션) · 거절 · 되돌리기 commit 은 DB 창구 ← sa v1a:   // 대화 Claude — sa v1a(Caleb 「둘중에 메인을 선택」): 이메일 겹침 안내 — 메인 하나만 고르면 끝 · 다른 손님은 그대로(회사 없음) · 지점이 웹 주문을 하려면 자기 이메일로 가입 · 틀린 이메일은 Customers 에서 고치면 저절로 풀림 ← sa v1
+const SA_BUILD = "2026-12-07 · sa v3";   // 대화 Claude — sa v3(cust-2ch-1 · 판정 1917 · 1922 · 1926 · 1927 · asung-wms 20261207200000 · 화면 계약 contract.md §2 · §3): ① 회사 동기화 possible_duplicate 후보 글에 email_other_channel = 「same email, other store」 + 등급 · ② 가입 승인(새 손님) — 창구가 blocked possible_duplicate · needs_ack 로 답하면(그 이메일이 다른 스토어 쪽 손님에만 있거나 이름 · 전화가 겹칠 때) 「Cannot approve yet」 대신 후보 목록(Open · 같은 스토어 쪽 손님은 「Connect to this customer…」 = 기존 손님에 잇기) + 확인 칸 → 켜면 p_ack_duplicate true 로 다시 미리 보기 · 승인 때 ack_duplicate true · DB 무변 ← sa v2a · 대화 Claude — sa v2a(화면 시험): 거르기에 안 맞는 신청을 열면 거르기를 All 로 ← sa v2:   // 대화 Claude — sa v2(b2b-4d-3 · 판정 1859 ~ 1871): 위 탭 「Accounts to sort | Applications」 — Applications = Shopify 폼(회사 + 연락처)으로 들어온 신청 · 승인(새 손님 · 고쳐서 승인 1865 · 기존 손님에 잇기) · 거절 · 되돌리기 · Sync again · 겹침(hold · 1867) · 이미 승인된 계정 · 위치 둘 이상(1871) · 읽기 shop_application_list · 미리 보기 shop_application_approve / _reject / _reject_undo(p_commit false) · 승인 commit 은 EF shop-company application_approve(직원 세션) · 거절 · 되돌리기 commit 은 DB 창구 ← sa v1a:   // 대화 Claude — sa v1a(Caleb 「둘중에 메인을 선택」): 이메일 겹침 안내 — 메인 하나만 고르면 끝 · 다른 손님은 그대로(회사 없음) · 지점이 웹 주문을 하려면 자기 이메일로 가입 · 틀린 이메일은 Customers 에서 고치면 저절로 풀림 ← sa v1
 console.log("shopify-accounts.html build:", SA_BUILD);
 
 let sb = null, me = null, storeId = null, STORES = {}, ROWS = [], curKey = null, COUNTS = null;
@@ -327,10 +327,10 @@ function openDetail(k){
     if(r.reason === "inactive_customer_email" && !canMaster()) act += `<div class="mgr"><b>Manager needed</b> — only a manager can reactivate a customer in Customers. Once it is active again, this row leaves the list by itself.</div>`;
   } else if(r.reason === "possible_duplicate"){
     const t = d.tried || {}, cs = Array.isArray(t.candidates) ? t.candidates : [], nc = t.new_customer || {};
-    const ML = { phone: "same phone", name: "same name", similar: "similar name nearby", postal: "same postal code" };
+    const ML = { phone: "same phone", name: "same name", similar: "similar name nearby", postal: "same postal code", email_other_channel: "same email, other store" };   // sa v3 — cust-2ch-1
     act = `<div class="dim" style="font-size:12px;margin-bottom:6px">From the sign-up: ${esc([nc.name, nc.email, nc.phone, nc.city, nc.postal_code].filter(Boolean).join(" · "))}</div>`
       + (cs.map(c => `<div class="cand"><span class="nm">${esc(c.name || "")}</span>
-          <span class="dim" style="font-size:12px">${esc([c.city, ...(Array.isArray(c.match) ? c.match.map(m => ML[m] || m) : [])].filter(Boolean).join(" · "))}${c.is_active === false ? " · inactive" : ""}</span>
+          <span class="dim" style="font-size:12px">${esc([c.price_tier, c.city, ...(Array.isArray(c.match) ? c.match.map(m => ML[m] || m) : [])].filter(Boolean).join(" · "))}${c.is_active === false ? " · inactive" : ""}</span>
           <span class="sp"></span>
           <a class="lnk" href="customers.html?id=${encodeURIComponent(c.customer_id)}" target="_blank" rel="noopener">Open</a>
           ${c.is_active === false ? '<span class="dim" style="font-size:12px">inactive</span>' : (can ? `<button class="pobtn" data-link="${esc(c.customer_id)}" data-ln="${esc(c.name || "")}">Same customer — link…</button>` : "")}</div>`).join("") || '<div class="dim">No candidate listed.</div>')
@@ -693,20 +693,40 @@ async function approveNew(a){
     if(ch) fx.address = ad;
     return fx;
   };
-  let last = null;
+  let last = null, ackDup = false;   // sa v3 — 판정 1927: 중복 의심(possible_duplicate)을 사람이 확인했나
   const go = document.getElementById("apGo"), out = document.getElementById("apOut");
   document.querySelectorAll("#modalBox .fx input").forEach(i => { i.oninput = () => { go.disabled = true; last = null; }; });
+  const DML = { phone: "same phone", name: "same name", similar: "similar name nearby", postal: "same postal code", email_other_channel: "same email, other store" };
   const check = async () => {
     out.innerHTML = '<div class="msg" style="margin-top:8px">Checking…</div>'; document.getElementById("apErr").innerHTML = "";
     const fx = fixNow();
-    const p = await sb.rpc("shop_application_approve", { p_id: a.id, p_mode: "new", p_customer_id: null, p_fix: fx, p_ack_duplicate: false, p_commit: false });
+    const p = await sb.rpc("shop_application_approve", { p_id: a.id, p_mode: "new", p_customer_id: null, p_fix: fx, p_ack_duplicate: ackDup, p_commit: false });
     if(p.error){ out.innerHTML = `<div class="msg err" style="margin-top:8px">${esc(p.error.message)}</div>`; go.disabled = true; return; }
     const d = p.data || {};
+    if(ackDup && d.can_approve !== false && d.needs_ack && !(Number(d.location_count) > 1) && !(d.matches || []).length) d.needs_ack = false;   // sa v3 — 확인을 이미 받았고 다른 확인 거리가 없으면 빈 확인 칸을 그리지 않는다
+    if(d.can_approve === false && d.blocked === "possible_duplicate" && d.needs_ack){   /* sa v3 — 후보를 보이고 사람이 확인하면 p_ack_duplicate true 로 다시 */
+      const dt = d.detail || {}, cs = Array.isArray(dt.candidates) ? dt.candidates : [];
+      const oc = cs.some(c => Array.isArray(c.match) && c.match.includes("email_other_channel"));
+      out.innerHTML = `<div class="mgr" style="margin-top:8px"><b>Looks like a customer already in IMS</b>${oc ? " — the same e-mail is used by a customer on the <b>other store</b> (e.g. an aonebeauty.com customer). Do <b>not</b> connect this wholesale sign-up to that customer." : ""}</div>`
+        + cs.map(c => { const o = Array.isArray(c.match) && c.match.includes("email_other_channel");
+            return `<div class="cand"><span class="nm">${esc(c.name || "")}</span>
+            <span class="dim" style="font-size:12px">${esc([c.price_tier, c.city, ...(Array.isArray(c.match) ? c.match.map(m => DML[m] || m) : [])].filter(Boolean).join(" · "))}${c.is_active === false ? " · inactive" : ""}</span>
+            <span class="sp"></span>
+            <a class="lnk" href="customers.html?id=${encodeURIComponent(c.customer_id)}" target="_blank" rel="noopener">Open</a>
+            ${!o && c.is_active !== false ? `<button class="pobtn" data-exc="${esc(c.customer_id)}" data-exn="${esc(c.name || "")}">Connect to this customer…</button>` : ""}</div>`; }).join("")
+        + (Number(dt.count || 0) > cs.length ? `<div class="dim" style="font-size:11.5px;margin-top:4px">${esc(String(dt.count))} customers look alike — the first ${cs.length} are shown</div>` : "")
+        + (Array.isArray(dt.pending_signups) && dt.pending_signups.length ? `<div class="dim" style="font-size:12px;margin-top:4px">Other sign-ups with the same name are waiting too — sort them together.</div>` : "")
+        + `<label class="ack"><input type="checkbox" id="dupAck"> <span>I checked: this is a <b>different business</b> — make a new Wholesale customer.</span></label>`;
+      out.querySelectorAll("[data-exc]").forEach(b => { b.onclick = () => approveExisting(a, b.dataset.exc, b.dataset.exn); });
+      document.getElementById("dupAck").onchange = (e) => { if(e.target.checked){ ackDup = true; check(); } };
+      go.disabled = true; return;
+    }
     if(d.can_approve === false){ out.innerHTML = `<div class="msg err" style="margin-top:8px">Cannot approve yet — <b>${esc(d.blocked || "blocked")}</b>${d.detail ? `<div class="dim" style="font-size:12px">${esc(JSON.stringify(d.detail))}</div>` : ""}</div>`; go.disabled = true; return; }
     out.innerHTML = (d.needs_ack ? `<label class="ack"><input type="checkbox" id="apAck"> <span>${Number(d.location_count) > 1 ? `The company has <b>${esc(String(d.location_count))} locations</b> in Shopify — IMS connects only the first one. I looked at the company in Shopify. ` : ""}${(d.matches || []).length ? `It looks like ${esc((d.matches || []).map(m => m.name).join(", "))} — I checked: <b>this is a different business</b>.` : ""}</span></label>` : "")
       + `<div class="dim" style="font-size:12px;margin-top:8px">Shopify will get: ${esc(planTxt(d.plan) || "—")}</div>`
       + (d.will_not_sync ? `<div class="mgr">The company sync will skip this customer: <b>${esc(d.will_not_sync)}</b>.</div>` : "");
     last = { fix: fx, ack: !!d.needs_ack };
+    if(ackDup) out.insertAdjacentHTML("afterbegin", `<div class="dim" style="font-size:12px;margin-top:8px">You confirmed this is a different business from the customers that looked alike.</div>`);
     const ak = document.getElementById("apAck");
     go.disabled = !!ak; if(ak) ak.onchange = () => { go.disabled = !ak.checked; };
   };
@@ -714,7 +734,7 @@ async function approveNew(a){
   go.onclick = async () => {
     if(!last) return; go.disabled = true;
     const ak = document.getElementById("apAck");
-    const r = await efApprove({ application_id: a.id, mode: "new", customer_id: null, fix: last.fix, ack_duplicate: !!(ak && ak.checked) });
+    const r = await efApprove({ application_id: a.id, mode: "new", customer_id: null, fix: last.fix, ack_duplicate: ackDup || !!(ak && ak.checked) });
     if(r.http_error && !r.approved){ go.disabled = false; document.getElementById("apErr").innerHTML = `<div class="msg err" style="margin-top:8px">${esc(r.error || "Could not approve")}</div>`; return; }
     await afterApp(); efResult("Approve as a new customer", r);
   };
