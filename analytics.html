@@ -133,8 +133,38 @@
   .wsbox table{width:100%}
   .wslogwho{font-size:12.5px;color:var(--muted);margin-bottom:8px}
 
+  /* an v14 — Operations 탭(판정 1887 · 1912 = B · 1913 표만) · 항목이 줄 · 날짜가 칸 · 왼쪽 이름 칸과 오른쪽 Period 칸은 붙박이 · 색은 공통 변수만 */
+  .opsbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+  .opsbar .sp{flex:1}
+  .opswrap{overflow-x:auto;max-width:100%}
+  .opst{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:12.5px}
+  .opst th,.opst td{padding:4px 8px;border-bottom:1px solid var(--ims-line-soft);white-space:nowrap;background:var(--ims-surface)}
+  .opst th{font-weight:600;color:var(--muted);text-align:right;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+  .opst th.dw{font-weight:400;font-size:11px}
+  .opst td.v{text-align:right;font-variant-numeric:tabular-nums;min-width:58px;color:var(--ink)}
+  .opst td.v.z{color:var(--ims-dim)}
+  .opst td.v.ax{font-style:italic;color:var(--muted)}
+  .opst .nm{position:sticky;left:0;z-index:1;text-align:left;min-width:250px;max-width:320px;border-right:1px solid var(--line)}
+  .opst th.nm{z-index:3}
+  .opst .pt{position:sticky;right:0;z-index:1;border-left:1px solid var(--line);background:var(--ims-surface-2);font-weight:700;text-align:right;min-width:84px}
+  .opst th.pt{z-index:3;color:var(--ink)}
+  .opst th.today{color:var(--accent)}
+  .opst tr.grp td{background:var(--ims-surface-2);font-weight:700;color:var(--ink);font-size:12px;letter-spacing:.02em;border-bottom:1px solid var(--line);padding-top:8px}
+  .opst tr.itm td.nm{font-weight:600;color:var(--ink)}
+  .opst tr.sub td.nm{padding-left:28px;color:var(--muted)}
+  .opst tr.itm td.nm .tg{display:inline-block;width:16px;color:var(--muted);text-decoration:none}
+  .opst td.nm .ni{color:var(--ims-dim);font-size:11px;margin-left:4px;cursor:help}
+  .opst a.oc{color:var(--accent);text-decoration:none} .opst a.oc:hover{text-decoration:underline}
+  .opsnotes{margin:0;padding:8px 14px 10px 32px;font-size:12.5px;color:var(--muted)} .opsnotes li{margin:2px 0}
+  .opsbox{max-width:1180px}
+  .opsbox table{width:100%} .opsbox td,.opsbox th{font-size:12.5px;white-space:nowrap} .opsbox td.r,.opsbox th.r{text-align:right;font-variant-numeric:tabular-nums}
+  .opsbox tr.ft td{font-weight:700;border-top:1px solid var(--line)}
+  .opsbox a.lnk{color:var(--accent);text-decoration:none} .opsbox a.lnk:hover{text-decoration:underline}
+  .opschips{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:10px} .opschips b{color:var(--ink);font-variant-numeric:tabular-nums}
+
   @media print{
-    header,.antop .noprint,.antabs,.csvb,#tip,.pbar,#wsModal{display:none!important}
+    header,.antop .noprint,.antabs,.csvb,#tip,.pbar,#wsModal,#opsModal,.opsbar .noprint{display:none!important}
+    .opswrap{overflow:visible} .opst .nm,.opst .pt,.opst th{position:static}
     .anwrap{max-width:none;padding:0}
     .ancard,.kpi{break-inside:avoid}
     /* 다크 모드에서 인쇄해도 흰 바탕(판정 1289) */
@@ -209,7 +239,7 @@
    창구(an v11): an_web_overview · an_web_visitors · an_web_visit_log · an_web_pages · an_web_products · an_web_viewers · an_web_searches · an_web_where · an_web_not_ordering · an_web_away — va-4c · 20261123230000 · 인자 · 응답은 계약서 an-web-0(asung-wms 밖 · Claude Code 가 운영 DB 표본으로 만든 것)
    ⚠️ year_by_month 의 null = 「자료 없음」(0 으로 그리지 마라) · Not recorded 줄의 GP % 는 감춘다(대부분 크레딧 · an-1c 이견 8)
    ───────────────────────────────────────────────────────────── */
-const AN_BUILD = "2026-12-04 · an v13";   // an v13(2026-12-04 · an-usd-4 · asung-wms an-usd-3 a2e58dd · 20261204210000): USD 로 청구된 판매를 따로 — 창구가 주는 usd 블록 · total_cad 를 그린다(화면은 셈하지 않는다 · 환율 = Bank of Canada 그날 값 · 창구가 바꾼다) ① 매출 개요: 나눔 줄 아래 「Sales billed in USD」 카드(US$ 제품 판매 ≈ CAD 환산 + CAD 순매출 = USD 포함 순매출 · 오더 · 운임 등 · GP(원가 권한) · 비교 줄(주 · 월) · 시대별 표(USD 를 어떻게 아나 · CAD 를 어떻게 셌나) · CSV) — USD 줄이 없으면 카드 없음 ② 손님 탭: 순위 아래 「Customers billed in USD」(본사 단위 · US$ · CAD · 오더 · 마지막 오더 · 추정 표시 · CSV) — CAD 순위 · 끊길 위험에는 섞지 않는다(판정 4) ③ 손님 상세: 그 손님의 USD 카드(기간 · 비교) ④ 안내(gaps · notes)의 non_cad 는 이제 건수만 — 금액은 USD 카드로 · Omni 시대(2022 – Oct 2025) USD 는 아는 값 또는 그날 환율로 거꾸로 셈한 「estimated」 ← an v12(2026-11-24 · 판정 1613 = 가 · Caleb 「날짜도 선택할 수 있게」): 기간 목록에 「Custom dates…」 — 날짜 두 칸(dFrom · dTo · 2022-01-01 ~ 오늘) · 93 일까지(an_period 범위 한도 · 넘으면 끝 날에서 93 일로 줄이고 안내 dNote) · kind short = 주 · 월과 같은 길(모든 탭 날짜 그대로 · 비교 = 바로 앞 같은 길이 기간 · 지난해 같은 날) · 「Custom months…」 는 그대로 · 날짜가 비면 지난 7 일 · 거꾸로 고르면 바꿔 셈 · DB 무변 ← an v11 — Website 탭(#website/<갈래>/<스토어> · 판정 1546 · 1568 ~ 1586 · asung-wms va-4c d297f39 · 계약서 an-web-0): 스토어 asung.ca | aonebeauty.com · 갈래 여섯(Overview — 방문자 · 로그인 · 주문한 계정 · 페이지 · 제품 · 검색 · aone 결제 → 주문 · 날마다 방문자(비교 점선) / Visitors — 거르기 승인 · 주문 · 조회 수 / Pages & products — 묶음 · 페이지 · 브랜드 · 제품(브랜드 고르기) · 장바구니(aone) · 컬렉션 · 본 뒤 14 일 안에 산 / Searches — 검색어 · 볼 만한 검색어 · 검색 → 연 제품 / Where — 로그인한 계정 | 등록 계정 전부 · 주 · 도시 · 지점 / Not ordering — ① 왔지만 안 산 ② 가격만 보는 계정(10 일+ · 승인) ③ 오래 안 온 ④ 한 번도 안 온(전 기간)) · 이름 → 방문 내역 창(180 일 · 브라우저 내역으로 이어 보기) · 👥 → 조회자 창 · 표마다 CSV · 이 탭에서는 지점 · 브랜드 칸을 감춘다(창구가 받지 않는다) ← an v10   // an v10 — Aone web 상세(#channels/aone · 판정 1566 · asung-wms an-ch-4a · an_channel_aone): Channels 의 Aone 카드 · 표 줄 · Aone 손님 칸 머리에서 연다 · 머리 넷(순매출 · 오더와 평균 · 구매 손님과 재구매율 · 둘째 오더까지 걸린 날 가운데값) · 달마다 구매 손님(New · 전에 산 손님 쌓음 · 말풍선에 재구매) · 30 / 60 / 90 일 코호트(all history · 거르기 무관) · 오더 크기(크레딧 앞) · 브랜드 · 제품 상위 10 · 배송 주(Core 시대는 손님의 지금 주소 — 알림) ← an v9 — 채널 탭(Channels · #channels · 판정 1560 ~ 1564 · asung-wms an-ch-3a · an_channels): 채널 카드(순매출 · 비중 · 비교 대비 · 오더 · 손님) · 월별 채널 쌓은 막대(말풍선에 채널별) · 채널 표 + 합계(평균 오더 · GP % 는 원가 권한만 · CSV) · Aone 웹 손님(New · Repeat buyers · Repeat rate — 2025-11 부터 · 판정 1561 · 1564) · 알림 · 비교 범위 = 손님 탭과 같게 · 빈 Unknown · Mixed 는 숨김 ← an v8b   // an v8b — v8a 의 1500px 기준은 틀렸다: 화면 전체가 최대 1,320px 라 넓은 화면에서도 반쪽 카드는 ≈ 650px · 카테고리 표가 계속 잘림 → 제품 탭 두 칸 줄(.two.pw)은 폭과 상관없이 늘 위아래로 · 스크롤 추가 없음 ← an v8a   // an v8a — Caleb 캡처: 카테고리 표가 반쪽 카드에서 오른쪽이 잘림 → 제품 탭의 두 칸 줄(.two.pw)은 1500px 아래에서 위아래로 쌓는다(110% 확대) · 몫 칸 줄바꿈 금지 · 코호트 제목에 「all history」(pr-2 보고의 2026-10 예와 This year 화면의 Q3 2025 Month 1 이 같은 $55k · 기간을 안 탄다) ← an v8   // an v8 — 제품 탭(Products · #products · 판정 1522 ~ 1524 · asung-wms pr-2 0c6c53b · an_products · an_product): 머리 숫자 넷(신제품 매출 몫 · 팔린 신제품 수 = 제품 수 크게 · 가족 수 작게 · 신제품을 산 손님 비율 · 분기 태그 빠짐) · 거르기 줄(카테고리 · 「신제품으로 세는 분기」 1 · 2 · 4) · 출시 분기 코호트 열지도(Pre · Month 1 = 출시 분기 첫 달 · 기본 1 · 2 · 3 · 6 · 12 · All months · Net / GP %) · 브랜드 · 카테고리 순위(비교 대비) · 상위 제품 · 소수 손님에 기대는 제품(rule 키에서 글) · 끊긴 제품 · 출시 분기별 판매 + 태그 점검 · 알림 · 제품 상세(#products/<제품>[/period] · 세트 몫 · 지점 · 상위 손님 → 손님 상세 · Open product card) · 비교 범위 = 손님 탭과 같게(주 · 월 = prev + ly · 회계연도 · 달력 해 = 지난해 같은 날까지를 prev 로 · 그 밖 없음) ← an v7   // an v7 — 판정 1325 · 1337 · asung-wms an-5b(2ccfd65): 위험 목록 머리에 「counted <토론토 시각>」(risk.built_at · 새벽 표) · 상세의 At risk? 카드에도 같은 시각 · 손님 탭 알림(notes) 이름을 사람 말로(summary_behind · risk_not_built · risk_rule_changed 는 창구 글 그대로) ← an v6   // an v6 — 결과 기억(perf-0 #7): 같은 창구 · 같은 인자는 5 분 동안 화면이 기억해 DB 를 다시 부르지 않는다(탭 오가기 · 상세 갔다 오기 · 같은 기간 다시 고르기) · 「Show」 단추 = 기억을 버리고 새로 읽기 · 오류는 기억하지 않음 · 기억은 이 탭(페이지)에만(새로 고침하면 비워짐) · 머리 오른쪽에 「cached · n min ago」 ← an v5   // an v5 — 손님 한 명 상세(#customers/<손님> · 판정 1317 · asung-wms an-4b 1dc56e7 · an_customer): 순위 · 위험 목록의 이름 → 상세(같은 탭 안 · 주소로 공유) · 위 카드(고른 기간 + 비교 줄 · 첫 / 마지막 오더 · 평소 간격 · 위험 표시) · 월 그래프 「All history | Selected period」(#customers/<손님>/period · 3 달 이하 = 날마다 막대 + 같은 날짜 지난해 선 · 넘으면 그 기간의 월 막대) · 많이 사는 브랜드 · 매장 표(본사) · 매장이면 본사로 가는 링크 · 「Open customer card」 ← an v4   // an v4 — 손님 탭(Customers · #customers) · 판정 1314 ~ 1319 · asung-wms an-4a(3bff3ef · an_customers): 손님 수 카드(산 · 새 · 다시 · 끊긴 — 비교 범위는 개요의 비교 줄과 같게: 주 · 월 = 지난주 · 지난달 같은 날까지(1315) · 회계연도 · 달력 해 = 지난해 같은 날까지 · 그 밖은 비교 없음) · 손님 순위(본사 한 줄 + ▸ 로 매장별 · 1314 · (no customer) 한 줄 · 순위 밖 합) · 끊길 위험 목록(오늘 기준 · 회사 전체 · 거르기 안 탐 · 1316 · 1318 · 1319) · 새 손님 수가 크게 나올 수 있다는 안내(옛 시대 손님 잇기 — 판정 거리) · CSV 둘 · 손님 이름 = 손님 카드 링크(상세는 4b 뒤) ← an v3   // an v3 — 판정 1303 · 1305 ~ 1308 앞 · asung-wms an-3(02532bb · an_period): ① 기간 목록 This week · Last week · This month(열 때 기본) · Last month · This / Last fiscal year(9 월 1 일 시작) · Last 12 months · This / Last year · All history · Custom — 주는 일요일 시작 · 「오늘」 = 토론토 날짜 ② 주 · 월 기간은 an_period(날짜 그대로)로 KPI · 나눔 줄 · 지점 · 브랜드 표 · 비교 두 줄(주: 지난주 같은 요일까지 · 364 일 전 같은 주 / 월: 지난달 같은 날까지 · 지난해 같은 날까지 — Last month 는 그 전 달 전체 · 지난해 같은 달) · 알림은 an_period notes ③ 회계연도 · 달력 해는 「vs 지난해 같은 날까지」 한 줄 — 지난해 범위를 an_overview 달 칸(꽉 찬 달) + an_period(끝의 덜 찬 달)로 더한다(an-3 이견 1) ④ 시대 이름을 기간으로(판정 1303 — 범례 · 말풍선 · 출처 표 · CSV · 운임 안내 글) ⑤ 말풍선이 오른쪽 · 아래 끝을 넘으면 커서 반대쪽에(Caleb 캡처 — 오른쪽 막대에서 글이 잘렸다) ⑥ 달이 하나뿐이면 월 막대 그래프를 감춘다(막대 하나 · 날마다 막대가 대신) ← an v2   // an v2 — 판정 1301: 고른 기간이 93 일 이하면 an_daily 로 날마다 막대 + 지난해 같은 날(월 · 일로 맞댐) 선 · 날짜별 CSV · 말풍선 나눔 ← an v1b // an v1b — 고른 기간의 나눔 줄(제품 판매 − 크레딧 = 순매출 + 운임 · 서비스 · 할증 = 세금 전 합계 · 세금은 없음) · 월 말풍선에도 같은 나눔 ← an v1a // an v1a — 고른 기간 카드 줄(Selected period · 이번 달이면 지난해 같은 날까지와) · 연 누계 카드에 「Year to date」 · 막대 폭 상한(한두 달이면 가운데 보통 막대) ← an v1
+const AN_BUILD = "2026-12-07 · an v14";   // an v14(2026-12-07 · 판정 1887 ~ 1913 · asung-wms an-ops-1a-1 20261207143000 · 1a-2 20261207160000 · 1b-1 20261207180000 · 1b-2 20261207190000 · 계약서 an-ops-1a · 1a2 · 1b): Operations 탭(#operations) — 창구 an_ops 한 번 · 항목이 줄 · 날짜가 칸(1912 = B · 묶음 여섯이 한 페이지 위아래 · 왼쪽 이름 · 오른쪽 Period 붙박이 · 최신 날짜가 오른쪽) · 항목 줄 = 첫 칸 값 · ▸ 로 나머지 칸 펼침(I1 · W3 은 펼친 채로) · 기간은 2026-11-01 부터 · 93 일까지(넘으면 끝 날에서 93 일로 · 처음 열 때 기본 지난 7 일 — 기간을 고른 적 없을 때만) · 날짜 칸 숫자(0 · 빈칸 · pending 제외)를 누르면 an_ops_day 창(건 목록 · 링크 = 그 화면 새 탭 · 합계 줄 · CSV) · 근사 날(W3 · 11-20 앞)은 기울임 · notes · 표 CSV · 브랜드 칸 감춤 · 1913 그림 없음 · DB 무변 ← an v13(2026-12-04 · an-usd-4 · asung-wms an-usd-3 a2e58dd · 20261204210000): USD 로 청구된 판매를 따로 — 창구가 주는 usd 블록 · total_cad 를 그린다(화면은 셈하지 않는다 · 환율 = Bank of Canada 그날 값 · 창구가 바꾼다) ① 매출 개요: 나눔 줄 아래 「Sales billed in USD」 카드(US$ 제품 판매 ≈ CAD 환산 + CAD 순매출 = USD 포함 순매출 · 오더 · 운임 등 · GP(원가 권한) · 비교 줄(주 · 월) · 시대별 표(USD 를 어떻게 아나 · CAD 를 어떻게 셌나) · CSV) — USD 줄이 없으면 카드 없음 ② 손님 탭: 순위 아래 「Customers billed in USD」(본사 단위 · US$ · CAD · 오더 · 마지막 오더 · 추정 표시 · CSV) — CAD 순위 · 끊길 위험에는 섞지 않는다(판정 4) ③ 손님 상세: 그 손님의 USD 카드(기간 · 비교) ④ 안내(gaps · notes)의 non_cad 는 이제 건수만 — 금액은 USD 카드로 · Omni 시대(2022 – Oct 2025) USD 는 아는 값 또는 그날 환율로 거꾸로 셈한 「estimated」 ← an v12(2026-11-24 · 판정 1613 = 가 · Caleb 「날짜도 선택할 수 있게」): 기간 목록에 「Custom dates…」 — 날짜 두 칸(dFrom · dTo · 2022-01-01 ~ 오늘) · 93 일까지(an_period 범위 한도 · 넘으면 끝 날에서 93 일로 줄이고 안내 dNote) · kind short = 주 · 월과 같은 길(모든 탭 날짜 그대로 · 비교 = 바로 앞 같은 길이 기간 · 지난해 같은 날) · 「Custom months…」 는 그대로 · 날짜가 비면 지난 7 일 · 거꾸로 고르면 바꿔 셈 · DB 무변 ← an v11 — Website 탭(#website/<갈래>/<스토어> · 판정 1546 · 1568 ~ 1586 · asung-wms va-4c d297f39 · 계약서 an-web-0): 스토어 asung.ca | aonebeauty.com · 갈래 여섯(Overview — 방문자 · 로그인 · 주문한 계정 · 페이지 · 제품 · 검색 · aone 결제 → 주문 · 날마다 방문자(비교 점선) / Visitors — 거르기 승인 · 주문 · 조회 수 / Pages & products — 묶음 · 페이지 · 브랜드 · 제품(브랜드 고르기) · 장바구니(aone) · 컬렉션 · 본 뒤 14 일 안에 산 / Searches — 검색어 · 볼 만한 검색어 · 검색 → 연 제품 / Where — 로그인한 계정 | 등록 계정 전부 · 주 · 도시 · 지점 / Not ordering — ① 왔지만 안 산 ② 가격만 보는 계정(10 일+ · 승인) ③ 오래 안 온 ④ 한 번도 안 온(전 기간)) · 이름 → 방문 내역 창(180 일 · 브라우저 내역으로 이어 보기) · 👥 → 조회자 창 · 표마다 CSV · 이 탭에서는 지점 · 브랜드 칸을 감춘다(창구가 받지 않는다) ← an v10   // an v10 — Aone web 상세(#channels/aone · 판정 1566 · asung-wms an-ch-4a · an_channel_aone): Channels 의 Aone 카드 · 표 줄 · Aone 손님 칸 머리에서 연다 · 머리 넷(순매출 · 오더와 평균 · 구매 손님과 재구매율 · 둘째 오더까지 걸린 날 가운데값) · 달마다 구매 손님(New · 전에 산 손님 쌓음 · 말풍선에 재구매) · 30 / 60 / 90 일 코호트(all history · 거르기 무관) · 오더 크기(크레딧 앞) · 브랜드 · 제품 상위 10 · 배송 주(Core 시대는 손님의 지금 주소 — 알림) ← an v9 — 채널 탭(Channels · #channels · 판정 1560 ~ 1564 · asung-wms an-ch-3a · an_channels): 채널 카드(순매출 · 비중 · 비교 대비 · 오더 · 손님) · 월별 채널 쌓은 막대(말풍선에 채널별) · 채널 표 + 합계(평균 오더 · GP % 는 원가 권한만 · CSV) · Aone 웹 손님(New · Repeat buyers · Repeat rate — 2025-11 부터 · 판정 1561 · 1564) · 알림 · 비교 범위 = 손님 탭과 같게 · 빈 Unknown · Mixed 는 숨김 ← an v8b   // an v8b — v8a 의 1500px 기준은 틀렸다: 화면 전체가 최대 1,320px 라 넓은 화면에서도 반쪽 카드는 ≈ 650px · 카테고리 표가 계속 잘림 → 제품 탭 두 칸 줄(.two.pw)은 폭과 상관없이 늘 위아래로 · 스크롤 추가 없음 ← an v8a   // an v8a — Caleb 캡처: 카테고리 표가 반쪽 카드에서 오른쪽이 잘림 → 제품 탭의 두 칸 줄(.two.pw)은 1500px 아래에서 위아래로 쌓는다(110% 확대) · 몫 칸 줄바꿈 금지 · 코호트 제목에 「all history」(pr-2 보고의 2026-10 예와 This year 화면의 Q3 2025 Month 1 이 같은 $55k · 기간을 안 탄다) ← an v8   // an v8 — 제품 탭(Products · #products · 판정 1522 ~ 1524 · asung-wms pr-2 0c6c53b · an_products · an_product): 머리 숫자 넷(신제품 매출 몫 · 팔린 신제품 수 = 제품 수 크게 · 가족 수 작게 · 신제품을 산 손님 비율 · 분기 태그 빠짐) · 거르기 줄(카테고리 · 「신제품으로 세는 분기」 1 · 2 · 4) · 출시 분기 코호트 열지도(Pre · Month 1 = 출시 분기 첫 달 · 기본 1 · 2 · 3 · 6 · 12 · All months · Net / GP %) · 브랜드 · 카테고리 순위(비교 대비) · 상위 제품 · 소수 손님에 기대는 제품(rule 키에서 글) · 끊긴 제품 · 출시 분기별 판매 + 태그 점검 · 알림 · 제품 상세(#products/<제품>[/period] · 세트 몫 · 지점 · 상위 손님 → 손님 상세 · Open product card) · 비교 범위 = 손님 탭과 같게(주 · 월 = prev + ly · 회계연도 · 달력 해 = 지난해 같은 날까지를 prev 로 · 그 밖 없음) ← an v7   // an v7 — 판정 1325 · 1337 · asung-wms an-5b(2ccfd65): 위험 목록 머리에 「counted <토론토 시각>」(risk.built_at · 새벽 표) · 상세의 At risk? 카드에도 같은 시각 · 손님 탭 알림(notes) 이름을 사람 말로(summary_behind · risk_not_built · risk_rule_changed 는 창구 글 그대로) ← an v6   // an v6 — 결과 기억(perf-0 #7): 같은 창구 · 같은 인자는 5 분 동안 화면이 기억해 DB 를 다시 부르지 않는다(탭 오가기 · 상세 갔다 오기 · 같은 기간 다시 고르기) · 「Show」 단추 = 기억을 버리고 새로 읽기 · 오류는 기억하지 않음 · 기억은 이 탭(페이지)에만(새로 고침하면 비워짐) · 머리 오른쪽에 「cached · n min ago」 ← an v5   // an v5 — 손님 한 명 상세(#customers/<손님> · 판정 1317 · asung-wms an-4b 1dc56e7 · an_customer): 순위 · 위험 목록의 이름 → 상세(같은 탭 안 · 주소로 공유) · 위 카드(고른 기간 + 비교 줄 · 첫 / 마지막 오더 · 평소 간격 · 위험 표시) · 월 그래프 「All history | Selected period」(#customers/<손님>/period · 3 달 이하 = 날마다 막대 + 같은 날짜 지난해 선 · 넘으면 그 기간의 월 막대) · 많이 사는 브랜드 · 매장 표(본사) · 매장이면 본사로 가는 링크 · 「Open customer card」 ← an v4   // an v4 — 손님 탭(Customers · #customers) · 판정 1314 ~ 1319 · asung-wms an-4a(3bff3ef · an_customers): 손님 수 카드(산 · 새 · 다시 · 끊긴 — 비교 범위는 개요의 비교 줄과 같게: 주 · 월 = 지난주 · 지난달 같은 날까지(1315) · 회계연도 · 달력 해 = 지난해 같은 날까지 · 그 밖은 비교 없음) · 손님 순위(본사 한 줄 + ▸ 로 매장별 · 1314 · (no customer) 한 줄 · 순위 밖 합) · 끊길 위험 목록(오늘 기준 · 회사 전체 · 거르기 안 탐 · 1316 · 1318 · 1319) · 새 손님 수가 크게 나올 수 있다는 안내(옛 시대 손님 잇기 — 판정 거리) · CSV 둘 · 손님 이름 = 손님 카드 링크(상세는 4b 뒤) ← an v3   // an v3 — 판정 1303 · 1305 ~ 1308 앞 · asung-wms an-3(02532bb · an_period): ① 기간 목록 This week · Last week · This month(열 때 기본) · Last month · This / Last fiscal year(9 월 1 일 시작) · Last 12 months · This / Last year · All history · Custom — 주는 일요일 시작 · 「오늘」 = 토론토 날짜 ② 주 · 월 기간은 an_period(날짜 그대로)로 KPI · 나눔 줄 · 지점 · 브랜드 표 · 비교 두 줄(주: 지난주 같은 요일까지 · 364 일 전 같은 주 / 월: 지난달 같은 날까지 · 지난해 같은 날까지 — Last month 는 그 전 달 전체 · 지난해 같은 달) · 알림은 an_period notes ③ 회계연도 · 달력 해는 「vs 지난해 같은 날까지」 한 줄 — 지난해 범위를 an_overview 달 칸(꽉 찬 달) + an_period(끝의 덜 찬 달)로 더한다(an-3 이견 1) ④ 시대 이름을 기간으로(판정 1303 — 범례 · 말풍선 · 출처 표 · CSV · 운임 안내 글) ⑤ 말풍선이 오른쪽 · 아래 끝을 넘으면 커서 반대쪽에(Caleb 캡처 — 오른쪽 막대에서 글이 잘렸다) ⑥ 달이 하나뿐이면 월 막대 그래프를 감춘다(막대 하나 · 날마다 막대가 대신) ← an v2   // an v2 — 판정 1301: 고른 기간이 93 일 이하면 an_daily 로 날마다 막대 + 지난해 같은 날(월 · 일로 맞댐) 선 · 날짜별 CSV · 말풍선 나눔 ← an v1b // an v1b — 고른 기간의 나눔 줄(제품 판매 − 크레딧 = 순매출 + 운임 · 서비스 · 할증 = 세금 전 합계 · 세금은 없음) · 월 말풍선에도 같은 나눔 ← an v1a // an v1a — 고른 기간 카드 줄(Selected period · 이번 달이면 지난해 같은 날까지와) · 연 누계 카드에 「Year to date」 · 막대 폭 상한(한두 달이면 가운데 보통 막대) ← an v1
 console.log("analytics.html build:", AN_BUILD);
 
 let sb = null, me = null, WH = [];
@@ -218,7 +248,8 @@ const TABS = {
   customers: { label: "Customers", load: () => routeArgs[0] ? loadCustomer(routeArgs[0], routeArgs[1] === "period") : loadCustomers() },   // an v4 · an-4a · an v5 상세 = #customers/<손님>
   products: { label: "Products", load: () => routeArgs[0] ? loadProduct(routeArgs[0], routeArgs[1] === "period") : loadProducts() },   // an v8 · pr-2 · 상세 = #products/<제품>[/period]
   channels: { label: "Channels", load: () => routeArgs[0] === "aone" ? loadChannelAone() : loadChannels() },   // an v9 · an-ch-3a · 판정 1563 · an v10 상세 = #channels/aone(an-ch-4a · 1566)
-  website: { label: "Website", load: loadWebsite }   // an v11 · va-4c · 판정 1546 · 1568 ~ 1586 · #website/<갈래>/<스토어>
+  website: { label: "Website", load: loadWebsite },   // an v11 · va-4c · 판정 1546 · 1568 ~ 1586 · #website/<갈래>/<스토어>
+  operations: { label: "Operations", load: loadOps }   // an v14 · an-ops · 판정 1887 ~ 1913 · #operations
   // 다음 탭(판정 1288 순서): brands → seasonality → stock-outs — 한 줄씩 더한다
 };
 let tab = "overview", last = null, seq = 0, daily = null;
@@ -1812,6 +1843,198 @@ async function wsOpenViewers(o){
   wsModal("Who viewed " + esc(what), h);
 }
 
+/* ── Operations 탭(an v14 · 판정 1887 ~ 1913 · 창구 an_ops · an_ops_day — asung-wms an-ops-1a-1 · 1a-2 · 1b-1 · 1b-2) ──
+   ⭐ 화면은 셈하지 않는다 — 칸 값 · 기간 값(totals)은 창구 그대로 · 항목 · 칸 · 순서 · 단위는 items[] · cols[] 그대로(1889 — 항목이 늘어도 화면은 그대로)
+   ⭐ 기간: 2026-11-01 부터(1888 · 앞은 창구가 자른다) · 93 일까지(넘으면 끝 날에서 93 일로 줄이고 알림) · 처음 열 때 기간을 고른 적이 없으면 지난 7 일(1912)
+   ⭐ 숫자 = 날짜 칸만 누른다(Period 칸은 목록 없음 — 계약 an-ops-1b) · 0 · null · pending 칸은 안 누른다 · 문 = analytics 열쇠만(1904)
+   unit: count · qty · cad · pct(0 ~ 1) · 목록 칸 unit 에 text · amount(줄의 currency) · time · date · bool 이 더 있다 */
+const OPS_START = "2026-11-01";
+const OPS_OPEN = new Set(["I1", "W3"]);   // 처음부터 펼친 항목(들어온 오더의 스토어별 · 작업 중 단계별 — 판정 1896)
+let od = null, opsWh = null, perTouched = false, opsDefaulted = false, opsClip = [];
+const WDAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const amtCur = (v, cur) => v === null || v === undefined ? "—" : (!cur || cur === "CAD") ? money2(v) : (Number(v) < 0 ? "−" : "") + cur + " " + Math.abs(Number(v)).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const OPS_CODE = new Set(["status", "channel", "type", "method", "reason"]);   // DB 코드 — 첫 글자만 올리고 _ 를 빈칸으로(계약 an-ops-1b)
+const prettyCode = s => { s = String(s).replace(/_/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); };
+function opsVal(v, unit){
+  if(v === null || v === undefined) return "—";
+  if(unit === "pct") return (Number(v) * 100).toFixed(1) + "%";
+  if(unit === "cad") return money(v);
+  return num(v);
+}
+function opsDefaultPeriod(){
+  if(perTouched || opsDefaulted) return;
+  opsDefaulted = true;
+  const t = todayTO();
+  $("period").value = "cdays"; $("dFrom").value = addD(t, -6); $("dTo").value = t;
+  $("dFrom").hidden = false; $("dTo").hidden = false; $("pFrom").hidden = true; $("pTo").hidden = true;
+}
+async function loadOps(){
+  const my = ++seq;
+  per = period();
+  let f = per.f, t = per.t;
+  opsClip = [];
+  if(t < OPS_START){
+    $("box").onclick = null; $("box").onchange = null; $("box").onkeydown = null;
+    $("built").textContent = "";
+    $("box").innerHTML = `<div class="card anmsg"><b>Operations counts from Nov 1, 2026</b>Pick a period on or after Nov 1, 2026 — This week, Last week, This month, Last month or Custom dates.</div>`;
+    return;
+  }
+  if(f < OPS_START){ f = OPS_START; opsClip.push("Counted from Nov 1, 2026 — the IMS has no operations record before that."); }
+  if(Math.round((D(t) - D(f)) / 86400000) + 1 > 93){ f = addD(t, -92); opsClip.push("Shows up to 93 days — cut to the 93 days ending " + fmtD(t) + " " + t.slice(0, 4) + "."); }
+  opsWh = $("branch").value || null;
+  $("load").textContent = "Loading…";
+  const { data, error } = await crpc("an_ops", { p_from: f, p_to: t, p_warehouse: opsWh });
+  if(my !== seq) return;
+  $("load").textContent = "";
+  if(error){ $("box").onclick = null; $("box").innerHTML = `<div class="card anmsg"><b>Could not load</b>${esc(error.message)}</div>`; return; }
+  od = data || {};
+  last = { from: od.from, to: od.to, warehouse: od.warehouse || null };
+  $("built").textContent = "As of " + dayT(od.as_of) + (od.today_partial ? " · today is still moving" : "");
+  renderOps();
+}
+function renderOps(){
+  const days = od.days || [], items = od.items || [], groups = od.groups || [], totals = od.totals || {};
+  const asOf = od.as_of, wh = od.warehouse;
+  const nCols = days.length + 2;
+  let h = `<div class="card ancard"><h3>Operations <span class="sub">${esc(fmtR(od.from, od.to))}${wh ? " · " + esc(wh.branch || wh.name) : " · all branches"}</span><span class="sp"></span>` +
+    `<button class="csvb noprint" data-oall="1">Expand all</button><button class="csvb noprint" data-oall="0">Collapse all</button><button class="csvb" data-csv="ops">CSV</button></h3>`;
+  h += `<div class="opsbar"><span>Click a blue number to see that day's list. Period is the whole range.</span><span class="sp"></span><span>Newest day on the right</span></div>`;
+  h += `<div class="opswrap" id="opsWrap"><table class="opst"><thead><tr><th class="nm"></th>` +
+    days.map(x => { const tdy = od.today_partial && x.d === asOf; return `<th class="${tdy ? "today" : ""}"><span class="dw">${WDAY[D(x.d).getUTCDay()]}${tdy ? " · today" : ""}</span><br>${fmtD(x.d)}</th>`; }).join("") +
+    `<th class="pt">Period</th></tr></thead><tbody>`;
+  const cell = (x, it, c) => {
+    const o = x[it.key] || {}, v = o[c.key], ax = !!o.approx;
+    const cls = "v" + (v === null || v === undefined || Number(v) === 0 ? " z" : "") + (ax ? " ax" : "");
+    const tip = ax ? ` title="Approximate — worked out from timestamps (before Nov 20, 2026)"` : "";
+    const txt = c.pending ? "—" : opsVal(v, c.unit);
+    const can = !c.pending && v !== null && v !== undefined && Number(v) !== 0;
+    return `<td class="${cls}"${tip}>${can ? `<a href="#" class="oc" data-od="${esc(x.d)}" data-oi="${esc(it.key)}" data-oc="${esc(c.key)}">${txt}</a>` : txt}</td>`;
+  };
+  const row = (it, c, first, open) => {
+    const tot = (totals[it.key] || {})[c.key];
+    let nm;
+    if(first){
+      const tg = (it.cols || []).length > 1 ? `<a href="#" class="tg" data-tg="${esc(it.key)}">${open ? "▾" : "▸"}</a>` : `<span class="tg"></span>`;
+      nm = tg + esc(it.label) + (c.label && c.label !== it.label ? ` <span class="dim" style="font-weight:400">· ${esc(c.label)}</span>` : "") +
+        (it.note ? `<span class="ni" title="${esc(it.note)}">ⓘ</span>` : "") +
+        (it.branch_filter === false && wh ? ` <span class="dim" style="font-weight:400">(all branches)</span>` : "");
+    } else nm = esc(c.label) + (c.pending ? ` <span class="dim">(not recorded yet)</span>` : "");
+    return `<tr class="${first ? "itm" : "sub"}"><td class="nm">${nm}</td>${days.map(x => cell(x, it, c)).join("")}<td class="pt">${c.pending ? "—" : opsVal(tot, c.unit)}</td></tr>`;
+  };
+  groups.forEach(g => {
+    const its = items.filter(it => it.group === g.key);
+    if(!its.length) return;
+    h += `<tr class="grp"><td class="nm">${esc(g.label)}</td><td colspan="${nCols - 1}"></td></tr>`;
+    its.forEach(it => {
+      const cols = it.cols || [], open = OPS_OPEN.has(it.key);
+      if(!cols.length) return;
+      h += row(it, cols[0], true, open);
+      if(open) cols.slice(1).forEach(c => { h += row(it, c, false, open); });
+    });
+  });
+  h += `</tbody></table></div>`;
+  const notes = (od.notes || []).map(n => n.note).concat(opsClip);
+  if(notes.length) h += `<ul class="opsnotes">${notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`;
+  h += `</div>`;
+  $("box").innerHTML = h;
+  const w = $("opsWrap"); if(w) w.scrollLeft = w.scrollWidth;   // 최신 날이 Period 옆에 보이게
+  $("box").onchange = null; $("box").onkeydown = null;
+  $("box").onclick = e => {
+    const tg = e.target.closest("[data-tg]");
+    if(tg){ e.preventDefault(); const k = tg.dataset.tg; if(OPS_OPEN.has(k)) OPS_OPEN.delete(k); else OPS_OPEN.add(k); const sl = $("opsWrap") ? $("opsWrap").scrollLeft : 0; renderOps(); if($("opsWrap")) $("opsWrap").scrollLeft = sl; return; }
+    const al = e.target.closest("[data-oall]");
+    if(al){ (od.items || []).forEach(it => { if(al.dataset.oall === "1") OPS_OPEN.add(it.key); else OPS_OPEN.delete(it.key); }); renderOps(); return; }
+    const oc = e.target.closest("a.oc");
+    if(oc){ e.preventDefault(); opsOpenDay(oc.dataset.od, oc.dataset.oi, oc.dataset.oc); return; }
+    const cv = e.target.closest("[data-csv]");
+    if(cv && cv.dataset.csv === "ops") opsCsv();
+  };
+}
+function opsCsv(){
+  const days = od.days || [], totals = od.totals || {}, gl = {};
+  (od.groups || []).forEach(g => gl[g.key] = g.label);
+  const raw = (v, unit) => v === null || v === undefined ? "" : unit === "pct" ? (Number(v) * 100).toFixed(2) : v;
+  const rows = [];
+  (od.items || []).forEach(it => (it.cols || []).forEach(c => {
+    rows.push([gl[it.group] || it.group, it.label, c.label, c.unit === "pct" ? "%" : c.unit].concat(days.map(x => c.pending ? "" : raw((x[it.key] || {})[c.key], c.unit)), [c.pending ? "" : raw((totals[it.key] || {})[c.key], c.unit)]));
+  }));
+  csvDownload("operations", ["Group", "Item", "Column", "Unit"].concat(days.map(x => x.d), ["Period"]), rows);
+}
+/* 건 목록 창(an_ops_day) — 줄의 link = 그 화면 새 탭(분석 화면을 그대로 두게) · 합계 줄 = 응답 값(잘렸어도 맞는 합) */
+function opsModal(title, html){
+  let m = $("opsModal");
+  if(!m){ m = document.createElement("div"); m.id = "opsModal"; m.className = "pomodal"; document.body.appendChild(m);
+    m.onclick = e => {
+      if(e.target === m || e.target.closest("[data-x]")){ opsModalClose(); return; }
+      const cv = e.target.closest("[data-ocsv]"); if(cv && opsDay) opsDayCsv();
+    };
+    document.addEventListener("keydown", e => { if(e.key === "Escape" && $("opsModal") && !$("opsModal").hidden) opsModalClose(); }); }
+  m.hidden = false;
+  m.innerHTML = `<div class="pobox opsbox"><h4>${title}</h4><div class="pbody">${html}</div><div class="pfoot">${opsDay ? `<button class="csvb" data-ocsv="1">CSV</button>` : ""}<span class="sp"></span><button class="pobtn" data-x="1">Close</button></div></div>`;
+}
+function opsModalClose(){ const m = $("opsModal"); if(m){ m.hidden = true; m.innerHTML = ""; } opsDay = null; }
+let opsDay = null;
+async function opsOpenDay(d, item, col){
+  opsDay = null;
+  opsModal("Loading…", `<div class="dim">Loading…</div>`);
+  const { data: r, error } = await crpc("an_ops_day", { p_date: d, p_item: item, p_col: col, p_warehouse: opsWh });
+  if(!$("opsModal") || $("opsModal").hidden) return;
+  if(error){ opsModal("Could not load", `<div class="pwarn">${esc(error.message)}</div>`); return; }
+  opsDay = r;
+  const wh = r.warehouse, cols = r.cols || [], rows = r.rows || [], ms = r.measure || {};
+  const title = esc(r.item_label || item) + (r.col_label && r.col_label !== r.item_label ? " — " + esc(r.col_label) : "") + " · " + esc(dayT(r.date)) + (wh ? " · " + esc(wh.branch || wh.name) : "");
+  let h = `<div class="opschips"><span><b>${num(r.count)}</b> row${Number(r.count) === 1 ? "" : "s"}</span>`;
+  if(ms.kind === "ratio") h += `<span><b>${opsVal(r.value, "pct")}</b> = ${num(r.num_total)} ÷ ${num(r.den_total)}</span>`;
+  else if(ms.kind === "sum") h += `<span>Total <b>${r.unit === "cad" ? money2(r.value) : opsVal(r.value, r.unit)}</b></span>`;
+  if(r.branch_filter === false && wh) h += `<span>Not split by branch — all branches</span>`;
+  if(r.approx) h += `<span>Approximate — worked out from timestamps (before Nov 20, 2026)</span>`;
+  if(r.today_partial) h += `<span>Today — still moving</span>`;
+  h += `</div>`;
+  if(r.truncated) h += `<div class="pwarn" style="margin-bottom:8px">Showing the first ${num(r.limit)} of ${num(r.count)}.</div>`;
+  if(!rows.length){ opsModal(title, h + `<div class="dim">Nothing on this day.</div>`); return; }
+  const isNum = u => ["count", "qty", "cad", "amount"].includes(u);
+  const fmt = (row, c) => {
+    const v = row[c.key];
+    if(v === null || v === undefined || v === "") return "";
+    if(c.unit === "bool") return v ? "Yes" : "";
+    if(c.unit === "time") return esc(toT(v));
+    if(c.unit === "date") return esc(dayT(v));
+    if(c.unit === "cad") return money2(v);
+    if(c.unit === "amount") return amtCur(v, row.currency);
+    if(c.unit === "count" || c.unit === "qty") return num(v);
+    return esc(OPS_CODE.has(c.key) ? prettyCode(v) : v);
+  };
+  const href = l => l && l.screen ? `${l.screen}?${encodeURIComponent(l.param)}=${encodeURIComponent(l.value)}` : "";
+  h += `<table><thead><tr>${cols.map(c => `<th class="${isNum(c.unit) ? "r" : ""}">${esc(c.label)}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(row => `<tr>${cols.map((c, i) => {
+      let t = fmt(row, c);
+      if(i === 0 && row.link && t) t = `<a class="lnk" href="${esc(href(row.link))}" target="_blank" rel="noopener">${t}</a>`;
+      else if(c.key === "customer" && row.customer_id && t && !(i === 0 && row.link)) t = `<a class="lnk" href="customers.html?id=${encodeURIComponent(row.customer_id)}" target="_blank" rel="noopener">${t}</a>`;
+      return `<td class="${isNum(c.unit) ? "r" : ""}">${t}</td>`;
+    }).join("")}</tr>`).join("");
+  const fk = ms.kind === "sum" ? (ms.field || "value") : null;
+  if(fk || ms.kind === "ratio"){
+    h += `<tr class="ft">${cols.map((c, i) => {
+      let t = i === 0 ? "Total" : "";
+      if(fk && c.key === fk) t = c.unit === "cad" ? money2(r.value) : opsVal(r.value, c.unit);
+      if(ms.kind === "ratio" && ms.by === "value"){ if(c.key === ms.num) t = num(r.num_total); if(c.key === ms.den) t = num(r.den_total); }
+      if(ms.kind === "ratio" && ms.by === "rows" && c.key === "in_num") t = `${num(r.num_total)} of ${num(r.den_total)}`;
+      return `<td class="${isNum(c.unit) ? "r" : ""}">${t}</td>`;
+    }).join("")}</tr>`;
+  }
+  h += `</tbody></table>`;
+  opsModal(title, h);
+}
+function opsDayCsv(){
+  const r = opsDay, cols = r.cols || [];
+  const rows = (r.rows || []).map(row => cols.map(c => { const v = row[c.key]; return c.unit === "bool" ? (v ? "Yes" : "") : v; })
+    .concat([row.link ? `${row.link.screen}?${row.link.param}=${row.link.value}` : ""]));
+  const keep = last;
+  last = { from: r.date, to: r.date, warehouse: r.warehouse || null };
+  csvDownload("operations-" + r.item + "-" + r.col, cols.map(c => c.label).concat(["Link"]), rows);
+  last = keep;
+}
+
 function drawTabs(){
   $("tabs").innerHTML = Object.keys(TABS).map(k => `<a href="#${k}" class="${k === tab ? "cur" : ""}">${esc(TABS[k].label)}</a>`).join("");
 }
@@ -1822,7 +2045,8 @@ function route(){
   routeArgs = parts.slice(1).filter(Boolean);
   tab = TABS[want] ? want : "overview";
   const isWeb = tab === "website";   // an v11 — Website 창구는 지점 · 브랜드를 받지 않는다
-  $("branch").hidden = isWeb; $("brand").hidden = isWeb;
+  $("branch").hidden = isWeb; $("brand").hidden = isWeb || tab === "operations";   // an v14 — an_ops 는 브랜드를 받지 않는다
+  if(tab === "operations") opsDefaultPeriod();
   drawTabs();
   runLoad();
 }
@@ -1842,6 +2066,7 @@ imsAuth.start({ changePw: true }, async (client, meData) => {
   $("branch").insertAdjacentHTML("beforeend", WH.map(w => `<option value="${esc(w.id)}">${esc(/Edmonton/i.test(w.name) ? "Edmonton" : "Toronto")}</option>`).join(""));
   $("dFrom").max = todayTO(); $("dTo").max = todayTO();
   $("period").onchange = () => {   // an v12 — Custom months · Custom dates 는 칸을 보이고 Show 를 기다린다
+    perTouched = true;   // an v14 — 사람이 기간을 고르면 Operations 의 「지난 7 일」 기본을 다시 끼우지 않는다
     const v = $("period").value, c = v === "custom", cd = v === "cdays";
     $("pFrom").hidden = !c; $("pTo").hidden = !c; $("dFrom").hidden = !cd; $("dTo").hidden = !cd;
     if(!cd) $("dNote").hidden = true;
