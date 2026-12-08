@@ -145,7 +145,12 @@
   .opst td.v{text-align:right;font-variant-numeric:tabular-nums;min-width:58px;color:var(--ink)}
   .opst td.v.z{color:var(--ims-dim)}
   .opst td.v.ax{font-style:italic;color:var(--muted)}
-  .opst .nm{position:sticky;left:0;z-index:1;text-align:left;min-width:250px;max-width:320px;border-right:1px solid var(--line)}
+  .opst .nm{position:sticky;left:0;z-index:1;text-align:left;min-width:250px;max-width:340px;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--line)}
+  .opst td.nm{cursor:pointer} .opst tr.sel td.nm{box-shadow:inset 3px 0 0 var(--accent)} .opst tr.sel.itm td.nm{color:var(--accent)}
+  .opsrow{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap} .opsrow>.opscard{flex:0 1 auto}
+  .opsside{flex:1 1 360px;min-width:320px;position:sticky;top:8px} .opsside .big{font-size:22px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .opsside .hint{font-size:12px;color:var(--muted);margin-top:6px} .chart .hit{fill:transparent} .chart .hit:hover{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .chart .neg{fill:color-mix(in srgb,var(--bad) 60%,var(--ims-surface))}
   .opst th.nm{z-index:3}
   .opst .pt{position:sticky;right:0;z-index:1;border-left:1px solid var(--line);background:var(--ims-surface-2);font-weight:700;text-align:right;min-width:84px}
   .opst th.pt{z-index:3;color:var(--ink)}
@@ -165,7 +170,7 @@
 
   @media print{
     header,.antop .noprint,.antabs,.csvb,#tip,.pbar,#wsModal,#opsModal,.opsbar .noprint{display:none!important}
-    .opswrap{overflow:visible} .opst .nm,.opst .pt,.opst th{position:static}
+    .opswrap{overflow:visible} .opst .nm,.opst .pt,.opst th{position:static} .opsside{position:static}
     .anwrap{max-width:none;padding:0}
     .ancard,.kpi{break-inside:avoid}
     /* 다크 모드에서 인쇄해도 흰 바탕(판정 1289) */
@@ -240,7 +245,7 @@
    창구(an v11): an_web_overview · an_web_visitors · an_web_visit_log · an_web_pages · an_web_products · an_web_viewers · an_web_searches · an_web_where · an_web_not_ordering · an_web_away — va-4c · 20261123230000 · 인자 · 응답은 계약서 an-web-0(asung-wms 밖 · Claude Code 가 운영 DB 표본으로 만든 것)
    ⚠️ year_by_month 의 null = 「자료 없음」(0 으로 그리지 마라) · Not recorded 줄의 GP % 는 감춘다(대부분 크레딧 · an-1c 이견 8)
    ───────────────────────────────────────────────────────────── */
-const AN_BUILD = "2026-12-07 · an v14a";   // an v14a(2026-12-07 · Caleb 「보여 줬던 B 안 모양으로」 · DB 무변): Operations 표를 화면 폭으로 늘이지 않는다(카드 = 표 폭) · 날짜 머리 보통 글자 · 묶음 줄 작게 · 누르는 숫자는 보통 글자색(마우스를 올리면 파랑 · 밑줄) · 처음엔 모두 접힘 ←  an v14(2026-12-07 · 판정 1887 ~ 1913 · asung-wms an-ops-1a-1 20261207143000 · 1a-2 20261207160000 · 1b-1 20261207180000 · 1b-2 20261207190000 · 계약서 an-ops-1a · 1a2 · 1b): Operations 탭(#operations) — 창구 an_ops 한 번 · 항목이 줄 · 날짜가 칸(1912 = B · 묶음 여섯이 한 페이지 위아래 · 왼쪽 이름 · 오른쪽 Period 붙박이 · 최신 날짜가 오른쪽) · 항목 줄 = 첫 칸 값 · ▸ 로 나머지 칸 펼침(I1 · W3 은 펼친 채로) · 기간은 2026-11-01 부터 · 93 일까지(넘으면 끝 날에서 93 일로 · 처음 열 때 기본 지난 7 일 — 기간을 고른 적 없을 때만) · 날짜 칸 숫자(0 · 빈칸 · pending 제외)를 누르면 an_ops_day 창(건 목록 · 링크 = 그 화면 새 탭 · 합계 줄 · CSV) · 근사 날(W3 · 11-20 앞)은 기울임 · notes · 표 CSV · 브랜드 칸 감춤 · 1913 그림 없음 · DB 무변 ← an v13(2026-12-04 · an-usd-4 · asung-wms an-usd-3 a2e58dd · 20261204210000): USD 로 청구된 판매를 따로 — 창구가 주는 usd 블록 · total_cad 를 그린다(화면은 셈하지 않는다 · 환율 = Bank of Canada 그날 값 · 창구가 바꾼다) ① 매출 개요: 나눔 줄 아래 「Sales billed in USD」 카드(US$ 제품 판매 ≈ CAD 환산 + CAD 순매출 = USD 포함 순매출 · 오더 · 운임 등 · GP(원가 권한) · 비교 줄(주 · 월) · 시대별 표(USD 를 어떻게 아나 · CAD 를 어떻게 셌나) · CSV) — USD 줄이 없으면 카드 없음 ② 손님 탭: 순위 아래 「Customers billed in USD」(본사 단위 · US$ · CAD · 오더 · 마지막 오더 · 추정 표시 · CSV) — CAD 순위 · 끊길 위험에는 섞지 않는다(판정 4) ③ 손님 상세: 그 손님의 USD 카드(기간 · 비교) ④ 안내(gaps · notes)의 non_cad 는 이제 건수만 — 금액은 USD 카드로 · Omni 시대(2022 – Oct 2025) USD 는 아는 값 또는 그날 환율로 거꾸로 셈한 「estimated」 ← an v12(2026-11-24 · 판정 1613 = 가 · Caleb 「날짜도 선택할 수 있게」): 기간 목록에 「Custom dates…」 — 날짜 두 칸(dFrom · dTo · 2022-01-01 ~ 오늘) · 93 일까지(an_period 범위 한도 · 넘으면 끝 날에서 93 일로 줄이고 안내 dNote) · kind short = 주 · 월과 같은 길(모든 탭 날짜 그대로 · 비교 = 바로 앞 같은 길이 기간 · 지난해 같은 날) · 「Custom months…」 는 그대로 · 날짜가 비면 지난 7 일 · 거꾸로 고르면 바꿔 셈 · DB 무변 ← an v11 — Website 탭(#website/<갈래>/<스토어> · 판정 1546 · 1568 ~ 1586 · asung-wms va-4c d297f39 · 계약서 an-web-0): 스토어 asung.ca | aonebeauty.com · 갈래 여섯(Overview — 방문자 · 로그인 · 주문한 계정 · 페이지 · 제품 · 검색 · aone 결제 → 주문 · 날마다 방문자(비교 점선) / Visitors — 거르기 승인 · 주문 · 조회 수 / Pages & products — 묶음 · 페이지 · 브랜드 · 제품(브랜드 고르기) · 장바구니(aone) · 컬렉션 · 본 뒤 14 일 안에 산 / Searches — 검색어 · 볼 만한 검색어 · 검색 → 연 제품 / Where — 로그인한 계정 | 등록 계정 전부 · 주 · 도시 · 지점 / Not ordering — ① 왔지만 안 산 ② 가격만 보는 계정(10 일+ · 승인) ③ 오래 안 온 ④ 한 번도 안 온(전 기간)) · 이름 → 방문 내역 창(180 일 · 브라우저 내역으로 이어 보기) · 👥 → 조회자 창 · 표마다 CSV · 이 탭에서는 지점 · 브랜드 칸을 감춘다(창구가 받지 않는다) ← an v10   // an v10 — Aone web 상세(#channels/aone · 판정 1566 · asung-wms an-ch-4a · an_channel_aone): Channels 의 Aone 카드 · 표 줄 · Aone 손님 칸 머리에서 연다 · 머리 넷(순매출 · 오더와 평균 · 구매 손님과 재구매율 · 둘째 오더까지 걸린 날 가운데값) · 달마다 구매 손님(New · 전에 산 손님 쌓음 · 말풍선에 재구매) · 30 / 60 / 90 일 코호트(all history · 거르기 무관) · 오더 크기(크레딧 앞) · 브랜드 · 제품 상위 10 · 배송 주(Core 시대는 손님의 지금 주소 — 알림) ← an v9 — 채널 탭(Channels · #channels · 판정 1560 ~ 1564 · asung-wms an-ch-3a · an_channels): 채널 카드(순매출 · 비중 · 비교 대비 · 오더 · 손님) · 월별 채널 쌓은 막대(말풍선에 채널별) · 채널 표 + 합계(평균 오더 · GP % 는 원가 권한만 · CSV) · Aone 웹 손님(New · Repeat buyers · Repeat rate — 2025-11 부터 · 판정 1561 · 1564) · 알림 · 비교 범위 = 손님 탭과 같게 · 빈 Unknown · Mixed 는 숨김 ← an v8b   // an v8b — v8a 의 1500px 기준은 틀렸다: 화면 전체가 최대 1,320px 라 넓은 화면에서도 반쪽 카드는 ≈ 650px · 카테고리 표가 계속 잘림 → 제품 탭 두 칸 줄(.two.pw)은 폭과 상관없이 늘 위아래로 · 스크롤 추가 없음 ← an v8a   // an v8a — Caleb 캡처: 카테고리 표가 반쪽 카드에서 오른쪽이 잘림 → 제품 탭의 두 칸 줄(.two.pw)은 1500px 아래에서 위아래로 쌓는다(110% 확대) · 몫 칸 줄바꿈 금지 · 코호트 제목에 「all history」(pr-2 보고의 2026-10 예와 This year 화면의 Q3 2025 Month 1 이 같은 $55k · 기간을 안 탄다) ← an v8   // an v8 — 제품 탭(Products · #products · 판정 1522 ~ 1524 · asung-wms pr-2 0c6c53b · an_products · an_product): 머리 숫자 넷(신제품 매출 몫 · 팔린 신제품 수 = 제품 수 크게 · 가족 수 작게 · 신제품을 산 손님 비율 · 분기 태그 빠짐) · 거르기 줄(카테고리 · 「신제품으로 세는 분기」 1 · 2 · 4) · 출시 분기 코호트 열지도(Pre · Month 1 = 출시 분기 첫 달 · 기본 1 · 2 · 3 · 6 · 12 · All months · Net / GP %) · 브랜드 · 카테고리 순위(비교 대비) · 상위 제품 · 소수 손님에 기대는 제품(rule 키에서 글) · 끊긴 제품 · 출시 분기별 판매 + 태그 점검 · 알림 · 제품 상세(#products/<제품>[/period] · 세트 몫 · 지점 · 상위 손님 → 손님 상세 · Open product card) · 비교 범위 = 손님 탭과 같게(주 · 월 = prev + ly · 회계연도 · 달력 해 = 지난해 같은 날까지를 prev 로 · 그 밖 없음) ← an v7   // an v7 — 판정 1325 · 1337 · asung-wms an-5b(2ccfd65): 위험 목록 머리에 「counted <토론토 시각>」(risk.built_at · 새벽 표) · 상세의 At risk? 카드에도 같은 시각 · 손님 탭 알림(notes) 이름을 사람 말로(summary_behind · risk_not_built · risk_rule_changed 는 창구 글 그대로) ← an v6   // an v6 — 결과 기억(perf-0 #7): 같은 창구 · 같은 인자는 5 분 동안 화면이 기억해 DB 를 다시 부르지 않는다(탭 오가기 · 상세 갔다 오기 · 같은 기간 다시 고르기) · 「Show」 단추 = 기억을 버리고 새로 읽기 · 오류는 기억하지 않음 · 기억은 이 탭(페이지)에만(새로 고침하면 비워짐) · 머리 오른쪽에 「cached · n min ago」 ← an v5   // an v5 — 손님 한 명 상세(#customers/<손님> · 판정 1317 · asung-wms an-4b 1dc56e7 · an_customer): 순위 · 위험 목록의 이름 → 상세(같은 탭 안 · 주소로 공유) · 위 카드(고른 기간 + 비교 줄 · 첫 / 마지막 오더 · 평소 간격 · 위험 표시) · 월 그래프 「All history | Selected period」(#customers/<손님>/period · 3 달 이하 = 날마다 막대 + 같은 날짜 지난해 선 · 넘으면 그 기간의 월 막대) · 많이 사는 브랜드 · 매장 표(본사) · 매장이면 본사로 가는 링크 · 「Open customer card」 ← an v4   // an v4 — 손님 탭(Customers · #customers) · 판정 1314 ~ 1319 · asung-wms an-4a(3bff3ef · an_customers): 손님 수 카드(산 · 새 · 다시 · 끊긴 — 비교 범위는 개요의 비교 줄과 같게: 주 · 월 = 지난주 · 지난달 같은 날까지(1315) · 회계연도 · 달력 해 = 지난해 같은 날까지 · 그 밖은 비교 없음) · 손님 순위(본사 한 줄 + ▸ 로 매장별 · 1314 · (no customer) 한 줄 · 순위 밖 합) · 끊길 위험 목록(오늘 기준 · 회사 전체 · 거르기 안 탐 · 1316 · 1318 · 1319) · 새 손님 수가 크게 나올 수 있다는 안내(옛 시대 손님 잇기 — 판정 거리) · CSV 둘 · 손님 이름 = 손님 카드 링크(상세는 4b 뒤) ← an v3   // an v3 — 판정 1303 · 1305 ~ 1308 앞 · asung-wms an-3(02532bb · an_period): ① 기간 목록 This week · Last week · This month(열 때 기본) · Last month · This / Last fiscal year(9 월 1 일 시작) · Last 12 months · This / Last year · All history · Custom — 주는 일요일 시작 · 「오늘」 = 토론토 날짜 ② 주 · 월 기간은 an_period(날짜 그대로)로 KPI · 나눔 줄 · 지점 · 브랜드 표 · 비교 두 줄(주: 지난주 같은 요일까지 · 364 일 전 같은 주 / 월: 지난달 같은 날까지 · 지난해 같은 날까지 — Last month 는 그 전 달 전체 · 지난해 같은 달) · 알림은 an_period notes ③ 회계연도 · 달력 해는 「vs 지난해 같은 날까지」 한 줄 — 지난해 범위를 an_overview 달 칸(꽉 찬 달) + an_period(끝의 덜 찬 달)로 더한다(an-3 이견 1) ④ 시대 이름을 기간으로(판정 1303 — 범례 · 말풍선 · 출처 표 · CSV · 운임 안내 글) ⑤ 말풍선이 오른쪽 · 아래 끝을 넘으면 커서 반대쪽에(Caleb 캡처 — 오른쪽 막대에서 글이 잘렸다) ⑥ 달이 하나뿐이면 월 막대 그래프를 감춘다(막대 하나 · 날마다 막대가 대신) ← an v2   // an v2 — 판정 1301: 고른 기간이 93 일 이하면 an_daily 로 날마다 막대 + 지난해 같은 날(월 · 일로 맞댐) 선 · 날짜별 CSV · 말풍선 나눔 ← an v1b // an v1b — 고른 기간의 나눔 줄(제품 판매 − 크레딧 = 순매출 + 운임 · 서비스 · 할증 = 세금 전 합계 · 세금은 없음) · 월 말풍선에도 같은 나눔 ← an v1a // an v1a — 고른 기간 카드 줄(Selected period · 이번 달이면 지난해 같은 날까지와) · 연 누계 카드에 「Year to date」 · 막대 폭 상한(한두 달이면 가운데 보통 막대) ← an v1
+const AN_BUILD = "2026-12-07 · an v14b";   // an v14b(2026-12-07 · Caleb 「오른쪽 빈 곳에 그래프」 = 고른 줄 그래프 · 판정 1913 「그림 없음」 을 바꿈 · DB 무변): 표 오른쪽 카드에 고른 항목 하나 — 막대 = 첫 칸 날마다 · 펼친 항목이면 나머지 칸(같은 단위 · 여섯까지)을 선으로 · 큰 숫자 = Period 합 · 말풍선 · 줄 이름을 누르면 바뀜(처음엔 첫 항목) · 좁으면 표 아래로 · 줄 이름이 길면 말줄임(… · 마우스를 올리면 전부 — 「Shipped as first confirmed %」 가 숫자를 덮던 것) ← an v14a · an v14a(2026-12-07 · Caleb 「보여 줬던 B 안 모양으로」 · DB 무변): Operations 표를 화면 폭으로 늘이지 않는다(카드 = 표 폭) · 날짜 머리 보통 글자 · 묶음 줄 작게 · 누르는 숫자는 보통 글자색(마우스를 올리면 파랑 · 밑줄) · 처음엔 모두 접힘 ←  an v14(2026-12-07 · 판정 1887 ~ 1913 · asung-wms an-ops-1a-1 20261207143000 · 1a-2 20261207160000 · 1b-1 20261207180000 · 1b-2 20261207190000 · 계약서 an-ops-1a · 1a2 · 1b): Operations 탭(#operations) — 창구 an_ops 한 번 · 항목이 줄 · 날짜가 칸(1912 = B · 묶음 여섯이 한 페이지 위아래 · 왼쪽 이름 · 오른쪽 Period 붙박이 · 최신 날짜가 오른쪽) · 항목 줄 = 첫 칸 값 · ▸ 로 나머지 칸 펼침(I1 · W3 은 펼친 채로) · 기간은 2026-11-01 부터 · 93 일까지(넘으면 끝 날에서 93 일로 · 처음 열 때 기본 지난 7 일 — 기간을 고른 적 없을 때만) · 날짜 칸 숫자(0 · 빈칸 · pending 제외)를 누르면 an_ops_day 창(건 목록 · 링크 = 그 화면 새 탭 · 합계 줄 · CSV) · 근사 날(W3 · 11-20 앞)은 기울임 · notes · 표 CSV · 브랜드 칸 감춤 · 1913 그림 없음 · DB 무변 ← an v13(2026-12-04 · an-usd-4 · asung-wms an-usd-3 a2e58dd · 20261204210000): USD 로 청구된 판매를 따로 — 창구가 주는 usd 블록 · total_cad 를 그린다(화면은 셈하지 않는다 · 환율 = Bank of Canada 그날 값 · 창구가 바꾼다) ① 매출 개요: 나눔 줄 아래 「Sales billed in USD」 카드(US$ 제품 판매 ≈ CAD 환산 + CAD 순매출 = USD 포함 순매출 · 오더 · 운임 등 · GP(원가 권한) · 비교 줄(주 · 월) · 시대별 표(USD 를 어떻게 아나 · CAD 를 어떻게 셌나) · CSV) — USD 줄이 없으면 카드 없음 ② 손님 탭: 순위 아래 「Customers billed in USD」(본사 단위 · US$ · CAD · 오더 · 마지막 오더 · 추정 표시 · CSV) — CAD 순위 · 끊길 위험에는 섞지 않는다(판정 4) ③ 손님 상세: 그 손님의 USD 카드(기간 · 비교) ④ 안내(gaps · notes)의 non_cad 는 이제 건수만 — 금액은 USD 카드로 · Omni 시대(2022 – Oct 2025) USD 는 아는 값 또는 그날 환율로 거꾸로 셈한 「estimated」 ← an v12(2026-11-24 · 판정 1613 = 가 · Caleb 「날짜도 선택할 수 있게」): 기간 목록에 「Custom dates…」 — 날짜 두 칸(dFrom · dTo · 2022-01-01 ~ 오늘) · 93 일까지(an_period 범위 한도 · 넘으면 끝 날에서 93 일로 줄이고 안내 dNote) · kind short = 주 · 월과 같은 길(모든 탭 날짜 그대로 · 비교 = 바로 앞 같은 길이 기간 · 지난해 같은 날) · 「Custom months…」 는 그대로 · 날짜가 비면 지난 7 일 · 거꾸로 고르면 바꿔 셈 · DB 무변 ← an v11 — Website 탭(#website/<갈래>/<스토어> · 판정 1546 · 1568 ~ 1586 · asung-wms va-4c d297f39 · 계약서 an-web-0): 스토어 asung.ca | aonebeauty.com · 갈래 여섯(Overview — 방문자 · 로그인 · 주문한 계정 · 페이지 · 제품 · 검색 · aone 결제 → 주문 · 날마다 방문자(비교 점선) / Visitors — 거르기 승인 · 주문 · 조회 수 / Pages & products — 묶음 · 페이지 · 브랜드 · 제품(브랜드 고르기) · 장바구니(aone) · 컬렉션 · 본 뒤 14 일 안에 산 / Searches — 검색어 · 볼 만한 검색어 · 검색 → 연 제품 / Where — 로그인한 계정 | 등록 계정 전부 · 주 · 도시 · 지점 / Not ordering — ① 왔지만 안 산 ② 가격만 보는 계정(10 일+ · 승인) ③ 오래 안 온 ④ 한 번도 안 온(전 기간)) · 이름 → 방문 내역 창(180 일 · 브라우저 내역으로 이어 보기) · 👥 → 조회자 창 · 표마다 CSV · 이 탭에서는 지점 · 브랜드 칸을 감춘다(창구가 받지 않는다) ← an v10   // an v10 — Aone web 상세(#channels/aone · 판정 1566 · asung-wms an-ch-4a · an_channel_aone): Channels 의 Aone 카드 · 표 줄 · Aone 손님 칸 머리에서 연다 · 머리 넷(순매출 · 오더와 평균 · 구매 손님과 재구매율 · 둘째 오더까지 걸린 날 가운데값) · 달마다 구매 손님(New · 전에 산 손님 쌓음 · 말풍선에 재구매) · 30 / 60 / 90 일 코호트(all history · 거르기 무관) · 오더 크기(크레딧 앞) · 브랜드 · 제품 상위 10 · 배송 주(Core 시대는 손님의 지금 주소 — 알림) ← an v9 — 채널 탭(Channels · #channels · 판정 1560 ~ 1564 · asung-wms an-ch-3a · an_channels): 채널 카드(순매출 · 비중 · 비교 대비 · 오더 · 손님) · 월별 채널 쌓은 막대(말풍선에 채널별) · 채널 표 + 합계(평균 오더 · GP % 는 원가 권한만 · CSV) · Aone 웹 손님(New · Repeat buyers · Repeat rate — 2025-11 부터 · 판정 1561 · 1564) · 알림 · 비교 범위 = 손님 탭과 같게 · 빈 Unknown · Mixed 는 숨김 ← an v8b   // an v8b — v8a 의 1500px 기준은 틀렸다: 화면 전체가 최대 1,320px 라 넓은 화면에서도 반쪽 카드는 ≈ 650px · 카테고리 표가 계속 잘림 → 제품 탭 두 칸 줄(.two.pw)은 폭과 상관없이 늘 위아래로 · 스크롤 추가 없음 ← an v8a   // an v8a — Caleb 캡처: 카테고리 표가 반쪽 카드에서 오른쪽이 잘림 → 제품 탭의 두 칸 줄(.two.pw)은 1500px 아래에서 위아래로 쌓는다(110% 확대) · 몫 칸 줄바꿈 금지 · 코호트 제목에 「all history」(pr-2 보고의 2026-10 예와 This year 화면의 Q3 2025 Month 1 이 같은 $55k · 기간을 안 탄다) ← an v8   // an v8 — 제품 탭(Products · #products · 판정 1522 ~ 1524 · asung-wms pr-2 0c6c53b · an_products · an_product): 머리 숫자 넷(신제품 매출 몫 · 팔린 신제품 수 = 제품 수 크게 · 가족 수 작게 · 신제품을 산 손님 비율 · 분기 태그 빠짐) · 거르기 줄(카테고리 · 「신제품으로 세는 분기」 1 · 2 · 4) · 출시 분기 코호트 열지도(Pre · Month 1 = 출시 분기 첫 달 · 기본 1 · 2 · 3 · 6 · 12 · All months · Net / GP %) · 브랜드 · 카테고리 순위(비교 대비) · 상위 제품 · 소수 손님에 기대는 제품(rule 키에서 글) · 끊긴 제품 · 출시 분기별 판매 + 태그 점검 · 알림 · 제품 상세(#products/<제품>[/period] · 세트 몫 · 지점 · 상위 손님 → 손님 상세 · Open product card) · 비교 범위 = 손님 탭과 같게(주 · 월 = prev + ly · 회계연도 · 달력 해 = 지난해 같은 날까지를 prev 로 · 그 밖 없음) ← an v7   // an v7 — 판정 1325 · 1337 · asung-wms an-5b(2ccfd65): 위험 목록 머리에 「counted <토론토 시각>」(risk.built_at · 새벽 표) · 상세의 At risk? 카드에도 같은 시각 · 손님 탭 알림(notes) 이름을 사람 말로(summary_behind · risk_not_built · risk_rule_changed 는 창구 글 그대로) ← an v6   // an v6 — 결과 기억(perf-0 #7): 같은 창구 · 같은 인자는 5 분 동안 화면이 기억해 DB 를 다시 부르지 않는다(탭 오가기 · 상세 갔다 오기 · 같은 기간 다시 고르기) · 「Show」 단추 = 기억을 버리고 새로 읽기 · 오류는 기억하지 않음 · 기억은 이 탭(페이지)에만(새로 고침하면 비워짐) · 머리 오른쪽에 「cached · n min ago」 ← an v5   // an v5 — 손님 한 명 상세(#customers/<손님> · 판정 1317 · asung-wms an-4b 1dc56e7 · an_customer): 순위 · 위험 목록의 이름 → 상세(같은 탭 안 · 주소로 공유) · 위 카드(고른 기간 + 비교 줄 · 첫 / 마지막 오더 · 평소 간격 · 위험 표시) · 월 그래프 「All history | Selected period」(#customers/<손님>/period · 3 달 이하 = 날마다 막대 + 같은 날짜 지난해 선 · 넘으면 그 기간의 월 막대) · 많이 사는 브랜드 · 매장 표(본사) · 매장이면 본사로 가는 링크 · 「Open customer card」 ← an v4   // an v4 — 손님 탭(Customers · #customers) · 판정 1314 ~ 1319 · asung-wms an-4a(3bff3ef · an_customers): 손님 수 카드(산 · 새 · 다시 · 끊긴 — 비교 범위는 개요의 비교 줄과 같게: 주 · 월 = 지난주 · 지난달 같은 날까지(1315) · 회계연도 · 달력 해 = 지난해 같은 날까지 · 그 밖은 비교 없음) · 손님 순위(본사 한 줄 + ▸ 로 매장별 · 1314 · (no customer) 한 줄 · 순위 밖 합) · 끊길 위험 목록(오늘 기준 · 회사 전체 · 거르기 안 탐 · 1316 · 1318 · 1319) · 새 손님 수가 크게 나올 수 있다는 안내(옛 시대 손님 잇기 — 판정 거리) · CSV 둘 · 손님 이름 = 손님 카드 링크(상세는 4b 뒤) ← an v3   // an v3 — 판정 1303 · 1305 ~ 1308 앞 · asung-wms an-3(02532bb · an_period): ① 기간 목록 This week · Last week · This month(열 때 기본) · Last month · This / Last fiscal year(9 월 1 일 시작) · Last 12 months · This / Last year · All history · Custom — 주는 일요일 시작 · 「오늘」 = 토론토 날짜 ② 주 · 월 기간은 an_period(날짜 그대로)로 KPI · 나눔 줄 · 지점 · 브랜드 표 · 비교 두 줄(주: 지난주 같은 요일까지 · 364 일 전 같은 주 / 월: 지난달 같은 날까지 · 지난해 같은 날까지 — Last month 는 그 전 달 전체 · 지난해 같은 달) · 알림은 an_period notes ③ 회계연도 · 달력 해는 「vs 지난해 같은 날까지」 한 줄 — 지난해 범위를 an_overview 달 칸(꽉 찬 달) + an_period(끝의 덜 찬 달)로 더한다(an-3 이견 1) ④ 시대 이름을 기간으로(판정 1303 — 범례 · 말풍선 · 출처 표 · CSV · 운임 안내 글) ⑤ 말풍선이 오른쪽 · 아래 끝을 넘으면 커서 반대쪽에(Caleb 캡처 — 오른쪽 막대에서 글이 잘렸다) ⑥ 달이 하나뿐이면 월 막대 그래프를 감춘다(막대 하나 · 날마다 막대가 대신) ← an v2   // an v2 — 판정 1301: 고른 기간이 93 일 이하면 an_daily 로 날마다 막대 + 지난해 같은 날(월 · 일로 맞댐) 선 · 날짜별 CSV · 말풍선 나눔 ← an v1b // an v1b — 고른 기간의 나눔 줄(제품 판매 − 크레딧 = 순매출 + 운임 · 서비스 · 할증 = 세금 전 합계 · 세금은 없음) · 월 말풍선에도 같은 나눔 ← an v1a // an v1a — 고른 기간 카드 줄(Selected period · 이번 달이면 지난해 같은 날까지와) · 연 누계 카드에 「Year to date」 · 막대 폭 상한(한두 달이면 가운데 보통 막대) ← an v1
 console.log("analytics.html build:", AN_BUILD);
 
 let sb = null, me = null, WH = [];
@@ -1851,7 +1856,7 @@ async function wsOpenViewers(o){
    unit: count · qty · cad · pct(0 ~ 1) · 목록 칸 unit 에 text · amount(줄의 currency) · time · date · bool 이 더 있다 */
 const OPS_START = "2026-11-01";
 const OPS_OPEN = new Set();   // an v14a — 모두 접힌 채로 시작(Caleb 12-07 「보여 줬던 B 안처럼」 · 판정 1896 의 I1 · W3 펼침을 바꿈) · ▸ · Expand all 로 펼친다
-let od = null, opsWh = null, perTouched = false, opsDefaulted = false, opsClip = [];
+let od = null, opsWh = null, perTouched = false, opsDefaulted = false, opsClip = [], opsSel = null;   // opsSel — 오른쪽 그래프에 그리는 항목(an v14b · 줄 이름을 누르면 바뀐다)
 const WDAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const amtCur = (v, cur) => v === null || v === undefined ? "—" : (!cur || cur === "CAD") ? money2(v) : (Number(v) < 0 ? "−" : "") + cur + " " + Math.abs(Number(v)).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const OPS_CODE = new Set(["status", "channel", "type", "method", "reason"]);   // DB 코드 — 첫 글자만 올리고 _ 를 빈칸으로(계약 an-ops-1b)
@@ -1896,10 +1901,11 @@ async function loadOps(){
 function renderOps(){
   const days = od.days || [], items = od.items || [], groups = od.groups || [], totals = od.totals || {};
   const asOf = od.as_of, wh = od.warehouse;
+  if(!items.some(x => x.key === opsSel && (x.cols || []).length)) opsSel = (items.find(x => (x.cols || []).length) || {}).key || null;   // 처음 · 항목이 사라졌으면 첫 항목(표의 줄 표시와 그래프가 같게)
   const nCols = days.length + 2;
-  let h = `<div class="card ancard opscard"><h3>Operations <span class="sub">${esc(fmtR(od.from, od.to))}${wh ? " · " + esc(wh.branch || wh.name) : " · all branches"}</span><span class="sp"></span>` +
+  let h = `<div class="opsrow"><div class="card ancard opscard"><h3>Operations <span class="sub">${esc(fmtR(od.from, od.to))}${wh ? " · " + esc(wh.branch || wh.name) : " · all branches"}</span><span class="sp"></span>` +
     `<button class="csvb noprint" data-oall="1">Expand all</button><button class="csvb noprint" data-oall="0">Collapse all</button><button class="csvb" data-csv="ops">CSV</button></h3>`;
-  h += `<div class="opsbar"><span>Click a day's number to see its list. Period is the whole range.</span><span class="sp"></span><span>Newest day on the right</span></div>`;
+  h += `<div class="opsbar"><span>Click a row name to chart it · a day's number to see its list. Period is the whole range.</span><span class="sp"></span><span>Newest day on the right</span></div>`;
   h += `<div class="opswrap" id="opsWrap"><table class="opst"><thead><tr><th class="nm"></th>` +
     days.map(x => { const tdy = od.today_partial && x.d === asOf; return `<th class="${tdy ? "today" : ""}"><span class="dw">${WDAY[D(x.d).getUTCDay()]}${tdy ? " · today" : ""}</span><br>${fmtD(x.d)}</th>`; }).join("") +
     `<th class="pt">Period</th></tr></thead><tbody>`;
@@ -1920,7 +1926,7 @@ function renderOps(){
         (it.note ? `<span class="ni" title="${esc(it.note)}">ⓘ</span>` : "") +
         (it.branch_filter === false && wh ? ` <span class="dim" style="font-weight:400">(all branches)</span>` : "");
     } else nm = esc(c.label) + (c.pending ? ` <span class="dim">(not recorded yet)</span>` : "");
-    return `<tr class="${first ? "itm" : "sub"}"><td class="nm">${nm}</td>${days.map(x => cell(x, it, c)).join("")}<td class="pt">${c.pending ? "—" : opsVal(tot, c.unit)}</td></tr>`;
+    return `<tr class="${first ? "itm" : "sub"}${it.key === opsSel ? " sel" : ""}" data-it="${esc(it.key)}"><td class="nm" title="${esc(first ? it.label + (c.label && c.label !== it.label ? " · " + c.label : "") : c.label)}">${nm}</td>${days.map(x => cell(x, it, c)).join("")}<td class="pt">${c.pending ? "—" : opsVal(tot, c.unit)}</td></tr>`;
   };
   groups.forEach(g => {
     const its = items.filter(it => it.group === g.key);
@@ -1936,13 +1942,16 @@ function renderOps(){
   h += `</tbody></table></div>`;
   const notes = (od.notes || []).map(n => n.note).concat(opsClip);
   if(notes.length) h += `<ul class="opsnotes">${notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`;
-  h += `</div>`;
+  h += `</div><div class="card ancard opsside" id="opsChart"></div></div>`;
   $("box").innerHTML = h;
+  opsChart();
   const w = $("opsWrap"); if(w) w.scrollLeft = w.scrollWidth;   // 최신 날이 Period 옆에 보이게
   $("box").onchange = null; $("box").onkeydown = null;
   $("box").onclick = e => {
     const tg = e.target.closest("[data-tg]");
     if(tg){ e.preventDefault(); const k = tg.dataset.tg; if(OPS_OPEN.has(k)) OPS_OPEN.delete(k); else OPS_OPEN.add(k); const sl = $("opsWrap") ? $("opsWrap").scrollLeft : 0; renderOps(); if($("opsWrap")) $("opsWrap").scrollLeft = sl; return; }
+    const nmc = e.target.closest("td.nm"), trs = nmc ? nmc.closest("tr[data-it]") : null;
+    if(trs && !e.target.closest("a.oc")){ opsSel = trs.dataset.it; const sl = $("opsWrap") ? $("opsWrap").scrollLeft : 0; renderOps(); if($("opsWrap")) $("opsWrap").scrollLeft = sl; return; }
     const al = e.target.closest("[data-oall]");
     if(al){ (od.items || []).forEach(it => { if(al.dataset.oall === "1") OPS_OPEN.add(it.key); else OPS_OPEN.delete(it.key); }); renderOps(); return; }
     const oc = e.target.closest("a.oc");
@@ -1950,6 +1959,53 @@ function renderOps(){
     const cv = e.target.closest("[data-csv]");
     if(cv && cv.dataset.csv === "ops") opsCsv();
   };
+}
+/* 오른쪽 그래프(an v14b · Caleb 12-07 「오른쪽 빈 곳에 그래프」 · 판정 1913 「그림 없음」 을 바꿈) — 고른 항목 하나
+   ⭐ 화면은 셈하지 않는다 — 막대 = 항목 첫 칸의 날마다 값 · 선 = 펼친 항목의 나머지 칸(같은 단위 · pending 제외 · 여섯까지) · 큰 숫자 = totals 그대로
+   ⭐ 항목 이름 · 칸 · 단위는 items[] · cols[] 그대로(1889) — 키를 화면에 박지 않는다 · 처음엔 첫 항목 */
+const OPS_LINE = ["var(--an-ch-b2b)", "var(--an-ch-asung)", "var(--an-ch-aone)", "var(--an-ch-pos)", "var(--warn)", "var(--an-ch-unknown)"];
+function opsChart(){
+  const box = $("opsChart"); if(!box || !od) return;
+  const items = (od.items || []).filter(x => (x.cols || []).length), days = od.days || [];
+  let it = items.find(x => x.key === opsSel) || items[0];
+  if(!it){ box.innerHTML = ""; return; }
+  opsSel = it.key;
+  const cols = (it.cols || []).filter(c => !c.pending), main = cols[0];
+  const head = `<h3>${esc(it.label)}${main && main.label && main.label !== it.label ? ` <span class="sub">${esc(main.label)}</span>` : ""}</h3>`;
+  if(!main){ box.innerHTML = head + `<div class="body dim">Not recorded yet.</div>`; return; }
+  const subs = OPS_OPEN.has(it.key) ? cols.slice(1).filter(c => c.unit === main.unit).slice(0, OPS_LINE.length) : [];
+  const val = (x, c) => { const v = (x[it.key] || {})[c.key]; return v === null || v === undefined ? null : Number(v); };
+  const all = []; days.forEach(x => [main].concat(subs).forEach(c => { const v = val(x, c); if(v !== null) all.push(v); }));
+  const fmtAx = v => main.unit === "pct" ? Math.round(v * 100) + "%" : main.unit === "cad" ? short(v) : num(Math.round(v));
+  const W = 640, H = 300, L = 52, R = 10, T = 12, B = 30, n = days.length;
+  const max = Math.max(main.unit === "pct" ? 0.01 : 1, ...all), min = Math.min(0, ...all), span = max - min || 1;
+  const y = v => T + (H - T - B) * (max - v) / span, y0 = y(0);
+  const step = (W - L - R) / Math.max(1, n), bw = Math.min(44, Math.max(2, step * 0.62));
+  let g = ""; for(let i = 0; i <= 4; i++){ const v = min + span * i / 4, yy = y(v); g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}"/><text x="${L - 6}" y="${(yy + 3).toFixed(1)}" text-anchor="end">${esc(fmtAx(v))}</text>`; }
+  const every = n > 45 ? 7 : n > 16 ? 3 : 1;
+  let bars = "", hits = "", labels = "";
+  const pts = subs.map(() => []);
+  days.forEach((x, i) => {
+    const cx = L + i * step + step / 2, v = val(x, main);
+    if(v !== null && v !== 0){ const a = y(v); bars += `<rect class="bar${v < 0 ? " neg" : ""}${(x[it.key] || {}).approx ? " partial" : ""}" x="${(cx - bw / 2).toFixed(1)}" y="${Math.min(a, y0).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, Math.abs(y0 - a)).toFixed(1)}"/>`; }
+    subs.forEach((c, k) => { const sv = val(x, c); if(sv !== null) pts[k].push(cx.toFixed(1) + "," + y(sv).toFixed(1)); });
+    hits += `<rect class="hit" x="${(L + i * step).toFixed(1)}" y="${T}" width="${step.toFixed(1)}" height="${H - T - B}" data-oi="${i}"/>`;
+    if(i % every === 0 || i === n - 1) labels += `<text x="${cx.toFixed(1)}" y="${H - B + 14}" text-anchor="middle">${MON[+x.d.slice(5, 7) - 1]} ${+x.d.slice(8)}</text>`;
+  });
+  const lines = pts.map((p, k) => p.length > 1 ? `<polyline class="yl" style="stroke:${OPS_LINE[k]}" points="${p.join(" ")}"/>` : p.length === 1 ? `<circle r="3" style="fill:${OPS_LINE[k]}" cx="${p[0].split(",")[0]}" cy="${p[0].split(",")[1]}"/>` : "").join("");
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.label)} by day"><line class="axis" x1="${L}" x2="${W - R}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}"/>${g}${bars}${lines}${labels}${hits}</svg>`;
+  const tot = (od.totals[it.key] || {})[main.key];
+  const legend = subs.length ? `<div class="legend"><span><i class="" style="background:color-mix(in srgb,var(--accent) 70%,var(--ims-surface))"></i>${esc(main.label || it.label)}</span>${subs.map((c, k) => `<span><i style="background:${OPS_LINE[k]};height:3px"></i>${esc(c.label)}</span>`).join("")}</div>` : "";
+  const more = (it.cols || []).length > 1 && !OPS_OPEN.has(it.key) ? `<div class="hint">Open ▸ on this row to add its breakdown as lines.</div>` : "";
+  box.innerHTML = head + `<div class="body chart"><div class="dim" style="font-size:12px">Period · ${esc(fmtR(od.from, od.to))}</div><div class="big">${opsVal(tot, main.unit)}</div>${svg}${legend}${more}<div class="hint">Click another row name in the table to chart it.</div></div>`;
+  const s = box.querySelector("svg");
+  s.onmousemove = e => {
+    const r = e.target.closest("rect[data-oi]"); if(!r){ $("tip").hidden = true; return; }
+    const x = days[+r.dataset.oi]; if(!x) return;
+    $("tip").innerHTML = `<b>${esc(dayT(x.d))}</b><br>${esc(main.label || it.label)}: ${opsVal(val(x, main), main.unit)}` + subs.map(c => `<br>${esc(c.label)}: ${opsVal(val(x, c), c.unit)}`).join("") + ((x[it.key] || {}).approx ? `<br><i>Approximate</i>` : "");
+    tipAt(e);
+  };
+  s.onmouseleave = () => { $("tip").hidden = true; };
 }
 function opsCsv(){
   const days = od.days || [], totals = od.totals || {}, gl = {};
