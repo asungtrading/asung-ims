@@ -238,11 +238,11 @@ At the bottom of a PO and of a charge there is a **Documents** section. Keep the
 
 <a id="purch-charges"></a>
 ## Freight, duty and other charges
-<!-- screen: charges.html · BUILD 2026-11-23 · chg due v1 -->
+<!-- screen: charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 -->
 <!-- who: accounting, office -->
 
 **What it is**
-A charge is a bill from someone other than the supplier — freight, duty, brokerage. One container can hold goods for several POs, so one charge is shared across several POs. The charge's amount before tax goes onto the cost of those goods.
+A charge is a bill from someone other than the supplier — freight, duty, brokerage. One container can hold goods for several POs, so one charge is shared across several POs. The charge's amount before tax goes onto the cost of those goods. A freight bill for a transfer between our warehouses is a charge too — it goes onto the cost of the stock that transfer carried (see **A charge on transfers** below).
 
 **How**
 1. On a PO press **More ▾** › **Add a charge**, or on **Purchasing ▾** › **Charges** press **New charge**.
@@ -251,19 +251,33 @@ A charge is a bill from someone other than the supplier — freight, duty, broke
 4. For a charge in another currency, type the exchange rate (CAD per …).
 5. Press **Confirm** and OK. "The split is then settled and will be laid down on cost. Amounts and allocations can no longer be edited."
 
+**A charge on transfers — needs the transfer key**
+1. Open a charge that has nothing on it yet. Next to **Add a purchase order** there is **Add a transfer** (only with the transfer key). "Nothing is on this charge yet. Press Add a purchase order or Add a transfer first."
+2. Press **Add a transfer**. Type the transfer number exactly as it is (for example TRF-00012) and the amount before tax (blank = 0), then press **Add**.
+3. Add more transfers the same way. Type each transfer's amount in its row — there is no **Spread by amount** on a charge on transfers.
+4. Press **Confirm** and OK. "It is put onto the cost of the stock that arrived. Once it is on stock cost it cannot be reopened — you would enter an offsetting charge instead."
+- The cost goes onto the stock when the receiving warehouse completes the arrival. You can confirm before that — "it is added to the cost of the stock automatically the moment the receiving warehouse completes the arrival."
+- One charge is on purchase orders or on transfers, never both. Once a transfer is on it, **Add a purchase order** is gone; once a PO is on it, **Add a transfer** is gone.
+- The table is called **Transfers**. Each number opens the Transfers screen. **Order value** and **Other charges** show "—". The note can be read but not changed here.
+- There is no **Cancel** or **Restore** — the same rule as on the Transfers screen. "It has no Cancel — delete it while it is a draft, or reopen it." A wrong draft: **More ▾** › **Delete**. A wrong confirmed charge: **Reopen** — "This works only while nothing of it is on stock cost yet and nothing is paid." After that, enter an offsetting charge.
+- Without the transfer key you can see the charge but not change it — "Changing it needs the transfer permission."
+- **Pay**, **Apply deposit…**, **Mark settled outside IMS…** and **Change due date…** work the same as on any charge.
+- On the list, the **Orders** column shows the transfer's TRF number. Searching the list by TRF number does not work yet — search by the charge number or the supplier.
+- The same kind of charge can also be made from the transfer: **More ▾** › **Add freight charge** (see [Transfers between warehouses](03-inventory.md#stock-transfers)).
+
 **Good to know**
 - "Allocated and Not allocated are before tax — only the amount before tax goes onto the cost of the goods; the tax is owed to the biller but comes back as a tax credit."
 - The filter **Not fully allocated** finds charges still to split.
 - A share is fixed when you write it. If a PO changes later, its share does not move by itself.
 - For one CBSA bill choose **Kind** **Duty**. The amounts then read **Duty (before tax)** — the duty — and **GST on import** — the GST exactly as the bill shows it.
 - A CBSA bill with GST only: **Duty (before tax)** 0 and the GST as on the bill. "Duty (before tax) is required — type 0 if the bill has no duty."
-- On a draft, IMS notes in amber what is still to do: "No purchase order is on this charge yet — press Add a purchase order" or "Part of the amount before tax is not split onto a purchase order yet".
-- On a confirmed charge the buttons at the front are **Pay** and **Apply deposit…**. **More ▾** holds **Mark settled outside IMS…** and **Change due date…** (see [Change the due date](#purch-invoice)); under the line are **Reopen** and **Cancel**.
+- On a draft, IMS notes in amber what is still to do: "No order or transfer is on this charge yet — press Add a purchase order or Add a transfer" or "Part of the amount before tax is not split onto a purchase order or transfer yet".
+- On a confirmed charge the buttons at the front are **Pay** and **Apply deposit…**. **More ▾** holds **Mark settled outside IMS…** and **Change due date…** (see [Change the due date](#purch-invoice)); under the line are **Reopen** and **Cancel** (a charge on transfers has **Reopen** only).
 - **Kind** can be changed on a draft charge only — pick it in the detail. Otherwise IMS says "Kind can only be changed on a draft charge — Reopen it, change Kind, then confirm again", "This charge is cancelled — Restore it first, then change Kind", or, once its cost is on stock, "Kind cannot be changed; to correct it, enter an offsetting charge".
 
 **Watch out**
 - **Confirm** stays grey until the shares add up to the charge — "The split has to add up to the total first".
-- Confirm needs at least one purchase order — even a duty bill of 0 must be added to the PO it belongs to.
+- Confirm needs at least one purchase order or transfer — even a duty bill of 0 must be added to the PO it belongs to.
 - **Spread by amount** overwrites every share, "including ones you typed".
 
 <!-- SCREENSHOT: purch-charges-1 · a charge spread over two POs with the Not allocated amount at 0 -->
@@ -518,4 +532,4 @@ Filters: invoices — **Invoices**, **Credits**, **Unpaid only**, **Credit due o
 - On **Reorder Planner**: **↓ CSV** (the order list or all products, for one supplier or all), **↓ Dead Stock CSV** and **↓ Forecast CSV**.
 - SKUs and barcodes open in Excel as text.
 
-<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760 -->
+<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760, 1953 -->

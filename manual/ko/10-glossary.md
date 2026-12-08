@@ -90,7 +90,7 @@
 | Credit due only | 아직 다 쓰지 않은 공급처 크레딧. | [공급처 크레딧](02-purchasing.md#purch-credits) |
 | Draft | 오피스가 PO 를 쓰는 중. | [상태의 뜻](02-purchasing.md#purch-statuses) |
 | Draft · Confirmed (invoices, credits, charges, receipts) | 쓰는 중 · 확정됨. | [상태의 뜻](02-purchasing.md#purch-statuses) |
-| Not fully allocated | PO 에 아직 다 나누지 않은 비용. | [운임 · 관세 · 그 밖의 비용](02-purchasing.md#purch-charges) |
+| Not fully allocated | PO · 트랜스퍼에 아직 다 나누지 않은 비용. | [운임 · 관세 · 그 밖의 비용](02-purchasing.md#purch-charges) |
 | Ordered | 확정됨 — 공급처가 보내기를 기다림. | [상태의 뜻](02-purchasing.md#purch-statuses) |
 | PO | 공급처에 내는 구매 오더. | [PO 시작하기](02-purchasing.md#purch-new-po) |
 | Post now | 이미 세고 bin 에 넣은 것을 지금 재고로 — 나머지는 나중에 센다. | [오피스 입고](02-purchasing.md#purch-receipts) |

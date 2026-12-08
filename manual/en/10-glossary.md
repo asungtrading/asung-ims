@@ -90,7 +90,7 @@ Words are written as the screens show them. Where two screens use different word
 | Credit due only | Supplier credits not used up yet. | [Supplier credits](02-purchasing.md#purch-credits) |
 | Draft | The office is writing the PO. | [What each status means](02-purchasing.md#purch-statuses) |
 | Draft · Confirmed (invoices, credits, charges, receipts) | Being written · confirmed. | [What each status means](02-purchasing.md#purch-statuses) |
-| Not fully allocated | Charges still to split over POs. | [Freight, duty and other charges](02-purchasing.md#purch-charges) |
+| Not fully allocated | Charges still to split over POs or transfers. | [Freight, duty and other charges](02-purchasing.md#purch-charges) |
 | Ordered | Confirmed — waiting for the supplier to send. | [What each status means](02-purchasing.md#purch-statuses) |
 | PO | A purchase order to a supplier. | [Start a PO](02-purchasing.md#purch-new-po) |
 | Post now | Puts what is already counted and in a bin into stock now — the rest is counted later. | [Receipts in the office](02-purchasing.md#purch-receipts) |

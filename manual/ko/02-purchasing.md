@@ -238,11 +238,11 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 
 <a id="purch-charges"></a>
 ## 운임 · 관세 · 그 밖의 비용
-<!-- screen: charges.html · BUILD 2026-11-23 · chg due v1 -->
+<!-- screen: charges.html · BUILD 2026-12-07 · chg tf v1a · dk1 -->
 <!-- who: accounting, office -->
 
 **무엇인가**
-비용(Charge)은 공급처가 아닌 곳의 빌입니다 — 운임 · 관세 · 통관 수수료. 컨테이너 하나에 여러 PO 의 물건이 들어 있으니 비용 하나를 여러 PO 에 나눕니다. 비용의 세금 전 금액이 그 물건의 원가에 얹힙니다.
+비용(Charge)은 공급처가 아닌 곳의 빌입니다 — 운임 · 관세 · 통관 수수료. 컨테이너 하나에 여러 PO 의 물건이 들어 있으니 비용 하나를 여러 PO 에 나눕니다. 비용의 세금 전 금액이 그 물건의 원가에 얹힙니다. 우리 창고 사이 트랜스퍼의 운임 빌도 비용입니다 — 그 트랜스퍼가 옮긴 재고의 원가에 얹힙니다(아래 **트랜스퍼에 붙은 비용**).
 
 **어떻게**
 1. PO 에서 **More ▾** › **Add a charge** 를 누르거나, **Purchasing ▾** › **Charges** 에서 **New charge** 를 누릅니다.
@@ -251,19 +251,33 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 4. 다른 통화의 비용이면 환율(CAD per …)을 적습니다.
 5. **Confirm** 을 누르고 OK 를 누릅니다. "The split is then settled and will be laid down on cost. Amounts and allocations can no longer be edited."(나눔이 정해져 원가에 얹힌다 · 금액과 나눔은 더 고칠 수 없다)
 
+**트랜스퍼에 붙은 비용 — transfer 권한 필요**
+1. 아직 아무것도 붙지 않은 비용을 엽니다. **Add a purchase order** 옆에 **Add a transfer** 가 있습니다(transfer 권한이 있을 때만). "Nothing is on this charge yet. Press Add a purchase order or Add a transfer first."(아직 아무것도 없다 · 먼저 PO 나 트랜스퍼를 넣는다)
+2. **Add a transfer** 를 누릅니다. 트랜스퍼 번호를 그대로(예: TRF-00012) · 세금 전 금액(비우면 0)을 적고 **Add** 를 누릅니다.
+3. 트랜스퍼가 더 있으면 같은 방법으로 넣습니다. 금액은 줄마다 적습니다 — 트랜스퍼 비용에는 **Spread by amount** 가 없습니다.
+4. **Confirm** 을 누르고 OK 를 누릅니다. "It is put onto the cost of the stock that arrived. Once it is on stock cost it cannot be reopened — you would enter an offsetting charge instead."(도착한 재고의 원가에 얹힌다 · 원가에 얹힌 뒤에는 되돌릴 수 없고 상쇄 비용을 넣는다)
+- 원가는 받는 창고가 도착을 끝낼 때 얹힙니다. 그 전에 확정해도 됩니다 — "it is added to the cost of the stock automatically the moment the receiving warehouse completes the arrival."(받는 창고가 도착을 끝내는 순간 저절로 얹힌다)
+- 비용 하나는 PO 에 붙거나 트랜스퍼에 붙습니다 — 둘 다는 안 됩니다. 트랜스퍼가 붙으면 **Add a purchase order** 가 사라지고, PO 가 붙으면 **Add a transfer** 가 사라집니다.
+- 표 이름은 **Transfers** 입니다. 번호를 누르면 Transfers 화면이 열립니다. **Order value** · **Other charges** 는 「—」 입니다. 메모는 여기서 읽기만 합니다.
+- **Cancel** · **Restore** 가 없습니다 — Transfers 화면과 같은 규칙입니다. "It has no Cancel — delete it while it is a draft, or reopen it."(Cancel 없음 · 초안이면 지우고, 아니면 되돌린다) 틀린 초안: **More ▾** › **Delete**. 틀린 확정 비용: **Reopen** — "This works only while nothing of it is on stock cost yet and nothing is paid."(아직 원가에 얹히지 않았고 결제가 없을 때만) 그 뒤에는 상쇄 비용을 넣습니다.
+- transfer 권한이 없으면 볼 수만 있고 고칠 수 없습니다 — "Changing it needs the transfer permission."
+- **Pay** · **Apply deposit…** · **Mark settled outside IMS…** · **Change due date…** 는 다른 비용과 같습니다.
+- 목록의 **Orders** 칸에 트랜스퍼의 TRF 번호가 보입니다. TRF 번호로 목록을 찾는 것은 아직 안 됩니다 — 비용 번호나 공급처로 찾습니다.
+- 같은 비용을 트랜스퍼에서도 만들 수 있습니다: **More ▾** › **Add freight charge**([창고 간 트랜스퍼](03-inventory.md#stock-transfers)).
+
 **알아 둘 것**
 - "Allocated and Not allocated are before tax — only the amount before tax goes onto the cost of the goods; the tax is owed to the biller but comes back as a tax credit."(나눈 몫 · 안 나눈 몫은 세금 전 · 원가에는 세금 전 금액만 · 세금은 세금 공제로 돌아온다)
 - 필터 **Not fully allocated** 로 아직 다 나누지 않은 비용을 찾습니다.
 - 몫은 적은 순간 고정됩니다. PO 가 나중에 바뀌어도 몫은 저절로 움직이지 않습니다.
 - CBSA 청구서 한 장은 **Kind** **Duty** 로 씁니다. 그러면 금액 칸이 **Duty (before tax)**(관세) · **GST on import**(청구서의 GST 그대로)로 바뀝니다.
 - GST 만 있는 CBSA 청구서: **Duty (before tax)** 0 · GST 는 청구서 숫자 그대로. "Duty (before tax) is required — type 0 if the bill has no duty."(관세가 없으면 0 을 적는다)
-- 초안에서는 아직 할 일을 주황 글로 알립니다: "No purchase order is on this charge yet — press Add a purchase order"(아직 PO 가 없다 · Add a purchase order 를 누른다) · "Part of the amount before tax is not split onto a purchase order yet"(세금 전 금액 일부가 아직 PO 에 나뉘지 않았다)
-- 확정된 비용의 앞 단추는 **Pay** · **Apply deposit…** 입니다. **More ▾** 에 **Mark settled outside IMS…** · **Change due date…**([지급 기한 바꾸기](#purch-invoice))가 있고, 선 아래에 **Reopen** · **Cancel** 이 있습니다.
+- 초안에서는 아직 할 일을 주황 글로 알립니다: "No order or transfer is on this charge yet — press Add a purchase order or Add a transfer"(아직 PO 도 트랜스퍼도 없다 · Add a purchase order 나 Add a transfer 를 누른다) · "Part of the amount before tax is not split onto a purchase order or transfer yet"(세금 전 금액 일부가 아직 PO · 트랜스퍼에 나뉘지 않았다)
+- 확정된 비용의 앞 단추는 **Pay** · **Apply deposit…** 입니다. **More ▾** 에 **Mark settled outside IMS…** · **Change due date…**([지급 기한 바꾸기](#purch-invoice))가 있고, 선 아래에 **Reopen** · **Cancel** 이 있습니다(트랜스퍼 비용은 **Reopen** 만).
 - **Kind** 는 초안(draft) 비용에서만 바꿀 수 있습니다 — 상세에서 고릅니다. 아니면 "Kind can only be changed on a draft charge — Reopen it, change Kind, then confirm again"(초안에서만 · Reopen 뒤 바꾸고 다시 확정) · "This charge is cancelled — Restore it first, then change Kind"(취소된 비용 · Restore 먼저) · 원가에 얹힌 뒤에는 "Kind cannot be changed; to correct it, enter an offsetting charge"(상쇄 비용으로 바로잡는다)가 나옵니다.
 
 **조심할 것**
 - 몫의 합이 비용과 맞을 때까지 **Confirm** 이 회색입니다 — "The split has to add up to the total first"(나눔이 합계와 먼저 맞아야 한다)
-- Confirm 하려면 PO 가 하나 이상 있어야 합니다 — 관세 0 청구서도 그 물건의 PO 를 넣습니다.
+- Confirm 하려면 PO 나 트랜스퍼가 하나 이상 있어야 합니다 — 관세 0 청구서도 그 물건의 PO 를 넣습니다.
 - **Spread by amount** 는 모든 몫을 덮어씁니다 — "including ones you typed"(직접 적은 것까지)
 
 <!-- SCREENSHOT: purch-charges-1 · PO 둘에 나눈 비용 · Not allocated 0 -->
@@ -518,4 +532,4 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 - **Reorder Planner** 의 **↓ CSV**(주문 목록 · 전체 제품 — 공급처 하나 또는 전체) · **↓ Dead Stock CSV** · **↓ Forecast CSV**
 - 엑셀에서 SKU 와 바코드는 글자 그대로 열립니다.
 
-<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760 -->
+<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760, 1953 -->
