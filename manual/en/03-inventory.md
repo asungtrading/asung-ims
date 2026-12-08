@@ -188,6 +188,43 @@ The **Family photos** card holds "Photos of the whole family, not of one variant
 - "A SKU already in another family moves out of it into this one — you will be asked to confirm. If that old family is on Shopify, the SKU drops from that Shopify product until this new family is listed."
 - "Two members of one family cannot have the same option values."
 
+<a id="stock-photo-candidates"></a>
+## Photo candidates
+<!-- screen: photo-candidates.html · BUILD 2026-12-07 · pc v2 ; ims-photo.js · ph v2 ; ims-auth.js · BUILD nav v33 -->
+<!-- who: manager, admin -->
+
+**What it is**
+Product photos taken with the photo app do not go onto products by themselves. They wait in **Inventory ▾** › **Photo candidates** until someone decides. "Photos of the same product sit together on one card."
+
+**Who**
+People with the `photo` key decide. The key has to be turned on even for an admin. Without it the menu item does not show.
+
+**What a card shows**
+- The top of the card: the product's SKU (click it to open the product), its name, the main photo it has **Now**, how many photos are on the card, and **Reject all (N)…** when two or more are still waiting.
+- Each photo: the picture, when it was sent and who sent it ("(you)" for your own), and the buttons **Main**, **Extra** and **✕**. Point at a photo to see its size; click it to see it large.
+- **AI** on a photo: "An AI step made this picture — check that the label text and the product look right" before you approve it.
+- **app: main** or **app: extra** on a photo: "What the photo app suggested — you can choose differently".
+
+**How**
+1. Choose a tab: **Waiting for review**, **Copy failed**, **Approved**, **Rejected** or **All**. **Filter by SKU, name or sender** narrows the list.
+2. On a waiting photo press:
+   - **Main** — "it becomes the product's main photo; the old main photo is turned off, not deleted."
+   - **Extra** — "it goes after the other photos; if the product has no photo yet it becomes the main one."
+   - **✕** — rejects the photo.
+3. **Reject all (N)…** rejects every photo of that product that is still waiting. You can type a reason — "the person who sent them can see it".
+4. "An approved photo is checked and put on the product within a minute — and goes to the web store too if the product is listed there."
+
+**Rejected is not deleted**
+- A rejected photo stays on the **Rejected** tab. "A rejected photo can still be approved for 7 days, until its original file is cleared." — press **As main** or **As extra** on it.
+- After 7 days the photo shows "File cleared — can no longer be approved".
+
+**Copy failed**
+**Copy failed** shows why the photo could not be put on the product. Fix it, then press **Try again**.
+
+**Watch out**
+- A product listed on the web store gets the new main photo on the web store too, within minutes. Look at the photo before you press **Main**.
+- A product's own page on **Products** also shows its photos from the app, in **Photos from the app** just above **Photos**, for people with the `photo` key (see [Products](#stock-products)).
+
 <a id="stock-sheet"></a>
 ## Change many products at once (Product Sheet)
 <!-- screen: product-sheet.html · BUILD sheet v2c -->
@@ -398,4 +435,4 @@ The warehouse screens use their own words for the same steps — see [Warehouse 
 - **↓ CSV** on [Stock Availability](#stock-availability) downloads every product that matches the filters.
 - **Product Sheet** works the other way: paste from Excel into the table (see [Product Sheet](#stock-sheet)).
 
-<!-- rulings: 49, 50, 53, 83, 145, 176, 194, 200, 202, 204, 205, 206, 209, 210, 247, 257, 258, 885, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 567, 578, 629, 631, 632, 637, 638, 642, 644, 645, 646, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 735, 759, 762, 763, 899, 908, 1111, 1170, 1171, 1172, 1173, 1177, 1179, 1186, 1187, 1188, 1232, 1514, 1759 -->
+<!-- rulings: 49, 50, 53, 83, 145, 176, 194, 200, 202, 204, 205, 206, 209, 210, 247, 257, 258, 885, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 567, 578, 629, 631, 632, 637, 638, 642, 644, 645, 646, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 735, 759, 762, 763, 899, 908, 1111, 1170, 1171, 1172, 1173, 1177, 1179, 1186, 1187, 1188, 1232, 1514, 1759, 1883, 1945 -->
