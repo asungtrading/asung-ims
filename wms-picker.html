@@ -313,7 +313,7 @@
    클레임 · 이어받기 · 세션 · 스캔 저장 · Back · 리포트는 표에 직접(운영 그대로 · auth_all) — 칸만 uuid(ims_staff.id) · ⭐ 소유권 비교는 전부 me.id(me.name 은 표시용만).
    사라진 것: 옛 wms_ 오더 표 · 줄 표 · sku-bin 표 · 스냅샷 표 · 불일치 표 · Cin7 보류 안내 · Cin7 void 배너 — 대신 「오더가 Working 이 아니다」 배너(판정 21 · so.status) ·
    「Not enough stock」(판정 20) = wms_reports kind stock_short(qty_expected · qty_found) · 사진 = 공통 imsPhotoPrimary(판정 224 · wms-img-1 · 화면이 product_image_primary 를 부른다) · 글자 표(판정 17) · 창고 id · 존은 창구가 준다 · 동선 순서 열쇠 warehouse_id|zone. */
-const WP_BUILD="2026-11-23 · pk v1.7";   // 대화 Claude — pk v1.7(판정 1565): 피킹 리스트 재인쇄에 Shipping notes — SO_PRINT 에 shipping_notes · batchPage 에 넘김 ← pk v1.6: pk v1.6: 판정 887(combo-bc-1) 콤보 박스 바코드 한 번 = 그 콤보 하나(구성품 줄마다 combo_qty × pack_factor · 하나라도 자리가 없으면 거부 · 기록 scanned_combo) ←   // pk v1.5b: Caleb 화면 시험(리스트 뷰 마지막 줄이 아래 단추 칸에 가림): 목록 아래 여유 140px · 스캔 칸 포커스 되돌리기가 화면을 위로 끌어올리지 않게(focus preventScroll) ←   // 「for combo」 꼬리표가 줄 끝까지 늘어나던 것(Caleb 화면 시험) → 글자 폭만 ←   // asm-3c(판정 244 · asm 묶음 6) — 콤보 구성품 줄에 「for combo ○○ · N per combo」(wms_pick_lines 의 combo_sku · combo_qty · asm-2b1) · 픽은 구성품 그대로 · 콤보 줄 자체는 오지 않는다 ← pk v1.4 pick-shelf-2(판정 235 · 묶음 1 ~ 4) — 칸 옆 on shelf(wms_pick_shelf 한 번 · asung-wms pick-shelf-1) · Different bin = 계획 칸 + 바로 밑 체크 · 고르기 → 「Pick from」 · 줄에 결과 · 빈 계획 칸 보고 한 번만 ← wms-img-1(판정 224) — 사진 켜기(공통 imsPhotoPrimary · 그려진 칸만 채움) · tf-2a(판정 83) — 트랜스퍼 갈래 · pick-bin(판정 121 ~ 124) — 줄 저장마다 실제 칸 · Different bin
+const WP_BUILD="2026-12-09 · pk v1.8";   // 대화 Claude — pk v1.8(route-3 · 판정 2014 · asung-wms route-1b 4b91198): 픽 줄 순서 = 동선 순번 — wms_pick_lines 줄의 route_seq(계획 칸 중 가장 앞) 오름차순 · 순번 없는 줄(동선 밖 · 뺀 칸 · 꺼진 칸 · 에드먼턴)은 뒤에 옛 규칙(존 순서 → 칸 이름 → SKU → 토트) · 같은 칸 안은 그대로 SKU → 토트 · 스캔 지도(bcMap)는 이 순서로 토트를 채운다 · 칸 고르기 · 저장 · Different bin 목록 무변 ← 2026-11-23 · pk v1.7 · 대화 Claude — pk v1.7(판정 1565): 피킹 리스트 재인쇄에 Shipping notes — SO_PRINT 에 shipping_notes · batchPage 에 넘김 ← pk v1.6: pk v1.6: 판정 887(combo-bc-1) 콤보 박스 바코드 한 번 = 그 콤보 하나(구성품 줄마다 combo_qty × pack_factor · 하나라도 자리가 없으면 거부 · 기록 scanned_combo) ←   // pk v1.5b: Caleb 화면 시험(리스트 뷰 마지막 줄이 아래 단추 칸에 가림): 목록 아래 여유 140px · 스캔 칸 포커스 되돌리기가 화면을 위로 끌어올리지 않게(focus preventScroll) ←   // 「for combo」 꼬리표가 줄 끝까지 늘어나던 것(Caleb 화면 시험) → 글자 폭만 ←   // asm-3c(판정 244 · asm 묶음 6) — 콤보 구성품 줄에 「for combo ○○ · N per combo」(wms_pick_lines 의 combo_sku · combo_qty · asm-2b1) · 픽은 구성품 그대로 · 콤보 줄 자체는 오지 않는다 ← pk v1.4 pick-shelf-2(판정 235 · 묶음 1 ~ 4) — 칸 옆 on shelf(wms_pick_shelf 한 번 · asung-wms pick-shelf-1) · Different bin = 계획 칸 + 바로 밑 체크 · 고르기 → 「Pick from」 · 줄에 결과 · 빈 계획 칸 보고 한 번만 ← wms-img-1(판정 224) — 사진 켜기(공통 imsPhotoPrimary · 그려진 칸만 채움) · tf-2a(판정 83) — 트랜스퍼 갈래 · pick-bin(판정 121 ~ 124) — 줄 저장마다 실제 칸 · Different bin
 const STATUS_LABEL={ draft:"Draft", confirmed:"Confirmed", at_wms:"Released to WMS", picking:"Working", packed:"Finalized", shipped:"Shipped", fulfilled:"Fulfilled", cancelled:"Cancelled" };   // 판정 17 — 저장 값은 그대로 · 글자만
 const HAS_IMAGES=typeof window.imsPhotoPrimary==="function";   // 판정 224(wms-img-1) — 화면이 product_image_primary 를 부른다(wms_pick_lines 에 사진 칸 없음) · 공통 imsPhotoPrimary · 옛 ims-ui.js 가 캐시돼 있으면 지금처럼 꺼진 채(판정 59 ③ · GitHub Pages 반영 뒤 켜진다)
 let sb=null, me=null, zoneSeq={}, whById={}, staffName={};
@@ -868,6 +868,7 @@ function lineFromRpc(r, t){
     order_sku:r.sku, base_sku:r.base_sku, product_name:r.product_name, is_set:!!r.is_set, pack_factor:Number(r.pack_factor||1),
     image_url:null, image_parent:false,                        // 판정 224 — 줄을 그린 뒤 fillPhotos() 가 채운다(공통 imsPhotoPrimary · 열쇠 = order_sku = 창구 sku(세트 줄은 세트 SKU))
     bin:first.bin||"", zone:first.zone||"",
+    route_seq:(r.route_seq==null)?null:Number(r.route_seq),   // pk v1.8 · route-3 — 줄의 동선 자리(계획 칸 중 가장 앞 · null = 동선 밖 · 에드먼턴)
     bins:pb.map(b=>(b.bin||"?")+(pb.length>1?" ×"+b.qty_base:"")).join(", "),   // 계획 칸 둘 이상이면 수량까지
     barcodes:r.barcodes||[],                                   // [{barcode, factor, sku}] — 낱개(1) + 세트(pack_factor)
     available:(r.available_ea==null)?null:Number(r.available_ea),
@@ -969,8 +970,14 @@ function curBinId(l){ return l.binSel ? l.binSel.bin_id : ((l.planned||[])[0]||{
 async function enterPickView(){
   viewOverride=null; backIdx=null;   // 배치 진입 — 임시 싱글뷰 상태 초기화 (선호 view 는 그대로)
   const wh=curWh;
-  // zone sort by pick path (tote is only a tiebreaker so the route stays optimal) — 열쇠 warehouse_id|zone
+  // pk v1.8 · route-3 — 동선 순번(route_seq) 먼저 · 순번 없는 줄은 뒤에 옛 규칙(zone sort by pick path → bin → sku · tote is only a tiebreaker so the route stays optimal) — 열쇠 warehouse_id|zone
   lines.sort((a,b)=>{
+    const ra=a.route_seq, rb=b.route_seq;
+    if(ra!=null || rb!=null){
+      if(ra==null) return 1;
+      if(rb==null) return -1;
+      if(ra!==rb) return ra-rb;
+    }
     const za=zoneSeq[wh+"|"+a.zone]??9999, zb=zoneSeq[wh+"|"+b.zone]??9999;
     if(za!==zb)return za-zb;
     if(a.bin!==b.bin)return (a.bin||"")<(b.bin||"")?-1:1;
