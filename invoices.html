@@ -59,7 +59,9 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
         <option value="all">Any balance</option>
         <option value="unpaid">Unpaid only</option>
         <option value="due">Credit due only</option>
+        <option value="rnd">Has a rounding line</option>
       </select>
+      <button class="pobtn" id="wrnd" title="Rounding lines by month — for the HST tie-out">Rounding summary…</button>
       <input type="search" id="wq" placeholder="Number · supplier · PO number">
       <button class="pobtn" id="wclear">Clear</button>
     </div>
@@ -105,7 +107,7 @@ html[data-theme="dark"]:is([data-ims-mode="ims"],[data-ims-mode="pos"]){--dk-bg-
 
 /* ⚠️ Which build is running. The browser's line numbers have not matched the file more
    than once, so the screen says its own version out loud. */
-const INV_BUILD = "2026-11-26 · inv cred v2a · dk1";   // 대화 Claude — inv cred v2a(Caleb 화면): 크레딧 창 Note 칸에서 정본 절 번호(「(§11-i difference)」 등 괄호 속 §)를 뺀다 — 직원에게 보일 글이 아니다 ← inv cred v2(판정 1677 · 1679 · asung-wms po-diff-1b 20261126182700): 크레딧 만들기 창이 열리자마자 미리 보기(쓰기 0) · 단추 「Create draft」 · 시작 줄 0 이면 크게 「Nothing to credit — settled at receiving」 / 「Nothing to credit yet」(nothing_to_credit · 줄 수 넷) · 빠진 줄은 흐리게 + 까닭 · CRED_WARN 새 둘 · 입고 정리 글 「accepted billed」 → 「billed」 ← inv diff v1(판정 1671 · 1676 · asung-wms po-diff-1a 20261126173500): 인보이스 줄 Qty diff 옆에 입고 정리 상태(diff_state · diff_receiving) — 정리된 몫(settled · extra_settled)은 회색 「settled at receiving (RCV · 사유)」 · 크레딧이 필요한 몫만 빨강(qty_diff_open) · 크레딧 줄 작은 식에 「− settled」 · 정리된 줄에 Not received 를 단 크레딧 줄은 줄에 안내 + 문서 경고 credit_not_received_on_settled_line ← inv hdr v1a(Caleb 캡처 CN-PO-02063): 목록 Balance 칸 — 인보이스에 묶인 크레딧의 「applied」 를 확정(confirmed)일 때만 · 초안은 「on confirm」 · 취소는 「—」(전에는 상태와 상관없이 applied 라 취소된 크레딧이 247.80 을 뺀 것처럼 보였다) ← inv hdr v1(판정 1666 ~ 1670 · asung-wms po-hdr-1 20261126155625): 확정 공급처 인보이스의 「Edit invoice details…」(More) — 번호 · 문서 날짜 · 기한(비우면 결제조건대로) · 메모 · 사유 → po_invoice_head_set 미리 보기(Check) → 저장(Save) · 단추는 purchasing 쓰기 + QuickBooks(qbo) 쓰기 둘 다일 때만(막는 것은 서버) · p_old = 화면이 보던 값 넷 · 경고 코드는 사람 말 · 지난 고침(po_invoice_head_log) 10 줄 · 입력이 바뀌면 다시 Check ← inv amt v1b(Caleb 화면 1188.16 거부): 센트 검사를 글자 꼴로 — 부동소수 오차 · 넣기 창 · 표 칸 두 곳 ← inv amt v1a(asung-wms po-disc-amt-2 12d993a): 새 경고 둘을 사람 말로 — amount_discount_stays_on_original(확정 · 나뉨) · amount_discount_not_copied_from_po(PO 줄 얹기) · 확정 거부 · Reopen 거부는 DB 글이 사람 말이라 그대로 ← inv amt v1(amt-3 · 판정 1604 · 1608 · asung-wms po-disc-amt-1 6316a28): 할인 줄 = Percent 또는 Fixed amount(넣기 창 Kind · 크레딧 노트는 Percent 만) · 표 Discount 칸 · 설명 글 · Discount 칸 마우스 글에 금액 합 · 저장 경고를 사람 말로 · 셈은 DB ← 2026-11-23 · inv due v2 · dk1:   // 대화 Claude — inv due v2(판정 1569 · 1578 · asung-wms po-due-2 · po_doc_due_set): 확정 인보이스의 More ▾ 에 「Change due date…」(purchasing 쓰기 · 크레딧 노트 아님) — 새 기한 · 이유 필수 · 지난 바꿈 목록(po_doc_due_log) · QuickBooks 에 간 Bill 이면 기한 일감이 쌓인다는 안내(손 Send) · 서버 글 그대로 ← inv am v1: inv am v1(actmenu-1 · 판정 1508 · 1509 · 1513 · asung-ims b284be8 imsActMenu): 상세 단추 정리 — Draft 앞 = Add a line · Add lines from a PO · Confirm / More = Add a discount · Create a credit note · ─ · Cancel · Delete · Confirmed 앞 = Pay(파랑으로 바뀜) · Apply deposit / More = Create a credit note · Mark settled outside IMS · ─ · Reopen · Cancel · Cancelled 앞 = Restore / More = Delete(확정된 적 없을 때) · 보이는 조건 · 흐린 단추(received)는 그대로 · Cancel · Delete 빨강 · 옛 ims-ui.js 는 평평한 단추 ← 2026-11-21 · inv dep v1 · dk1:   // 대화 Claude — inv dep v1(sd-1 · sd-23 · 판정 1493 · 1501 · 1504 · 1505): 상세에 「Apply deposit…」(QuickBooks 열쇠 · confirmed · unpaid > 0) · 통계 Deposits applied · 「Supplier deposits applied」 표 · Void… · 목록 Deposit 칸 · Settled outside 창에 선급금 안내 ← 2026-11-21 · inv out v1 · dk1:   // 대화 Claude — inv out v1(po-outside-1 · 판정 1483 ~ 1485 · asung-wms 7c89a10): Settled outside IMS — 상세에 「Mark settled outside IMS…」(QuickBooks 열쇠 · po_outside_list.can_edit · confirmed · unpaid > 0) · 통계 Settled outside · 기록 표(취소 줄 흐림 · Void…) · 창은 Check(p_commit false) → Save · 목록에 Outside 칸 · QuickBooks 로 아무것도 안 보냄 ← 2026-11-11 · inv tax v4 · dk1:   // 대화 Claude — inv tax v4(판정 1194 · po-tax-once-1 51fa21c · 판정 1193): 세금은 규칙 묶음 소계에 한 번 매긴다 → 줄 Tax 칸을 뺀다(줄 합이 머리 Tax 와 1 센트 갈려 보였다 · 15335) · 머리 Tax 아래에 규칙별 한 줄(money.tax_groups — 규칙 · 세율 · 과세 소계 · 세금) · 줄 표 설명 글을 새 셈으로 · 저장 길 · DB 무변 ←   // 대화 Claude — inv disc v3(qbo-sync-4-7c · 판정 1144 · Caleb 「디스카운트를 받을 수 있는 날짜가 있으면 그것이 도드라져 보이게」): 상세 Due date 옆 할인 칩(Pay by · save · days left · 3 일 이하 주황) · 기한 출처(from the payment term / set by hand · due_date_manual) · 목록 Due 칸 할인 칩 · 확정 경고 due_date_missing · due_date_differs_from_term 사람 말 · Cancel 단추 이름 「Cancel invoice…」(Caleb 이 나가기로 알고 눌러 2223170 이 취소됨) ← inv sup v1 — 판정 950(Caleb 2026-11-01 · sup-buy-1): 공급처 고르기는 Purchasable(is_purchasable) = Yes 만 — 매입 인보이스 목록 Supplier 거르기(거래 중단도 보인다) ← 2026-10-22 · inv printed v2:   // v2 — Caleb 「printed total 을 넣지 않고 confirm 을 누르면 alert 팝업」: 경고를 확정 안내문과 섞지 않고 따로 먼저 띄운다(확인 → 원래 확정 창 · 취소 → 아무 일 없음) ←   // 대화 Claude — Caleb 「새로 고침을 하면 기존의 목록들이 사라지는 현상」: ?id= 로 연 문서를 지운 뒤 새로 고치면 「That document is gone.」 만 남았다 → 목록으로 돌아가면 주소의 ?id 를 지우고(replaceState) · 없는 문서면 안내 + 「‹ All documents」 단추 ← inv printed v1: 대화 Claude — 판정 621 A(Caleb 「색깔을 다르게」): Printed total 이 비면 칸 · Printed 노랑, Diff ≠ 0 이면 빨강, Confirm 때 「그래도 확정?」 문장을 같은 창 맨 위에(막지는 않는다 — 샘플 인보이스 0 · 센트 반올림) ← inv warn v1: 대화 Claude — Caleb 화면 시험(po warn v1 과 함께): 「Add lines from a PO」 미리 보기 · 확정 알림의 경고를 사람 말로(ADDPO_WARN) ← inv due v1: 대화 Claude — 초안 인보이스의 Due date 가 비었으면 「Use <날짜>」 단추(Document date + 결제조건 net_days · 판정 10) — 누르면 그 칸에 넣고 저장 ← inv cn-diff v1: 대화 Claude — 판정 554(po-cn-1 · 동료 「Credit note의 숫자가 혼동을 주는 부분」 · CN-PO-02052 −68): 크레딧 노트의 줄 차이 = 크레딧 뒤 남은 차이(qty_diff_after_credits = credit_billed_qty − received_qty − credited_not_received_qty · Not received 크레딧만 · 이 문서 포함) · 열 이름 「Qty diff after credits」 · 칸에 풀어 쓴 식 · 크레딧용 설명 글 · 인보이스는 그대로(qty_diff) ← inv esc v1: 대화 Claude — 공통 esc(ims-ui.js)가 " ' 를 막게 된 짝: 크레딧 번호 칸(cNumShown)의 textContent 에서 esc 를 뺐다 ← inv disc v2c: 대화 Claude — 미룬 157: Early-pay discount 의 Edit 단추가 작아 못 찾았다 — 박아 둔 크기(style)를 빼 다른 pobtn 과 같게 ← inv disc v2b: 대화 Claude — Caleb 화면: 크레딧 만들기 창 아래 경고가 코드 글자(number_is_provisional · total_amount_missing) — 사람 말로(CRED_WARN · 모르는 코드는 그대로) ← inv disc v2a · 대화 Claude — Caleb 화면: 크레딧 만들기 창 Billed 칸이 전부 「—」 — 서버 반환은 invoice_qty 인데 화면이 invoiced_qty 를 읽었다(옛 결함) ← inv disc v2 · 대화 Claude — ⑥ 할인 화면(po-disc-4a1 · 5a): 인보이스 조기 결제 할인 조건(Early-pay discount · % 또는 금액 · 세금 전/포함 · 기한 · 오늘 기준 금액 · 고치기 창 → PostgREST 네 칸 한 번에 · 잠금 문장 그대로) · 크레딧 줄 Reason(Not received / Price difference · 초안 고르기 → po_invoice_line_update credit_reason · 제안 · 걸침 경고) · 크레딧 원가 변경 표(credit_cost_events) · 확정 결과에 원가 변경 한 줄 · 경고 글귀 ← inv tx v1b · 대화 Claude — 판정 396(po-disc-2): 입고가 있는 확정 인보이스는 Reopen · Cancel 단추를 흐리게 하고 「credit note 로」 한 줄 · 서버가 막는 것은 그대로(미리 말할 뿐) ← inv tx v1a · 대화 Claude — Caleb 「디스카운트 어마운트가 1인것은 맞나?」: 합계 카드 Discount 가 금액이 아니라 곱하는 수(factor · 1 = 할인 없음)를 보였다 — 금액(Goods + Other − Before tax)으로 보이고 곱하는 수는 작은 글자 · 결제 때 받는 할인(텀 디스카운트)은 아래 Payments 표의 Discount 라는 안내 ← inv tx v1 · 대화 Claude — 매입 세금(po-tax-1 51971d0): 머리 Tax rule(초안 드롭다운 · PostgREST tax_rule_id → 짝 트리거 · 비우면 둘 다 null) · 합계 Before tax · Tax · Computed/Payable incl. tax · 줄 Tax rule(빈칸 = 머리 · po_invoice_line_update tax_rule_id / "") · 줄 Tax · 경고 tax_rule_missing · 넓은 목록 incl. tax ← inv thumb v1 · 대화 Claude — 판정 214: 줄 표의 SKU 왼쪽에 대표 사진(imsThumb · thumb-1) ← 「invoice splits the PO」 ⑱-3(대화 Claude) — 판정 88 · 92 · 96 · 97: 확정 = PO 분할 안내 · 결과 split[] · Reopen 뒤 reattached[] · 경고 문장 ← 「Toronto date」(2026-09-23)
+const INV_BUILD = "2026-12-09 · inv rnd v1 · dk1";   // 대화 Claude — inv rnd v1(sup-rnd-1 · asung-wms 20261209220000 · 북키퍼 저스틴 요청 12-09 · 판정 1 ~ 6): 공급사 인보이스 · 크레딧 Rounding — 초안 단추 「Add rounding line…」(있으면 「Edit rounding…」) · 창 = Tax rounding(세금에 더함 · QBO HST ITC) · Amount rounding(세금 밖 · Rounding 계정) ± · 기본값 = Printed − 반올림 전 계산값(한도 안일 때 Tax 칸에) · Reason 필수 · 한도 = inv_config po_rounding_limit · 저장 = po_invoice_rounding_set · 합계 칸에 Rounding · 사유 줄 · 확정: Printed 비었거나 Diff ≠ 0 이면 서버가 거부(판정 4) → 화면이 먼저 말하고 한도 안이면 Rounding 창으로 · 크레딧 창 Printed total 「확정 전에 꼭」 · 목록: Rounding 꼬리표 · 「Has a rounding line」 거르기 · Rounding summary(po_rounding_summary · 월 · 통화 · 종류 — 월말 HST tie-out) ← 2026-11-26 · inv cred v2a · dk1 · 대화 Claude — inv cred v2a(Caleb 화면): 크레딧 창 Note 칸에서 정본 절 번호(「(§11-i difference)」 등 괄호 속 §)를 뺀다 — 직원에게 보일 글이 아니다 ← inv cred v2(판정 1677 · 1679 · asung-wms po-diff-1b 20261126182700): 크레딧 만들기 창이 열리자마자 미리 보기(쓰기 0) · 단추 「Create draft」 · 시작 줄 0 이면 크게 「Nothing to credit — settled at receiving」 / 「Nothing to credit yet」(nothing_to_credit · 줄 수 넷) · 빠진 줄은 흐리게 + 까닭 · CRED_WARN 새 둘 · 입고 정리 글 「accepted billed」 → 「billed」 ← inv diff v1(판정 1671 · 1676 · asung-wms po-diff-1a 20261126173500): 인보이스 줄 Qty diff 옆에 입고 정리 상태(diff_state · diff_receiving) — 정리된 몫(settled · extra_settled)은 회색 「settled at receiving (RCV · 사유)」 · 크레딧이 필요한 몫만 빨강(qty_diff_open) · 크레딧 줄 작은 식에 「− settled」 · 정리된 줄에 Not received 를 단 크레딧 줄은 줄에 안내 + 문서 경고 credit_not_received_on_settled_line ← inv hdr v1a(Caleb 캡처 CN-PO-02063): 목록 Balance 칸 — 인보이스에 묶인 크레딧의 「applied」 를 확정(confirmed)일 때만 · 초안은 「on confirm」 · 취소는 「—」(전에는 상태와 상관없이 applied 라 취소된 크레딧이 247.80 을 뺀 것처럼 보였다) ← inv hdr v1(판정 1666 ~ 1670 · asung-wms po-hdr-1 20261126155625): 확정 공급처 인보이스의 「Edit invoice details…」(More) — 번호 · 문서 날짜 · 기한(비우면 결제조건대로) · 메모 · 사유 → po_invoice_head_set 미리 보기(Check) → 저장(Save) · 단추는 purchasing 쓰기 + QuickBooks(qbo) 쓰기 둘 다일 때만(막는 것은 서버) · p_old = 화면이 보던 값 넷 · 경고 코드는 사람 말 · 지난 고침(po_invoice_head_log) 10 줄 · 입력이 바뀌면 다시 Check ← inv amt v1b(Caleb 화면 1188.16 거부): 센트 검사를 글자 꼴로 — 부동소수 오차 · 넣기 창 · 표 칸 두 곳 ← inv amt v1a(asung-wms po-disc-amt-2 12d993a): 새 경고 둘을 사람 말로 — amount_discount_stays_on_original(확정 · 나뉨) · amount_discount_not_copied_from_po(PO 줄 얹기) · 확정 거부 · Reopen 거부는 DB 글이 사람 말이라 그대로 ← inv amt v1(amt-3 · 판정 1604 · 1608 · asung-wms po-disc-amt-1 6316a28): 할인 줄 = Percent 또는 Fixed amount(넣기 창 Kind · 크레딧 노트는 Percent 만) · 표 Discount 칸 · 설명 글 · Discount 칸 마우스 글에 금액 합 · 저장 경고를 사람 말로 · 셈은 DB ← 2026-11-23 · inv due v2 · dk1:   // 대화 Claude — inv due v2(판정 1569 · 1578 · asung-wms po-due-2 · po_doc_due_set): 확정 인보이스의 More ▾ 에 「Change due date…」(purchasing 쓰기 · 크레딧 노트 아님) — 새 기한 · 이유 필수 · 지난 바꿈 목록(po_doc_due_log) · QuickBooks 에 간 Bill 이면 기한 일감이 쌓인다는 안내(손 Send) · 서버 글 그대로 ← inv am v1: inv am v1(actmenu-1 · 판정 1508 · 1509 · 1513 · asung-ims b284be8 imsActMenu): 상세 단추 정리 — Draft 앞 = Add a line · Add lines from a PO · Confirm / More = Add a discount · Create a credit note · ─ · Cancel · Delete · Confirmed 앞 = Pay(파랑으로 바뀜) · Apply deposit / More = Create a credit note · Mark settled outside IMS · ─ · Reopen · Cancel · Cancelled 앞 = Restore / More = Delete(확정된 적 없을 때) · 보이는 조건 · 흐린 단추(received)는 그대로 · Cancel · Delete 빨강 · 옛 ims-ui.js 는 평평한 단추 ← 2026-11-21 · inv dep v1 · dk1:   // 대화 Claude — inv dep v1(sd-1 · sd-23 · 판정 1493 · 1501 · 1504 · 1505): 상세에 「Apply deposit…」(QuickBooks 열쇠 · confirmed · unpaid > 0) · 통계 Deposits applied · 「Supplier deposits applied」 표 · Void… · 목록 Deposit 칸 · Settled outside 창에 선급금 안내 ← 2026-11-21 · inv out v1 · dk1:   // 대화 Claude — inv out v1(po-outside-1 · 판정 1483 ~ 1485 · asung-wms 7c89a10): Settled outside IMS — 상세에 「Mark settled outside IMS…」(QuickBooks 열쇠 · po_outside_list.can_edit · confirmed · unpaid > 0) · 통계 Settled outside · 기록 표(취소 줄 흐림 · Void…) · 창은 Check(p_commit false) → Save · 목록에 Outside 칸 · QuickBooks 로 아무것도 안 보냄 ← 2026-11-11 · inv tax v4 · dk1:   // 대화 Claude — inv tax v4(판정 1194 · po-tax-once-1 51fa21c · 판정 1193): 세금은 규칙 묶음 소계에 한 번 매긴다 → 줄 Tax 칸을 뺀다(줄 합이 머리 Tax 와 1 센트 갈려 보였다 · 15335) · 머리 Tax 아래에 규칙별 한 줄(money.tax_groups — 규칙 · 세율 · 과세 소계 · 세금) · 줄 표 설명 글을 새 셈으로 · 저장 길 · DB 무변 ←   // 대화 Claude — inv disc v3(qbo-sync-4-7c · 판정 1144 · Caleb 「디스카운트를 받을 수 있는 날짜가 있으면 그것이 도드라져 보이게」): 상세 Due date 옆 할인 칩(Pay by · save · days left · 3 일 이하 주황) · 기한 출처(from the payment term / set by hand · due_date_manual) · 목록 Due 칸 할인 칩 · 확정 경고 due_date_missing · due_date_differs_from_term 사람 말 · Cancel 단추 이름 「Cancel invoice…」(Caleb 이 나가기로 알고 눌러 2223170 이 취소됨) ← inv sup v1 — 판정 950(Caleb 2026-11-01 · sup-buy-1): 공급처 고르기는 Purchasable(is_purchasable) = Yes 만 — 매입 인보이스 목록 Supplier 거르기(거래 중단도 보인다) ← 2026-10-22 · inv printed v2:   // v2 — Caleb 「printed total 을 넣지 않고 confirm 을 누르면 alert 팝업」: 경고를 확정 안내문과 섞지 않고 따로 먼저 띄운다(확인 → 원래 확정 창 · 취소 → 아무 일 없음) ←   // 대화 Claude — Caleb 「새로 고침을 하면 기존의 목록들이 사라지는 현상」: ?id= 로 연 문서를 지운 뒤 새로 고치면 「That document is gone.」 만 남았다 → 목록으로 돌아가면 주소의 ?id 를 지우고(replaceState) · 없는 문서면 안내 + 「‹ All documents」 단추 ← inv printed v1: 대화 Claude — 판정 621 A(Caleb 「색깔을 다르게」): Printed total 이 비면 칸 · Printed 노랑, Diff ≠ 0 이면 빨강, Confirm 때 「그래도 확정?」 문장을 같은 창 맨 위에(막지는 않는다 — 샘플 인보이스 0 · 센트 반올림) ← inv warn v1: 대화 Claude — Caleb 화면 시험(po warn v1 과 함께): 「Add lines from a PO」 미리 보기 · 확정 알림의 경고를 사람 말로(ADDPO_WARN) ← inv due v1: 대화 Claude — 초안 인보이스의 Due date 가 비었으면 「Use <날짜>」 단추(Document date + 결제조건 net_days · 판정 10) — 누르면 그 칸에 넣고 저장 ← inv cn-diff v1: 대화 Claude — 판정 554(po-cn-1 · 동료 「Credit note의 숫자가 혼동을 주는 부분」 · CN-PO-02052 −68): 크레딧 노트의 줄 차이 = 크레딧 뒤 남은 차이(qty_diff_after_credits = credit_billed_qty − received_qty − credited_not_received_qty · Not received 크레딧만 · 이 문서 포함) · 열 이름 「Qty diff after credits」 · 칸에 풀어 쓴 식 · 크레딧용 설명 글 · 인보이스는 그대로(qty_diff) ← inv esc v1: 대화 Claude — 공통 esc(ims-ui.js)가 " ' 를 막게 된 짝: 크레딧 번호 칸(cNumShown)의 textContent 에서 esc 를 뺐다 ← inv disc v2c: 대화 Claude — 미룬 157: Early-pay discount 의 Edit 단추가 작아 못 찾았다 — 박아 둔 크기(style)를 빼 다른 pobtn 과 같게 ← inv disc v2b: 대화 Claude — Caleb 화면: 크레딧 만들기 창 아래 경고가 코드 글자(number_is_provisional · total_amount_missing) — 사람 말로(CRED_WARN · 모르는 코드는 그대로) ← inv disc v2a · 대화 Claude — Caleb 화면: 크레딧 만들기 창 Billed 칸이 전부 「—」 — 서버 반환은 invoice_qty 인데 화면이 invoiced_qty 를 읽었다(옛 결함) ← inv disc v2 · 대화 Claude — ⑥ 할인 화면(po-disc-4a1 · 5a): 인보이스 조기 결제 할인 조건(Early-pay discount · % 또는 금액 · 세금 전/포함 · 기한 · 오늘 기준 금액 · 고치기 창 → PostgREST 네 칸 한 번에 · 잠금 문장 그대로) · 크레딧 줄 Reason(Not received / Price difference · 초안 고르기 → po_invoice_line_update credit_reason · 제안 · 걸침 경고) · 크레딧 원가 변경 표(credit_cost_events) · 확정 결과에 원가 변경 한 줄 · 경고 글귀 ← inv tx v1b · 대화 Claude — 판정 396(po-disc-2): 입고가 있는 확정 인보이스는 Reopen · Cancel 단추를 흐리게 하고 「credit note 로」 한 줄 · 서버가 막는 것은 그대로(미리 말할 뿐) ← inv tx v1a · 대화 Claude — Caleb 「디스카운트 어마운트가 1인것은 맞나?」: 합계 카드 Discount 가 금액이 아니라 곱하는 수(factor · 1 = 할인 없음)를 보였다 — 금액(Goods + Other − Before tax)으로 보이고 곱하는 수는 작은 글자 · 결제 때 받는 할인(텀 디스카운트)은 아래 Payments 표의 Discount 라는 안내 ← inv tx v1 · 대화 Claude — 매입 세금(po-tax-1 51971d0): 머리 Tax rule(초안 드롭다운 · PostgREST tax_rule_id → 짝 트리거 · 비우면 둘 다 null) · 합계 Before tax · Tax · Computed/Payable incl. tax · 줄 Tax rule(빈칸 = 머리 · po_invoice_line_update tax_rule_id / "") · 줄 Tax · 경고 tax_rule_missing · 넓은 목록 incl. tax ← inv thumb v1 · 대화 Claude — 판정 214: 줄 표의 SKU 왼쪽에 대표 사진(imsThumb · thumb-1) ← 「invoice splits the PO」 ⑱-3(대화 Claude) — 판정 88 · 92 · 96 · 97: 확정 = PO 분할 안내 · 결과 split[] · Reopen 뒤 reattached[] · 경고 문장 ← 「Toronto date」(2026-09-23)
 console.log("invoices.html build:", INV_BUILD);
 let TAX_RULES = [];           // inv tx v1 — active purchase tax rules (head · line pickers)
 /* 줄 사진(판정 214 · 화면만 — 인쇄 인보이스에는 넣지 않는다) — 공통 js 가 옛 판으로 캐시돼 있으면 칸 없이 그린다
@@ -171,6 +173,95 @@ function say(where, cls, text){
   if(cls === "err") alert(text);
 }
 
+/* ── inv rnd v1 · sup-rnd-1 — Rounding ─────────────────
+   ⭐ 인보이스당 하나(머리 칸) · tax = 세금 합계에 더함(가장 큰 세금 묶음) · amount = 세금 밖 한 줄(QBO Rounding 계정 · Out of Scope)
+   ⭐ 쓰기는 po_invoice_rounding_set(p_invoice_id, p_tax, p_amount, p_reason) 하나 · 초안만 · |값| ≤ 한도 · 사유 필수 · 둘 다 0 = 지움(DB 가 다시 본다 · 거부 글 그대로)
+   ⭐ 확정은 Printed ≠ 계산값이면 DB 가 거부(판정 4) — 화면은 먼저 말하고 한도 안이면 이 창으로 데려간다 */
+let RND_LIMIT = 0.05;
+async function rndLoadLimit(){
+  try{ const { data, error } = await sb.rpc("po_rounding_limit"); const v = Number(error ? NaN : data); if(v > 0) RND_LIMIT = v; }catch(e){ /* 기본 0.05 */ }
+}
+const rndNum = (v) => { const n = Number(v); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
+function rndOf(h, m){
+  h = h || {}; m = m || {};
+  const tax = rndNum(h.rounding_tax ?? m.rounding_tax), amt = rndNum(h.rounding_amount ?? m.rounding_amount);
+  const before = (m.computed_before_rounding != null) ? rndNum(m.computed_before_rounding) : rndNum(Number(m.computed_total || 0) - tax - amt);
+  return { tax, amt, any: !!(tax || amt), reason: h.rounding_reason ?? m.rounding_reason ?? "", by: h.rounding_by_name ?? h.rounding_by ?? "", at: h.rounding_at ?? "", before };
+}
+const sgn = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + money(Math.abs(v));
+function openRounding(h, m){
+  const r = rndOf(h, m), printed = rndNum(h.total_amount), cur = h.currency_code || "";
+  const gap = rndNum(printed - r.before), fits = printed && gap && Math.abs(gap) <= RND_LIMIT + 1e-9;
+  const t0 = r.any ? r.tax : (fits ? gap : 0), a0 = r.any ? r.amt : 0;
+  const taxNow = rndNum(Number((data_m_tax(m))) - (r.any ? r.tax : 0));
+  const why0 = r.reason || (fits ? `Supplier tax ${money(taxNow + gap)} vs calc ${money(taxNow)}` : "");
+  modalOpen(`
+    <h4>${r.any ? "Edit rounding" : "Add a rounding line"} — ${esc(h.invoice_number || "")}</h4>
+    <div class="pbody">
+      <div class="hint" style="margin:0 0 10px">For a few cents the supplier rounded differently (usually the tax). No product, no quantity, nothing reaches stock cost. Up to ±${money(RND_LIMIT)} ${esc(cur)}.</div>
+      <div class="frow"><label>Printed total</label><span class="mono">${printed ? money(printed) + " " + esc(cur) : '<span class="off">not typed in yet — type the supplier\'s total first</span>'}</span></div>
+      <div class="frow"><label>Ours before rounding</label><span class="mono">${money(r.before)} ${esc(cur)}</span>${printed ? ` <span class="${fits || !gap ? "dim" : "off"}" style="margin-left:8px">difference ${sgn(gap)}${gap && !fits ? " — more than the limit: check the lines" : ""}</span>` : ""}</div>
+      <div class="frow"><label>Tax rounding</label><input id="rTax" type="number" step="0.01" value="${t0 ? t0.toFixed(2) : ""}" placeholder="0.00" style="width:110px"> <span class="dim">added to the tax · QuickBooks HST (ITC)</span></div>
+      <div class="frow"><label>Amount rounding</label><input id="rAmt" type="number" step="0.01" value="${a0 ? a0.toFixed(2) : ""}" placeholder="0.00" style="width:110px"> <span class="dim">not tax · QuickBooks Rounding account</span></div>
+      <div class="frow"><label>Reason</label><input id="rWhy" type="search" autocomplete="off" value="${esc(why0)}" placeholder="e.g. Supplier tax 1,352.24 vs calc 1,352.23" style="flex:1"></div>
+      <div class="hint" id="rAfter" style="margin-top:6px"></div>
+      <div id="rMsg" style="margin-top:8px;font-size:12.5px"></div>
+    </div>
+    <div class="pfoot">${r.any ? '<button class="pobtn bad" id="rDel">Remove rounding</button>' : ""}<span class="sp"></span>
+      <button class="pobtn" onclick="modalClose()">Cancel</button>
+      <button class="pobtn go" id="rGo">Save</button>
+    </div>`);
+  const val = (id) => { const t = document.getElementById(id).value.trim(); return t === "" ? 0 : Number(t); };
+  const after = () => {
+    const t = val("rTax"), a = val("rAmt"), el = document.getElementById("rAfter");
+    if(!Number.isFinite(t) || !Number.isFinite(a)){ el.textContent = ""; return; }
+    const tot = rndNum(r.before + t + a), d = rndNum(printed - tot);
+    el.innerHTML = `Total after rounding <b>${money(tot)}</b> ${esc(cur)} · ${printed ? (d ? `<span class="off">still ${sgn(d)} from printed</span>` : '<span class="on">matches the printed total</span>') : "no printed total yet"}`;
+  };
+  ["rTax", "rAmt"].forEach(id => document.getElementById(id).oninput = after); after();
+  const save = async (t, a, why) => {
+    const { error } = await sb.rpc("po_invoice_rounding_set", { p_invoice_id: h.id, p_tax: t, p_amount: a, p_reason: why });
+    if(error){ say("rMsg", "err", error.message); return false; }
+    modalClose(); reload(); return true;
+  };
+  document.getElementById("rGo").onclick = async () => {
+    const t = val("rTax"), a = val("rAmt"), why = document.getElementById("rWhy").value.trim();
+    if(!Number.isFinite(t) || !Number.isFinite(a)){ say("rMsg", "err", "Amounts must be numbers like 0.01 or -0.02."); return; }
+    if(Math.round(t * 100) !== t * 100 || Math.round(a * 100) !== a * 100){ say("rMsg", "err", "Whole cents only, e.g. 0.01."); return; }
+    if(Math.abs(t) > RND_LIMIT + 1e-9 || Math.abs(a) > RND_LIMIT + 1e-9){ say("rMsg", "err", `Each amount can be at most ±${money(RND_LIMIT)} — a bigger gap means a line or the printed total is wrong.`); return; }
+    if((t || a) && !why){ say("rMsg", "err", "Give the reason — e.g. what the supplier printed and what we calculated."); return; }
+    say("rMsg", "", "Saving…");
+    await save(t, a, (t || a) ? why : null);
+  };
+  const del = document.getElementById("rDel");
+  if(del) del.onclick = async () => { if(!confirm("Remove the rounding from this document?")) return; say("rMsg", "", "Removing…"); await save(0, 0, null); };
+}
+function data_m_tax(m){ return Number((m && m.tax_amount) || 0); }
+async function openRoundingSummary(){
+  const today = torontoToday(), first = today.slice(0, 8) + "01";
+  modalOpen(`
+    <h4>Rounding summary</h4>
+    <div class="pbody">
+      <div class="hint" style="margin:0 0 10px">Rounding lines on confirmed supplier invoices and credit notes, by month — for the month-end HST tie-out. Credit-note tax counts as minus.</div>
+      <div class="frow"><label>From</label><input type="date" id="rsFrom" value="${first}"> <label style="margin-left:12px">To</label><input type="date" id="rsTo" value="${today}"> <button class="pobtn" id="rsGo" style="margin-left:8px">Show</button></div>
+      <div id="rsOut" style="margin-top:10px"></div>
+    </div>
+    <div class="pfoot"><span class="sp"></span><button class="pobtn" onclick="modalClose()">Close</button></div>`);
+  const run = async () => {
+    const out = document.getElementById("rsOut"); out.innerHTML = '<div class="msg">Loading…</div>';
+    const { data, error } = await sb.rpc("po_rounding_summary", { p_from: document.getElementById("rsFrom").value || null, p_to: document.getElementById("rsTo").value || null });
+    if(!document.getElementById("rsOut")) return;
+    if(error){ out.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
+    const rows = Array.isArray(data) ? data : [];   // po_rounding_summary → {month, currency_code, doc_kind, docs, rounding_tax, rounding_amount, tax_signed, doc_numbers}
+    if(!rows.length){ out.innerHTML = '<div class="msg">No rounding lines in this period.</div>'; return; }
+    out.innerHTML = `<table><thead><tr><th>Month</th><th>Currency</th><th>Kind</th><th class="num">Docs</th><th class="num">Tax rounding</th><th class="num" title="Credit-note tax counts as minus — this is what went into the HST (ITC)">Tax for HST</th><th class="num">Amount rounding</th><th>Documents</th></tr></thead><tbody>${rows.map(x => `<tr>
+        <td>${esc(String(x.month || "").slice(0, 7))}</td><td class="mono">${esc(x.currency_code || "")}</td><td>${kindChip(x.doc_kind)}</td><td class="num">${esc(x.docs)}</td>
+        <td class="num">${sgn(rndNum(x.rounding_tax))}</td><td class="num"><b>${sgn(rndNum(x.tax_signed))}</b></td><td class="num">${sgn(rndNum(x.rounding_amount))}</td>
+        <td class="mono" style="font-size:11.5px">${esc(x.doc_numbers || "")}</td></tr>`).join("")}</tbody></table>`;
+  };
+  document.getElementById("rsGo").onclick = run; run();
+}
+
 /* ── Two modes ─────────────────────────────────────── */
 /* inv gone v1 — 목록으로 돌아가면 주소의 ?id= 를 지운다(그대로 두면 새로 고침이 그 문서를 다시 연다 · 지운 문서면 빈 화면) */
 function dropIdParam(){
@@ -201,6 +292,7 @@ function baseQuery(){
   if(dateTo)    qy = qy.lte("invoice_date", dateTo);
   if(balF === "unpaid") qy = qy.gt("unpaid", 0);
   if(balF === "due")    qy = qy.lt("unpaid", 0);
+  if(balF === "rnd")    qy = qy.eq("has_rounding", true);   // inv rnd v1
   // ⚠️ po_numbers is built by the view so one search box also finds a document by its PO
   // ⭐ supplier_ref_number is in here because the supplier will quote their own number, not ours
   if(q) qy = qy.or(`invoice_number.ilike.%${q}%,supplier_name.ilike.%${q}%,po_numbers.ilike.%${q}%,supplier_ref_number.ilike.%${q}%`);
@@ -233,7 +325,8 @@ async function loadWide(){
       return `<tr data-id="${r.id}">
         <td><span class="mono">${esc(r.invoice_number)}</span>${
           r.credit_for_number ? `<div class="dim" style="font-size:11.5px">for ${esc(r.credit_for_number)}</div>` : ""}${
-          r.supplier_ref_number ? `<div class="dim" style="font-size:11.5px">their ref ${esc(r.supplier_ref_number)}</div>` : ""}</td>
+          r.supplier_ref_number ? `<div class="dim" style="font-size:11.5px">their ref ${esc(r.supplier_ref_number)}</div>` : ""}${
+          r.has_rounding ? `<div style="font-size:11.5px"><span class="tag" title="${esc(r.rounding_reason || "")}">rounding ${sgn(rndNum(r.rounding_tax) + rndNum(r.rounding_amount))}</span></div>` : ""}</td>
         <td>${kindChip(r.doc_kind)}</td>
         <td>${dim(r.invoice_date)}</td>
         <td>${dim(r.due_date)}${listEarly(r)}</td>
@@ -259,7 +352,7 @@ async function loadWide(){
       </tr>`;
     }).join("")}</tbody></table>
     <div class="invsub">⚠️ Printed is what the supplier put on the document and stays the source of truth.
-      Computed is ours, from the lines, the discount chain and the tax rule (tax line by line). A non-zero Diff means they disagree — check the lines.
+      Computed is ours, from the lines, the discount chain and the tax rule (tax line by line). A non-zero Diff means they disagree — check the lines; a document cannot be confirmed until Diff is 0 (a cent or two from the supplier's tax rounding goes on a Rounding line).
       On a credit row, Paid / used is how much of it has been spent and Balance is what is left; a credit tied to an invoice
       shows <em>applied</em> because it has already come off that invoice. Outside is what was settled in QuickBooks by hand (Settled outside IMS) — it comes off the Balance but is not a payment here.</div>`;
   box.querySelectorAll("tbody tr").forEach(el => { el.onclick = () => openInv(el.dataset.id); });
@@ -328,6 +421,7 @@ async function loadDetail(id){
   if(ed){
     acts.push('<button class="pobtn" data-act="addline">Add a line</button>');
     acts.push('<button class="pobtn" data-act="addpo">Add lines from a PO</button>');
+    acts.push(`<button class="pobtn" data-act="rounding">${rndOf(h, m).any ? "Edit rounding…" : "Add rounding line…"}</button>`);   // inv rnd v1
     acts.push('<button class="pobtn go" data-act="confirm">Confirm</button>');
     more.push('<button class="pobtn" data-act="adddisc">Add a discount</button>');
   }
@@ -392,6 +486,7 @@ async function loadDetail(id){
       <div class="stat">Other lines<b>${money(m.other_sum)}</b></div>
       <div class="stat">Before tax<b>${money(m.taxable_amount)}</b></div>
       <div class="stat">Tax<b>${m.tax_amount === null || m.tax_amount === undefined ? '<span class="dim">—</span>' : money(m.tax_amount)}</b></div>
+      ${rndOf(h, m).any ? `<div class="stat" title="${esc(rndOf(h, m).reason)}">Rounding<b>${sgn(rndOf(h, m).tax + rndOf(h, m).amt)}</b><div class="dim" style="font-size:11px">${[rndOf(h, m).tax ? "tax " + sgn(rndOf(h, m).tax) : "", rndOf(h, m).amt ? "amount " + sgn(rndOf(h, m).amt) : ""].filter(Boolean).join(" · ")}</div></div>` : ""}
       <div class="stat">Computed incl. tax<b>${money(m.computed_total)}</b></div>
       <div class="stat ${noPrinted ? "warn" : (bad ? "bad" : "")}" title="${noPrinted ? "Not typed in yet — copy the total printed on the supplier's document" : "The total printed on the supplier's document"}">Printed<b>${money(h.total_amount)}</b></div>
       <div class="stat ${bad ? (noPrinted ? "warn" : "bad") : ""}" title="Printed − Computed. Non-zero = they disagree — check the lines">Diff<b>${money(m.diff)}</b></div>
@@ -401,7 +496,7 @@ async function loadDetail(id){
       ${!isCredit && outside && Number((outside.doc || {}).outside_total) ? `<div class="stat" title="Settled in QuickBooks by hand — see Settled outside IMS below. Not a payment in IMS.">Settled outside<b>${money(outside.doc.outside_total)}</b></div>` : ""}
       <div class="stat">${isCredit ? "Remaining" : "Balance"}<b>${
         isCredit ? money(m.remaining) : balCell(m.unpaid)}</b></div>
-    </div>`;
+    </div>${rndOf(h, m).any ? `<div class="invsub" style="margin-top:6px">Rounding: ${esc(rndOf(h, m).reason)}${rndOf(h, m).at ? ` <span class="dim">· ${esc(String(rndOf(h, m).by || ""))} ${imsTs(rndOf(h, m).at)}</span>` : ""}</div>` : ""}`;
 
   /* Lines — each one carries what the purchase order says, so the two can be compared here. */
   const lines = (data.lines || []).map(l => {
@@ -571,9 +666,10 @@ async function loadDetail(id){
     b.onclick = () => {
       const a = b.dataset.act;
       if(a === "wide")    showWide();
-      if(a === "confirm") confirmInv(h.id, true, { noPrinted, diff: Number(m.diff), printed: Number(h.total_amount), computed: Number(m.computed_total), cur: h.currency_code || "" });   // inv printed v1
+      if(a === "confirm") confirmInv(h.id, true, { noPrinted, diff: Number(m.diff), printed: Number(h.total_amount), computed: Number(m.computed_total), cur: h.currency_code || "", h, m });   // inv printed v1 · inv rnd v1
       if(a === "reopen")  confirmInv(h.id, false);
       if(a === "addline") openAddLine(h.id);
+      if(a === "rounding") openRounding(h, m);   // inv rnd v1
       if(a === "adddisc") openAddDiscount(h.id, h.doc_kind === "credit");
       if(a === "addpo")   openAddPo(h.id, h.supplier_id);
       if(a === "credit")  openCreateCredit(h);
@@ -979,11 +1075,15 @@ const INV_WARN = {
 async function confirmInv(id, on, chk){
   /* inv printed v1 · 판정 621 A — 인쇄 합계를 안 넣었거나 줄 합과 다르면 같은 확인 창 맨 위에 먼저 말한다(막지는 않는다) */
   /* inv printed v2 — 경고는 따로 먼저(확정 안내문에 섞으면 눈에 안 띈다 · Caleb) */
-  if(on && chk){
-    let warn = "";
-    if(chk.noPrinted) warn = "⚠ No printed total\n\nThe supplier's total was not typed in, so nothing checks our calculation against their document.\n\nType it in Printed total first — or press OK to confirm without it.";
-    else if(chk.diff !== 0) warn = `⚠ The printed total does not match\n\nPrinted ${money(chk.printed)} · ours ${money(chk.computed)} · difference ${money(chk.diff)} ${chk.cur}.\n\nCheck the lines first — or press OK to confirm anyway.`;
-    if(warn && !confirm(warn)) return;
+  if(on && chk){   // inv rnd v1 — 판정 4: Printed 가 없거나 다르면 DB 가 확정을 거부한다 → 먼저 말하고, 몇 센트면 Rounding 창으로
+    if(chk.noPrinted){ alert("⚠ No printed total\n\nType the total printed on the supplier's document in Printed total first — a document cannot be confirmed without it."); return; }
+    if(chk.diff !== 0){
+      const d = rndNum(chk.diff);
+      if(Math.abs(d) <= RND_LIMIT + 1e-9){
+        if(confirm(`⚠ The printed total differs by ${sgn(d)} ${chk.cur}\n\nPrinted ${money(chk.printed)} · ours ${money(chk.computed)}.\n\nThis is usually the supplier rounding the tax differently. Add a rounding line for it now?`)) openRounding(chk.h, chk.m);
+      } else alert(`⚠ The printed total does not match\n\nPrinted ${money(chk.printed)} · ours ${money(chk.computed)} · difference ${money(d)} ${chk.cur}.\n\nThat is more than rounding (±${money(RND_LIMIT)}) — check the lines, the discounts and the printed total. The document cannot be confirmed until they agree.`);
+      return;
+    }
   }
   const msg = (on
     ? "Confirm this document?\n\nIt is then taken into the books: the amount owed appears and the discount reaches cost. Lines can no longer be edited.\n\n"
@@ -1223,7 +1323,7 @@ function openCreateCredit(h){
       <div class="frow"><label>Number</label>
         <span id="cNumShown" class="mono dim" style="flex:1">assigned when created</span></div>
       <div class="frow"><label>Credit date</label><input type="date" id="cDate"></div>
-      <div class="frow"><label>Printed total</label><input id="cTotal" placeholder="leave blank if not known yet"></div>
+      <div class="frow"><label>Printed total</label><input id="cTotal" placeholder="needed before the credit note can be confirmed"></div>
       <div id="cOut" style="margin-top:12px"></div>
     </div>
     <div class="pfoot">
@@ -1635,6 +1735,7 @@ imsAuth.start({ changePw:true }, async (client, meData) => {
   sb = client; me = meData; isAdmin = (me.role === "admin");
   imsHeader(me);
   document.getElementById("buildTag").textContent = INV_BUILD;
+  rndLoadLimit();   // inv rnd v1
   const tr = await sb.from("ref_tax_rule").select("id,name,rate_pct").eq("direction", "purchase").eq("is_active", true).order("name");
   TAX_RULES = tr.data || [];
 
@@ -1648,6 +1749,7 @@ imsAuth.start({ changePw:true }, async (client, meData) => {
   document.getElementById("wkind").onchange = e => { kindF     = e.target.value; refilter(); };
   document.getElementById("wst").onchange   = e => { stFilter  = e.target.value; refilter(); };
   document.getElementById("wunp").onchange  = e => { balF      = e.target.value; refilter(); };
+  document.getElementById("wrnd").onclick = openRoundingSummary;   // inv rnd v1
   document.getElementById("wfrom").onchange = e => { dateFrom  = e.target.value; refilter(); };
   document.getElementById("wto").onchange   = e => { dateTo    = e.target.value; refilter(); };
   imsQ("#wq", v => { q = v; refilter(); });
