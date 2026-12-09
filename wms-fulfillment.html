@@ -368,7 +368,7 @@
    팔렛 · 박스 · 담긴 것 쓰기 17 은 표에 직접(운영 그대로 · auth_all · 판정 6) — created_by uuid(ims_staff.id) · 아이템 insert 에 pack_task_id(⬜10) · 아이템 표에 sku · 이름 칸이 없어 풀 줄(so_line)에서 표시 ·
    ⭐ 새로: 치수 입력(판정 19) — dim_length · dim_width · dim_height · dim_unit(in|cm) · weight · weight_unit(lb|kg) 을 wms_pallets 에 직접 쓰고 트리거 wms_pallet_dims 가 채운 length_in · width_in · height_in · weight_lb 를 다시 읽어 보인다.
    사라진 것: 옛 wms_ 오더 표 · 줄 표 · 스냅샷 표 · Cin7 보류 · void 재확인 벨트 · 컬럼 없음 폴백 — 대신 「오더가 Working 이 아니다」 배너(판정 21) · 글자 표(판정 17) · 창고 id(me.access.warehouses) · 사진 = 공통 imsPhotoPrimary(판정 224 · wms-img-1 · 풀 카드). */
-const WK_BUILD="2026-11-26 · fu v1.12";   // 대화 Claude — fu v1.12(판정 1673 · 1683 · asung-wms so-rm-4b): 맨 위 「Put back」 띠 — 오피스가 packed 오더에서 Take off 한 물건(아직 박스 안) · wms_put_back_list(내 창고) · 펼치면 오더 · 박스 → 칸 · SKU · 수량(세트면 낱개) · 사유 · 누가 · 고른 줄 Done(wms_put_back_done · 메모 선택) · 1 분마다 다시 · 손님 이름은 sales 보기가 있을 때만 ← fu v1.11(fc-track-2 · 판정 1158 ~ 1160): 예약됨 칸에 배송 상태 한 줄 + Check status(EF track_poll) · Freightcom 에서 취소됨 빨간 띠 · Mark cancelled in IMS(fc_book_mark_cancelled) — 오피스 so fct v1 과 같은 뜻 ← fu v1.10:   // 대화 Claude — fu v1.10(fc-pickup-1 ~ 3 · 판정 1041): 예약됨 칸에 픽업 상태 한 줄(fc_booking_for_shipment.current.pickup_check — 잡힘 · 거절 빨강 · 잡는 중) · Check pickup = EF freightcom {action:"pickup_poll", booking_id} · 확인번호는 상태 줄에(pickup_check.needed 면 Tracking 줄에서 뺀다) ← 2026-11-02 · fu v1.9: 대화 Claude — 판정 953(Caleb 2026-11-02 · tf-combo-1b a4e991a): 트랜스퍼 콤보는 통째로만 간다 — 구성품 하나가 모자라면 handoff 가 그 콤보를 0 으로 자르고 뽑은 구성품은 put_back · Finalize 뒤 알림에 「Put back — 선반으로 되돌릴 것」(문서 · 콤보 · SKU · 수량 · bin) + 못 간 콤보 줄 · 모자람 줄에 「for 콤보」 꼬리표 · 반쪽 콤보가 팔렛에 실려 있으면 창구가 Finalize 를 거부(그 글을 그대로 보인다) ← 2026-10-31 · fu v1.8:   // 대화 Claude — 판정 898 · deferred 417(Caleb 「A」): 트랜스퍼 작업대의 Finalize 는 기본 확인 창 대신 IMS 창 — 운송사 · PRO · ETA 칸 하나씩 · 넣은 값을 작업대의 모든 트랜스퍼에 inv_transfer_shipping_set 으로 적은 뒤 wms_finalize · 칸은 선택 · 빈 칸 = 그 문서의 지금 값 그대로(오피스가 먼저 넣은 값을 지우지 않는다 · 지우기는 오피스 transfers 화면) · 모두 같은 값이면 미리 채움 · 적기가 거부되면 Finalize 하지 않는다 · 판매 작업대는 그대로 ← fu v1.7: 대화 Claude — 판정 897(Caleb 「가」 · 레터): 트랜스퍼 팔렛의 Pallet list 첫 머리에 받는 쪽이 스캔할 팔렛 라벨 — 큰 글씨 <번호>-<label>(예 TRF-00002-P2) · 출발 → 도착 · Pallet n of N(맨 위 팔렛 수) · Code 128 바코드 값 PLT-<wms_pallets.id>(스캔은 id 로 · label 은 유니크가 아니다) · JsBarcode 3.11.6(ims-label.js 와 같은 판) · 못 실으면 인쇄하지 않고 알림 · 판매 팔렛 · 박스 · 박스 안 팔렛은 그대로 ← fu v1.6: 대화 Claude — 동료 피드백 2(2026-10-29 · Caleb 「2번부터 진행하자」): 작업대 머리 아래에 배송지(Ship to) — 고른 판매 오더마다 회사 · 받는 사람 · 전화 · 주소(같은 주소면 한 번) · 주소가 비면 빨간 안내(견적이 「no full ship-to address」 로 거부한다) · 트랜스퍼는 지금처럼 「Transfer to …」 · so 읽기 SO_SEL 에 ship_to_* 아홉 칸(픽리스트 · 패커가 이미 읽는 칸 · 창구 무변) ← fu v1.5b: 대화 Claude — Caleb 「Freightcom TOR 글씨가 진했으면 좋겠고, 색깔이 들어갔으면」: Freight 머리의 계정 글씨를 굵은 색 꼬리표로 — 계정마다 색(TOR 파랑 · EDM 초록 · 그 밖 보라) · 어느 계정으로 견적 · 예약하는지 한눈에 ← fu v1.5a: 예약 · 취소를 기다리는 동안 진행 칸 — 지난 초 + 예약은 DB 의 실제 단계(fc_booking_for_shipment 를 2 초마다 읽는다: ① IMS 검사 · pending 행 없음 → ② Freightcom 에 보냄 · pending · Freightcom id 없음 → ③ Freightcom 이 받음 · 운송사 확정 기다림 · id 있음) · 시계로 단계를 짐작하지 않는다(Caleb 「실제로 북킹이 진행중임을 알 수 있어야」) ← fu v1.5: 대화 Claude — fc-2d ②(판정 835 · 851 ~ 856 · asung-wms fc-2a ~ 2c): Freight 칸에 예약 — 고른 줄로 Book(EF freightcom book · 픽업 날짜 · 시각은 비우면 DB 가 정한다 · 정기 픽업 상자는 시각 없음) · 예약 뒤 알림(prepare_warnings — 마감 지남 · 문 닫힘으로 다음 날)을 칸에 남긴다 · 진행 중이면 Check again(book_poll) · 예약됨 = 운송사 · 추적번호 · BOL · 픽업 · 라벨 인쇄(상자 4 × 6 기본 · Letter 고름 · 팔렛 Letter — EF label 서명 URL 120 초) · Cancel booking(EF cancel · 사람이 바꾼 SO 칸은 둔다) · 예약 중에는 다시 견적 · 고르기 · 조건 칸을 잠근다 · 권한 없는 사람은 안내만(853 · 854) · ⚠️ Freightcom 라벨 원본 주소(fc_booking.labels[].url)는 그리지 않는다 · Finalize 확인 글에 예약 상태 ← fu v1.4a: 대화 Claude — 판정 850(asung-wms fc-1b5 0fc7f7c): 상자 발송이면 Tailgate · Inside delivery 체크를 숨기고 보내지 않는다(「팔렛에만」 안내) · 판단 = 발송 packaging_type → 없으면 유닛에 팔렛이 있나 ← fu v1.4: 대화 Claude — fc-1c ②(판정 835 ~ 848 · asung-wms fc-1a ~ 1b4): 작업대 아래 「Freight」 칸 — 견적 받기(EF freightcom quote · created_in wms) · 조건 셋(주거지 · 테일게이트 · 인사이드) · 이 주소에 기억(창고 직원은 오피스 확인 표시만 · 845) · 견적 목록(싼 순 · 미리 고름 · 피할 운송사 흐림 · 운송사 표에 없는 곳 흐림 — 오피스가 더한다 846) · 고르기(fc_quote_select) · 유닛이 바뀌면 다시 받으라고 · Finalize 확인 글에 고른 운임 ← fu v1.3: wms-img-1(판정 224) — 풀 카드 사진(공통 imsPhotoPrimary · 그려진 칸만 채움) · tf-2a(판정 83) — 트랜스퍼 갈래 · tf-2b(판정 84 ① · 85-1) — 판매 · 트랜스퍼 한 작업대 금지 · 「Ship to warehouse」
+const WK_BUILD="2026-12-09 · fu v1.13";   // 대화 Claude — fu v1.13(fc-diag-1 · asung-wms 610dcc1 · so.html so fc v2 와 같은 꼴): Freight 칸 아래 「Shipping check」 — fc_ship_diagnose(작업대 첫 판매 오더 · 작업대 판매 오더 전부 · POST) · 막힘 ✕ · 알림 ! 마다 「무엇 → 어떻게」 · 사무실 단추 이름은 창고 이름으로(Quote again → Get quotes again · Ship & invoice 는 사무실) · unknown = 「Caleb has been told · 롤백 · 취소 말라」 · 부르는 때 = 운송 칸 그릴 때 · 견적 · 예약 빨간 토스트 뒤 · 트랜스퍼 작업대는 없음 · DB 무변 ← 2026-11-26 · fu v1.12 · 대화 Claude — fu v1.12(판정 1673 · 1683 · asung-wms so-rm-4b): 맨 위 「Put back」 띠 — 오피스가 packed 오더에서 Take off 한 물건(아직 박스 안) · wms_put_back_list(내 창고) · 펼치면 오더 · 박스 → 칸 · SKU · 수량(세트면 낱개) · 사유 · 누가 · 고른 줄 Done(wms_put_back_done · 메모 선택) · 1 분마다 다시 · 손님 이름은 sales 보기가 있을 때만 ← fu v1.11(fc-track-2 · 판정 1158 ~ 1160): 예약됨 칸에 배송 상태 한 줄 + Check status(EF track_poll) · Freightcom 에서 취소됨 빨간 띠 · Mark cancelled in IMS(fc_book_mark_cancelled) — 오피스 so fct v1 과 같은 뜻 ← fu v1.10:   // 대화 Claude — fu v1.10(fc-pickup-1 ~ 3 · 판정 1041): 예약됨 칸에 픽업 상태 한 줄(fc_booking_for_shipment.current.pickup_check — 잡힘 · 거절 빨강 · 잡는 중) · Check pickup = EF freightcom {action:"pickup_poll", booking_id} · 확인번호는 상태 줄에(pickup_check.needed 면 Tracking 줄에서 뺀다) ← 2026-11-02 · fu v1.9: 대화 Claude — 판정 953(Caleb 2026-11-02 · tf-combo-1b a4e991a): 트랜스퍼 콤보는 통째로만 간다 — 구성품 하나가 모자라면 handoff 가 그 콤보를 0 으로 자르고 뽑은 구성품은 put_back · Finalize 뒤 알림에 「Put back — 선반으로 되돌릴 것」(문서 · 콤보 · SKU · 수량 · bin) + 못 간 콤보 줄 · 모자람 줄에 「for 콤보」 꼬리표 · 반쪽 콤보가 팔렛에 실려 있으면 창구가 Finalize 를 거부(그 글을 그대로 보인다) ← 2026-10-31 · fu v1.8:   // 대화 Claude — 판정 898 · deferred 417(Caleb 「A」): 트랜스퍼 작업대의 Finalize 는 기본 확인 창 대신 IMS 창 — 운송사 · PRO · ETA 칸 하나씩 · 넣은 값을 작업대의 모든 트랜스퍼에 inv_transfer_shipping_set 으로 적은 뒤 wms_finalize · 칸은 선택 · 빈 칸 = 그 문서의 지금 값 그대로(오피스가 먼저 넣은 값을 지우지 않는다 · 지우기는 오피스 transfers 화면) · 모두 같은 값이면 미리 채움 · 적기가 거부되면 Finalize 하지 않는다 · 판매 작업대는 그대로 ← fu v1.7: 대화 Claude — 판정 897(Caleb 「가」 · 레터): 트랜스퍼 팔렛의 Pallet list 첫 머리에 받는 쪽이 스캔할 팔렛 라벨 — 큰 글씨 <번호>-<label>(예 TRF-00002-P2) · 출발 → 도착 · Pallet n of N(맨 위 팔렛 수) · Code 128 바코드 값 PLT-<wms_pallets.id>(스캔은 id 로 · label 은 유니크가 아니다) · JsBarcode 3.11.6(ims-label.js 와 같은 판) · 못 실으면 인쇄하지 않고 알림 · 판매 팔렛 · 박스 · 박스 안 팔렛은 그대로 ← fu v1.6: 대화 Claude — 동료 피드백 2(2026-10-29 · Caleb 「2번부터 진행하자」): 작업대 머리 아래에 배송지(Ship to) — 고른 판매 오더마다 회사 · 받는 사람 · 전화 · 주소(같은 주소면 한 번) · 주소가 비면 빨간 안내(견적이 「no full ship-to address」 로 거부한다) · 트랜스퍼는 지금처럼 「Transfer to …」 · so 읽기 SO_SEL 에 ship_to_* 아홉 칸(픽리스트 · 패커가 이미 읽는 칸 · 창구 무변) ← fu v1.5b: 대화 Claude — Caleb 「Freightcom TOR 글씨가 진했으면 좋겠고, 색깔이 들어갔으면」: Freight 머리의 계정 글씨를 굵은 색 꼬리표로 — 계정마다 색(TOR 파랑 · EDM 초록 · 그 밖 보라) · 어느 계정으로 견적 · 예약하는지 한눈에 ← fu v1.5a: 예약 · 취소를 기다리는 동안 진행 칸 — 지난 초 + 예약은 DB 의 실제 단계(fc_booking_for_shipment 를 2 초마다 읽는다: ① IMS 검사 · pending 행 없음 → ② Freightcom 에 보냄 · pending · Freightcom id 없음 → ③ Freightcom 이 받음 · 운송사 확정 기다림 · id 있음) · 시계로 단계를 짐작하지 않는다(Caleb 「실제로 북킹이 진행중임을 알 수 있어야」) ← fu v1.5: 대화 Claude — fc-2d ②(판정 835 · 851 ~ 856 · asung-wms fc-2a ~ 2c): Freight 칸에 예약 — 고른 줄로 Book(EF freightcom book · 픽업 날짜 · 시각은 비우면 DB 가 정한다 · 정기 픽업 상자는 시각 없음) · 예약 뒤 알림(prepare_warnings — 마감 지남 · 문 닫힘으로 다음 날)을 칸에 남긴다 · 진행 중이면 Check again(book_poll) · 예약됨 = 운송사 · 추적번호 · BOL · 픽업 · 라벨 인쇄(상자 4 × 6 기본 · Letter 고름 · 팔렛 Letter — EF label 서명 URL 120 초) · Cancel booking(EF cancel · 사람이 바꾼 SO 칸은 둔다) · 예약 중에는 다시 견적 · 고르기 · 조건 칸을 잠근다 · 권한 없는 사람은 안내만(853 · 854) · ⚠️ Freightcom 라벨 원본 주소(fc_booking.labels[].url)는 그리지 않는다 · Finalize 확인 글에 예약 상태 ← fu v1.4a: 대화 Claude — 판정 850(asung-wms fc-1b5 0fc7f7c): 상자 발송이면 Tailgate · Inside delivery 체크를 숨기고 보내지 않는다(「팔렛에만」 안내) · 판단 = 발송 packaging_type → 없으면 유닛에 팔렛이 있나 ← fu v1.4: 대화 Claude — fc-1c ②(판정 835 ~ 848 · asung-wms fc-1a ~ 1b4): 작업대 아래 「Freight」 칸 — 견적 받기(EF freightcom quote · created_in wms) · 조건 셋(주거지 · 테일게이트 · 인사이드) · 이 주소에 기억(창고 직원은 오피스 확인 표시만 · 845) · 견적 목록(싼 순 · 미리 고름 · 피할 운송사 흐림 · 운송사 표에 없는 곳 흐림 — 오피스가 더한다 846) · 고르기(fc_quote_select) · 유닛이 바뀌면 다시 받으라고 · Finalize 확인 글에 고른 운임 ← fu v1.3: wms-img-1(판정 224) — 풀 카드 사진(공통 imsPhotoPrimary · 그려진 칸만 채움) · tf-2a(판정 83) — 트랜스퍼 갈래 · tf-2b(판정 84 ① · 85-1) — 판매 · 트랜스퍼 한 작업대 금지 · 「Ship to warehouse」
 const STATUS_LABEL={ draft:"Draft", confirmed:"Confirmed", at_wms:"Released to WMS", picking:"Working", packed:"Finalized", shipped:"Shipped", fulfilled:"Fulfilled", cancelled:"Cancelled" };   // 판정 17
 const HAS_IMAGES=typeof window.imsPhotoPrimary==="function";   // 판정 224(wms-img-1) — 화면이 product_image_primary 를 부른다(wms_pick_lines 에 사진 칸 없음) · 공통 imsPhotoPrimary · 옛 ims-ui.js 가 캐시돼 있으면 지금처럼 꺼진 채(판정 59 ③ · GitHub Pages 반영 뒤 켜진다)
 /* unit label helpers — wms-packing.js is the only place that builds them (screen == print) */
@@ -576,6 +576,7 @@ function renderFreight(){
       ${warn}
       ${list}
       ${frBookHtml(sh,sel,booked,same)}
+      <div id="frDiag"></div>
     </div>`;
   panel.querySelectorAll("[data-fopt]").forEach(i=>i.onchange=()=>{ frOpts=Object.assign({}, (sh&&sh.options)||{}, frOpts||{}, {[i.dataset.fopt]:i.checked}); });
   const qb=document.getElementById("frQuote"); if(qb) qb.onclick=freightQuote;   // fu v1.5 — 예약 중에는 단추가 없다
@@ -588,6 +589,40 @@ function renderFreight(){
   const kt=document.getElementById("frTrackPoll"); if(kt) kt.onclick=freightTrackPoll;     // fu v1.11
   const km=document.getElementById("frMarkCancel"); if(km) km.onclick=freightMarkCancel;   // fu v1.11
   panel.querySelectorAll("[data-frlabel]").forEach(b=>b.onclick=()=>freightLabel(b.dataset.frlabel));
+  frDiagMark(); frDiagRun();   // fu v1.13
+}
+/* ---------- fu v1.13 · fc-diag-1(asung-wms 610dcc1) — 「Shipping check」 ----------
+   ⭐ so.html so fc v2 와 같은 창구 fc_ship_diagnose(p_so_id = 작업대 첫 판매 오더 · p_with = 작업대 판매 오더 · POST) — 판정을 화면에서 다시 짜지 않는다
+   ⭐ 안내 글은 사무실 화면 단추 이름이라 창고 단추 이름으로 바꿔 보인다(Quote again → Get quotes again) · Ship & invoice 단계는 사무실 일 */
+let frDiag=null, frDiagSeq=0, frDiagT=null;
+function frDiagRun(){
+  clearTimeout(frDiagT);
+  frDiagT=setTimeout(async()=>{
+    const ids=frSoIds(); if(!ids.length||!document.getElementById("frDiag")) return;
+    const seq=++frDiagSeq;
+    const {data,error}=await sb.rpc("fc_ship_diagnose",{p_so_id:ids[0],p_with:ids});
+    if(seq!==frDiagSeq) return;
+    frDiag=error?{err:error.message}:(data||null);
+    frDiagMark();
+  },400);
+}
+function frDiagMark(){
+  const el=document.getElementById("frDiag"); if(!el) return;
+  const d=frDiag;
+  if(!d){ el.innerHTML=""; return; }
+  if(d.err){ el.innerHTML=frBox("#f2f4f8","var(--mut)","Shipping check could not run — "+esc(d.err)); return; }
+  if(d.stage==="done"){ el.innerHTML=""; return; }
+  const wh=t=>String(t||"").replace(/Quote again/g,"Get quotes again").replace(/click Ship & invoice again/g,"tell the office (Ship & invoice)");
+  const fill=(t,x)=>esc(wh(String(t||"").replace(/\{so\}/g,x.so_number||"")));
+  const iss=d.issues||[], blocks=iss.filter(x=>x.level==="block"), warns=iss.filter(x=>x.level!=="block");
+  const next=d.stage==="quote"?"Get freight quotes":d.stage==="book"?"Book shipment":d.stage==="ship"?"Ship & invoice (office)":"";
+  if(!iss.length&&!d.unknown){ el.innerHTML=d.ok&&next?`<div style="margin-top:10px;font-size:12.5px;color:var(--ok)">✓ Shipping check: ready for <b>${esc(next)}</b>.</div>`:""; return; }
+  const row=(x,bad)=>`<li style="margin:4px 0"><b style="color:${bad?"var(--danger)":"var(--warn)"}">${bad?"✕":"!"} ${fill(x.what,x)}</b>${x.how?`<div style="margin-left:16px">→ ${fill(x.how,x)}</div>`:""}${x.raw&&x.code==="unknown"?`<div style="margin-left:16px;font-size:11.5px;color:var(--mut)">${esc(x.raw)}</div>`:""}</li>`;
+  const bad=blocks.length||d.unknown;
+  el.innerHTML=frBox(bad?"#fef3f2":"#fffbeb",bad?"#7a271a":"#7a4b00",`<div style="font-weight:800">Shipping check — ${bad?"what is in the way":"ready, with notes"}${next?` <span style="font-weight:400">· next step: ${esc(next)}</span>`:""}</div>
+    <ul style="margin:4px 0 0 0;padding-left:16px;list-style:none">${blocks.map(x=>row(x,true)).join("")}${warns.map(x=>row(x,false)).join("")}</ul>
+    ${d.unknown?'<div style="margin-top:6px">IMS does not know this refusal yet — Caleb has been told. Do not roll the order back or cancel it; leave it as it is.</div>':""}
+    ${blocks.length?'<div style="margin-top:6px;font-size:11.5px">Do not roll the order back or cancel it to get past this — follow the steps above.</div>':""}`);
 }
 /* ---------- fu v1.5 — 예약(fc-2d ② · 판정 835 · 851 ~ 856) ----------
    ⚠️ 예약 = EF freightcom {action:"book", shipment_id, pickup{date?, ready_at?, ready_until?}} — 빈 칸은 보내지 않는다(DB fc_book_prepare 가 정한다:
@@ -741,7 +776,7 @@ async function freightBook(){
       if(lw.length) frBookWarn.list=frBookWarn.list.concat(lw.map(x=>"label — "+x));
       toast("Booked — "+((r&&r.booking&&r.booking.tracking_number)||"tracking on the card"));
     }
-  }catch(e){ toast("Booking: "+(e.message||e),true); }
+  }catch(e){ toast("Booking: "+(e.message||e),true); frDiagRun(); }
   finally{ frProgStop(); frBookBusy=false; await freightLoad(); }
 }
 /* fu v1.11 — Check status(EF track_poll · GET 둘) · Mark cancelled in IMS(fc_book_mark_cancelled · Freightcom 호출 없음) */
@@ -783,7 +818,7 @@ async function freightBookPoll(){
     if(r&&r.pending) toast("Still working at Freightcom — try again in a moment","warn");
     const lw=(r&&r.labels&&r.labels.warnings)||[];
     if(lw.length){ frBookWarn={booking_id:bk.booking_id, list:((frBookWarn&&frBookWarn.booking_id===bk.booking_id)?frBookWarn.list:[]).concat(lw.map(x=>"label — "+x))}; }
-  }catch(e){ toast("Booking: "+(e.message||e),true); }
+  }catch(e){ toast("Booking: "+(e.message||e),true); frDiagRun(); }
   finally{ frProgStop(); frBookBusy=false; await freightLoad(); }
 }
 async function freightCancelBook(){
@@ -820,12 +855,12 @@ async function freightQuote(){
     const w=(r&&r.prepare&&r.prepare.warnings)||[];
     if(w.includes("address_not_found")||w.includes("address_ambiguous")) toast("Could not match the ship-to to one customer address — the office will decide","warn");
     frOpts=null;
-  }catch(e){ toast("Quote: "+(e.message||e),true); }
+  }catch(e){ toast("Quote: "+(e.message||e),true); frDiagRun(); }
   finally{ frBusy=false; await freightLoad(); }
 }
 async function freightPoll(){
   if(!fr||!fr.shipment||!fr.quote) return;
-  try{ await frInvoke({action:"quote_poll", shipment_id:fr.shipment.id, request_id:fr.quote.request_id}); }catch(e){ toast("Quote: "+(e.message||e),true); }
+  try{ await frInvoke({action:"quote_poll", shipment_id:fr.shipment.id, request_id:fr.quote.request_id}); }catch(e){ toast("Quote: "+(e.message||e),true); frDiagRun(); }
   await freightLoad();
 }
 async function freightUse(){
