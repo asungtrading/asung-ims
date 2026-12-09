@@ -309,7 +309,7 @@
    팩 과제 시작(insert) · 클레임 · 이어받기 · 세션 · 스캔 저장 · Back · 리포트는 표에 직접(운영 그대로 · auth_all) — 칸만 uuid(ims_staff.id) · ⭐ 소유권 비교는 전부 me.id(me.name 은 표시용만).
    사라진 것: 옛 wms_ 오더 표 · 줄 표 · sku-bin 표 · 스냅샷 표 · 불일치 표 · Cin7 보류 · void 안내 · 오더 상태를 「닫을 준비」로 쓰던 것(checkOrderReady 의 update) — 대신 「오더가 Working 이 아니다」 배너(판정 21) · ready 는 안내만 ·
    「Not enough stock」(판정 20) = wms_reports kind stock_short(qty_expected · qty_found · 픽커 선언은 reported_by 이름으로 보인다) · 사진 = 공통 imsPhotoPrimary(판정 224 · wms-img-1) · 글자 표(판정 17) · 창고 id · 존은 창구가 준다. */
-const WK_BUILD="2026-11-26 · pa v1.9";   // 대화 Claude — pa v1.9(Caleb 「팩킹 리스트 뷰에서 칸을 터치해도 싱글 뷰로 안 넘어가」 · 코드는 픽과 같은데 기기에서 탭이 「스크롤」 로 버려지는 것으로 봄): 행 탭 판정을 「350 ms 안에 touchmove 가 있었나」(손가락이 조금만 떨려도 탭을 버림) → 「누른 자리에서 12 px 넘게 움직였나」(pointerdown 좌표) · 스테퍼 · Clear over 제외는 closest() 로(단추 안 글자를 눌러도) · .lrow 에 cursor:pointer(터치 브라우저가 클릭 대상으로 본다) ← pa v1.8(판정 1565): 피킹 리스트 재인쇄에 Shipping notes — SO_PRINT 에 shipping_notes · batchPage 에 넘김 ← pa v1.7: pa v1.7: 판정 887(combo-bc-1) 콤보 박스 바코드 한 번 = 그 콤보 하나(구성품 줄마다 combo_qty × pack_factor · 하나라도 자리 · 픽 수량 안이 아니면 거부 · 기록 scanned_combo) ←   // pa v1.6b: Caleb 화면 시험(리스트 뷰 마지막 줄이 아래 단추 칸에 가림): 목록 아래 여유 140px · 스캔 칸 포커스 되돌리기가 화면을 위로 끌어올리지 않게(focus preventScroll) ←   // 「for combo」 꼬리표 폭 = 글자 폭(픽 화면과 같은 고침) ←   // asm-3c(판정 244 · 249 · asm 묶음 6) — 콤보 구성품 줄에 「for combo ○○」 · 목록 맨 위에 콤보마다 「Combo ○○ — n of m complete」(구성품이 다 찬 콤보 수 = min(verified ÷ (combo_qty × pack_factor))) · 줄 순서 · 스캔 흐름은 그대로(판정 249 Caleb 「첫째안으로 가자」) ← pa v1.5 rep-close-2(판정 58 묶음 1) — 픽을 넘겨 채울 때 「Found it?」 창 하나(찾았나 + 어느 칸 · 기본 = 픽 계획 칸) · 채운 줄에 「Found · 칸」 표시 · 완료 창구가 신고를 found_at_pack · 몇 개 · 칸으로 닫는다(rep-close-1) ← pa v1.4 // wms-img-1(판정 224) — 사진 켜기(공통 imsPhotoPrimary · 그려진 칸만 채움) · tf-2c(판정 87) — 팩 줄 id 되찾기를 문서 줄 id 로(트랜스퍼 결함 · 553) · 저장 못 하는 줄은 빨간 토스트 · tf-2a(판정 83) — 트랜스퍼 갈래 ·   // adj-rec-a(판정 57) — 팩 회복에 칸을 남긴다: 채울 때 칸을 묻고(기본 = 픽 계획 칸) 완료 때 p_recovered [{sku, bin, qty}] 로 보낸다
+const WK_BUILD="2026-12-09 · pa v1.9a";   // 대화 Claude — pa v1.9a(route-4 · 판정 2014): 재인쇄 픽리스트 머리 Zones = 걷는 순서(zonesInRoute · wms_pick_lines 줄 route_seq) · 팩 줄 순서 · 스캔 무변 ← 2026-11-26 · pa v1.9 · 대화 Claude — pa v1.9(Caleb 「팩킹 리스트 뷰에서 칸을 터치해도 싱글 뷰로 안 넘어가」 · 코드는 픽과 같은데 기기에서 탭이 「스크롤」 로 버려지는 것으로 봄): 행 탭 판정을 「350 ms 안에 touchmove 가 있었나」(손가락이 조금만 떨려도 탭을 버림) → 「누른 자리에서 12 px 넘게 움직였나」(pointerdown 좌표) · 스테퍼 · Clear over 제외는 closest() 로(단추 안 글자를 눌러도) · .lrow 에 cursor:pointer(터치 브라우저가 클릭 대상으로 본다) ← pa v1.8(판정 1565): 피킹 리스트 재인쇄에 Shipping notes — SO_PRINT 에 shipping_notes · batchPage 에 넘김 ← pa v1.7: pa v1.7: 판정 887(combo-bc-1) 콤보 박스 바코드 한 번 = 그 콤보 하나(구성품 줄마다 combo_qty × pack_factor · 하나라도 자리 · 픽 수량 안이 아니면 거부 · 기록 scanned_combo) ←   // pa v1.6b: Caleb 화면 시험(리스트 뷰 마지막 줄이 아래 단추 칸에 가림): 목록 아래 여유 140px · 스캔 칸 포커스 되돌리기가 화면을 위로 끌어올리지 않게(focus preventScroll) ←   // 「for combo」 꼬리표 폭 = 글자 폭(픽 화면과 같은 고침) ←   // asm-3c(판정 244 · 249 · asm 묶음 6) — 콤보 구성품 줄에 「for combo ○○」 · 목록 맨 위에 콤보마다 「Combo ○○ — n of m complete」(구성품이 다 찬 콤보 수 = min(verified ÷ (combo_qty × pack_factor))) · 줄 순서 · 스캔 흐름은 그대로(판정 249 Caleb 「첫째안으로 가자」) ← pa v1.5 rep-close-2(판정 58 묶음 1) — 픽을 넘겨 채울 때 「Found it?」 창 하나(찾았나 + 어느 칸 · 기본 = 픽 계획 칸) · 채운 줄에 「Found · 칸」 표시 · 완료 창구가 신고를 found_at_pack · 몇 개 · 칸으로 닫는다(rep-close-1) ← pa v1.4 // wms-img-1(판정 224) — 사진 켜기(공통 imsPhotoPrimary · 그려진 칸만 채움) · tf-2c(판정 87) — 팩 줄 id 되찾기를 문서 줄 id 로(트랜스퍼 결함 · 553) · 저장 못 하는 줄은 빨간 토스트 · tf-2a(판정 83) — 트랜스퍼 갈래 ·   // adj-rec-a(판정 57) — 팩 회복에 칸을 남긴다: 채울 때 칸을 묻고(기본 = 픽 계획 칸) 완료 때 p_recovered [{sku, bin, qty}] 로 보낸다
 const STATUS_LABEL={ draft:"Draft", confirmed:"Confirmed", at_wms:"Released to WMS", picking:"Working", packed:"Finalized", shipped:"Shipped", fulfilled:"Fulfilled", cancelled:"Cancelled" };   // 판정 17
 const HAS_IMAGES=typeof window.imsPhotoPrimary==="function";   // 판정 224(wms-img-1) — 화면이 product_image_primary 를 부른다(wms_pick_lines 에 사진 칸 없음) · 공통 imsPhotoPrimary · 옛 ims-ui.js 가 캐시돼 있으면 지금처럼 꺼진 채(판정 59 ③ · GitHub Pages 반영 뒤 켜진다)
 let sb=null, me=null, whById={}, staffName={};
@@ -724,6 +724,13 @@ async function ensureStartedAtPack(id,row){
 /* 읽기 창구 wms_pick_lines 의 한 줄 → 화면 줄(운영의 픽 줄 + 오더 줄 + sku-bin + 스냅샷 네 표를 잇던 자리).
    시작(픽 갈래): packline_id 없음 · required = 픽 assigned · expected = 픽 picked · verified 0
    재개(팩 갈래): packline_id = 팩 줄 · expected = 팩 expected_base · verified = 팩 verified_base · vmethod = 팩 줄의 방법 */
+/* route-4(판정 2014) — 픽리스트 머리 「Zones」 = 걷는 순서로 처음 나오는 존 차례(route_seq 있는 줄) → 순번 없는 줄의 존은 뒤에 글자 순(에드먼턴 = 옛 글자 순 그대로) */
+function zonesInRoute(ls){
+  const out=[];
+  (ls||[]).filter(l=>l.route_seq!=null).slice().sort((a,b)=>a.route_seq-b.route_seq).forEach(l=>{ const z=l.zone||"·"; if(!out.includes(z)) out.push(z); });
+  const rest=[...new Set((ls||[]).filter(l=>l.route_seq==null).map(l=>l.zone||"·"))].filter(z=>!out.includes(z)).sort();
+  return out.concat(rest).join(", ");
+}
 function lineFromRpc(r, isPack){
   const pb=r.planned_bins||[]; const first=pb[0]||{};
   return {
@@ -731,6 +738,7 @@ function lineFromRpc(r, isPack){
     order_sku:r.sku, base_sku:r.base_sku, product_name:r.product_name, is_set:!!r.is_set, pack_factor:Number(r.pack_factor||1),
     image_url:null, image_parent:false,                        // 판정 224 — 줄을 그린 뒤 fillPhotos() 가 채운다(공통 imsPhotoPrimary · 열쇠 = order_sku = 창구 sku)
     bin:first.bin||"", zone:first.zone||"",
+    route_seq:(r.route_seq==null)?null:Number(r.route_seq),   // route-4 — 픽리스트 머리 Zones 순서에만 쓴다(팩 줄 순서 무변)
     bins:pb.map(b=>(b.bin||"?")+(pb.length>1?" ×"+b.qty_base:"")).join(", "),
     barcodes:r.barcodes||[],                                   // [{barcode, factor, sku}] — 낱개(1) + 세트(pack_factor)
     available:(r.available_ea==null)?null:Number(r.available_ea),
@@ -917,7 +925,7 @@ async function reprintPickList(win){
       wave:twave, tote:(tself&&tself.wave_id)?tself.tote_no:null,
       customerName:order.dest_name||order.customer_name,
       totalLines:lines.length, totalUnits:lines.reduce((s,l)=>s+Number(l.required||0),0),
-      zones:[...new Set(lines.map(l=>(l.zone||"·")))].sort().join(", "), comments:null,
+      zones:zonesInRoute(lines),   // route-4 comments:null,
       footer:(tself&&tself.wave_id)?`Tote ${tself.tote_no||"—"}`:(tidx&&tplain.length)?`Batch ${tidx} of ${tplain.length}`:(tidx?`Batch ${tidx}`:""),
     }));
     return;
@@ -954,7 +962,7 @@ async function reprintPickList(win){
     customerName:(ord.customer&&ord.customer.name)||order.customer_name,
     totalLines:lines.length,
     totalUnits:lines.reduce((s,l)=>s+Number(l.required||0),0),
-    zones:[...new Set(lines.map(l=>(l.zone||"·")))].sort().join(", "),
+    zones:zonesInRoute(lines),   // route-4
     shippingNotes:ord.shipping_notes,              // 판정 1565
     comments:ord.comments,
     footer,
