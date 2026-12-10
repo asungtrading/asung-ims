@@ -428,7 +428,7 @@ The window says whether the PO "stays open" for more or "closes on confirm".
 
 <a id="wms-stock-lookup"></a>
 ## Look up stock
-<!-- screen: wms-stock.html · BUILD 2026-12-09 · ws v2a ; ims-label.js · lbl v1b -->
+<!-- screen: wms-stock.html · BUILD 2026-12-10 · ws v3 ; ims-label.js · lbl v1b -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -438,6 +438,14 @@ The window says whether the PO "stays open" for more or "closes on confirm".
 1. Scan a barcode, or type a SKU or name.
 2. For each branch you see the bins, **Available**, **Allocated to sales orders** and **Held for transfers out**. Tap them to see which order or transfer holds the stock.
 3. Press **Recent movements** to see what came in and went out.
+
+**Scan a bin label — what is in this bin**
+1. Scan the label on the rack (for example `E050102`), or type the bin name. The whole name must match — capital letters do not matter.
+2. You see the bin, its branch and every product in it: photo, SKU, name and **the quantity in this bin**, the most first. If the same bin name is in both branches, your branch is shown first.
+3. Tap a product to see its full stock. Press **‹ Back to E050102** (your bin) to go back.
+- With **Show zero stock** ticked, products that were in the bin but are at 0 now show greyed at the end. A red number is below zero — tell the manager.
+- **Nothing in this bin** means the bin is right but empty. An **inactive bin** tag means the bin is no longer used.
+- More than 100 products: press **Show all**.
 
 **📷 Camera — scan with a phone**
 On a phone or tablet, a **📷 Camera** button shows next to the scan box (not on a computer).
