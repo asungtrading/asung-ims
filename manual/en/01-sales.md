@@ -1139,7 +1139,7 @@ In **Integrations ▾** › **QuickBooks**, the type **Cost of goods — daily j
 
 <a id="sales-web-orders"></a>
 ## Web orders
-<!-- screen: shopify-orders.html · BUILD 2026-12-07 · wo ch v2 · dk1 ; so.html · BUILD 2026-12-01 · so wl v4 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-10 · wo stg v1 · dk1 ; so.html · BUILD 2026-12-10 · so stg v1 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -1192,6 +1192,10 @@ A web order or its sales order can carry warnings. The warning says what to do. 
 - "Pickup order — no province for tax; pick a tax rule on the sales order"
 - "Changed in Shopify after the sales order was made"
 - "Customer had overdue invoices when the order came in — the order was not stopped; ask about payment"
+
+Shipping and tax sent to Shopify:
+- "Shipping was not sent to Shopify after 5 tries — check the order in Shopify" — if the small line under it says "last error: not linked: …" and ends "— do not fulfill it again in Shopify · ask IT", **do not fulfill it in Shopify**. Shopify already has a fulfillment IMS could not safely link to this sales order (for example the same tracking at another branch). Fulfilling again makes a double shipment. Ask IT.
+- "Split order tax differs from Shopify" — the web order was split into more than one sales order, and the tax on their invoices differs from the Shopify order tax by more than 0.05 (the line shows the IMS tax, the Shopify tax and the sales order). IMS did not fix it on the invoice. Ask IT.
 
 Delivery and pickup (see [Pickup orders and tracking](#sales-pickup)):
 - "No delivery choice from checkout — handled as Shipping; check the order note" — the order came without a delivery choice, so IMS treated it as shipping. Read the customer's note; if they want to pick up, change the warehouse and carrier on the sales order.

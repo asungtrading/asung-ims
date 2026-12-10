@@ -1139,7 +1139,7 @@ IMS 이전의 인보이스라면 새 크레딧 창에서 **Credit with a referen
 
 <a id="sales-web-orders"></a>
 ## 웹 오더
-<!-- screen: shopify-orders.html · BUILD 2026-12-07 · wo ch v2 · dk1 ; so.html · BUILD 2026-12-01 · so wl v4 -->
+<!-- screen: shopify-orders.html · BUILD 2026-12-10 · wo stg v1 · dk1 ; so.html · BUILD 2026-12-10 · so stg v1 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -1192,6 +1192,10 @@ IMS 는 웹 오더의 이메일을 그 웹 숍 쪽 고객하고만 맞춥니다:
 - "Pickup order — no province for tax; pick a tax rule on the sales order"(판매 오더에서 세금 규칙을 고른다)
 - "Changed in Shopify after the sales order was made"(판매 오더를 만든 뒤 Shopify 에서 바뀜)
 - "Customer had overdue invoices when the order came in — the order was not stopped; ask about payment"(들어올 때 고객에게 연체 인보이스가 있었다 — 오더는 막지 않았다 · 결제를 물어본다)
+
+Shopify 로 보내는 배송 · 세금:
+- "Shipping was not sent to Shopify after 5 tries — check the order in Shopify"(5 번 해도 배송을 Shopify 로 못 보냄) — 그 아래 작은 줄이 "last error: not linked: …" 이고 "— do not fulfill it again in Shopify · ask IT" 로 끝나면 **Shopify 에서 출고하지 않습니다**. Shopify 에 IMS 가 이 판매 오더에 안전하게 이을 수 없는 출고가 이미 있습니다(예: 같은 송장이 다른 브랜치에). 다시 출고하면 두 번 나갑니다. IT 에 문의합니다.
+- "Split order tax differs from Shopify"(나뉜 오더의 세금이 Shopify 와 다르다) — 웹 오더가 판매 오더 둘 이상으로 나뉘었고, 그 인보이스들의 세금이 Shopify 주문 세금과 0.05 넘게 다릅니다(줄에 IMS 세금 · Shopify 세금 · 판매 오더가 보입니다). IMS 는 인보이스에서 맞추지 않았습니다. IT 에 문의합니다.
 
 배송 · 픽업([픽업 오더와 추적번호](#sales-pickup)):
 - "No delivery choice from checkout — handled as Shipping; check the order note"(결제 화면의 배송 선택이 없다 — 배송으로 처리 · 오더 메모 확인) — 고객이 고른 배송 방식 없이 들어와 IMS 가 배송으로 처리했습니다. 고객 메모를 읽고, 픽업을 원하면 판매 오더에서 창고와 운송사를 바꿉니다.
