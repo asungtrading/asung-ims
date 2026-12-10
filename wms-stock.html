@@ -98,6 +98,27 @@
   .cam .cbar button{flex:1;border:0;border-radius:12px;padding:14px;font:inherit;font-size:15px;font-weight:700;background:#fff;color:#12161c;cursor:pointer}
   .cam .cbar button.tor{background:#2a2f38;color:#fff}
   .cam .cbar button.tor.on{background:#ffd43b;color:#12161c}
+  /* ws v3 — 빈 스캔(판정 2051 · stk_bin_contents) */
+  .bc .bh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .bc .bcode{font-family:var(--mono);font-weight:800;font-size:20px}
+  .bc .bwh{font-size:13px;color:var(--mut)}
+  .bc .bsum{font-size:12px;color:var(--mut);margin-top:2px}
+  .bc .tag{display:inline-block;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:0 7px;font-size:11px}
+  .bc .tag.bg{border-color:#f0c36d;color:#a86400}
+  .bc.off{opacity:.75}
+  .bi{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:8px 2px;font:inherit;text-align:left;cursor:pointer;color:inherit}
+  .bi:first-of-type{margin-top:8px}
+  .bi:active{background:#f5f8ff}
+  .bi img,.bi .noimg{width:40px;height:40px;object-fit:cover;border-radius:8px;background:#f2f4f8;flex:0 0 40px}
+  .bi .noimg{display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--mut)}
+  .bi .g{flex:1;min-width:0}
+  .bi .s{font-family:var(--mono);font-weight:800;font-size:14px}
+  .bi .m{font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bi .q{font-family:var(--mono);font-weight:800;font-size:18px;flex:0 0 auto;padding-left:6px}
+  .bi .q.neg{color:var(--danger)}
+  .bi.z{opacity:.55}
+  .bi.z .q{font-size:14px;color:var(--mut)}
+  .backb{margin-top:10px}
 </style>
 </head>
 <body>
@@ -120,12 +141,12 @@
     <label><input type="checkbox" id="zero" checked> Show zero stock</label>
   </div>
   <div class="scanrow">
-    <input class="scanin" id="scan" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Scan a barcode, or type a SKU or name…">
+    <input class="scanin" id="scan" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Scan a barcode or a bin label, or type a SKU or name…">
     <button class="camb" id="camBtn" type="button" title="Scan with the phone camera" hidden>📷 Camera</button>
   </div>
   <div class="scanhint"><span class="live"></span><span id="hint">Scan or type — both branches are shown</span></div>
   <div id="err" class="err" hidden></div>
-  <div id="out"><div class="empty">Scan a product to see its stock.</div></div>
+  <div id="out"><div class="empty">Scan a product or a bin label to see its stock.</div></div>
 </main>
 
 <div class="cam" id="cam" hidden>
@@ -151,16 +172,19 @@
      stk_reserved(p_product_id, p_warehouse_id) — tap Allocated / Transfer res. ⭐ customer names are NEVER drawn here (warehouse screen),
        whatever the person's keys are — only the SO number, status and quantity
      stk_movements(p_product_id, p_warehouse_id, …) — Recent movements
+     stk_bin_contents(p_q, p_include_zero) — ws v3 · ruling 2051 · asung-wms ws-bin-1 0cc548c: the scanned text equals a bin name (case ignored,
+       whole name only) → is_bin true + bins[] (each with its items) · otherwise is_bin false and the product search is shown.
+       Same quantities and the same door as stk_bins_many (both branches · warehouse_access not read).
      stk_value_many — only when ims_can_view_cost() is true (rulings 567 · 575 · 578) · without the key the value line is not drawn at all
    ⭐ Every number comes from the database — this screen does not count (ruling 262 for cost: only stk_value_*).
    ⚠️ Screen state lives in memory only.
    ───────────────────────────────────────────────────────────── */
-const WS_BUILD = "2026-12-09 · ws v2a";   // 대화 Claude — ws v2a: 찾기가 가끔 실패하고 다시 하면 되던 것(Caleb 2026-12-09 「스캔하고 안되면 그 다음에 하면 또 된다」 · 서버 기록에는 실패가 남지 않았다 — 폰 잠에서 깬 직후 로그인 만료 · 와이파이 순간 끊김으로 짐작) — 찾기 넷(stk_availability · stk_bins_many · stk_value_many · product_image_primary)을 rpcRetry 로: 실패하면 로그인을 새로 받고 0.7 초 뒤 한 번 더 · 15 초 답이 없으면 끊고 다시 · 그래도 실패하면 빨간 칸에 쉬운 말 원인 + 「Try again」 · 읽기만 하는 창구라 다시 불러도 안전 · DB 무변 ← 대화 Claude — ws v2: 폰 카메라 스캔(Caleb 2026-11-13 「wms stock lookup에서 … 모바일 폰 카메라로 스캔하는 모듈」 · 「일단은 스탁 룩업만」) — 스캔 칸 옆 「📷 Camera」(손가락 화면 · 카메라를 쓸 수 있는 브라우저에서만 · 데스크톱 무변) · 누르면 전체 화면 카메라 · 읽히면 곧바로 닫고 그 글자로 찾는다(스캐너 Enter 와 같은 search) · 형식 UPC-A · EAN-13 · EAN-8 · Code 128(ims-label.js 가 찍는 넷) · 라이브러리 @zxing/library 0.21.3 UMD(jsdelivr · 처음 누를 때 한 번 싣는다) · 손전등은 폰이 지원할 때만 · 화면을 떠나면 카메라를 끈다 · DB 무변 ← 대화 Claude — ws v1c: 라벨 창에서 세트를 기본으로 고르는 것은 찾은 글자가 세트 SKU 와 같거나 숫자 바코드 스캔일 때만(SKU 를 쳐서 찾아도 stk_availability 가 matched_set_* 를 줘서 세트가 골라졌다 — Caleb AS01282) ← ws v1b: 카드마다 「Print label」(공용 ims-label.js · lbl v1 · Caleb 2026-10-27 「WMS 만 접근이 있는 사람도 프린트」) · 세트를 스캔해 들어왔으면 그 세트가 기본 ← ws v1a: 작은 표의 날짜 · 문서 번호 · bin 을 한 줄로(좁은 브랜치 칸에서 꺾였다 · 넘치면 표 안에서 가로 스크롤) ← ws v1 · WMS Stock Lookup 첫 판(Caleb 「wms만 사용하는 사람들이 제품 검색을 할 수 있게 stock lookup 탭」 · 판정 569 · 571 · 566 · 567): 스캔 · 입력 → 카드 · 두 브랜치 숫자 · bin · Allocated · Transfer res. 누르면 SO · TRF(손님 이름 없음) · 최근 움직임 · 원가 열쇠면 금액
+const WS_BUILD = "2026-12-10 · ws v3";   // 대화 Claude — ws v3: 빈 라벨 스캔(Caleb 2026-12-10 「wms stock lookup 모듈에서 빈로케이션을 스캔하면 해당 빈에 있는 제품들이 보이도록」 · 판정 2051 · asung-wms ws-bin-1 0cc548c) — 찾을 때 stk_bin_contents 를 stk_availability 와 함께 부르고, 빈 이름과 똑같으면(대소문자 무시) 빈 화면: 빈 · 브랜치(내 것 먼저) · 비활성 · B-grade · 제품(사진 앞 60 · SKU · 이름 · 그 빈의 수량 · 0 은 흐리게 · 음수 빨강 · 100 줄 넘으면 Show all) · 줄을 누르면 그 SKU 의 제품 카드 + 「‹ Back to <빈>」 · 빈 창구가 실패해도 제품 찾기는 그대로 · DB 무변 ← 대화 Claude — ws v2a: 찾기가 가끔 실패하고 다시 하면 되던 것(Caleb 2026-12-09 「스캔하고 안되면 그 다음에 하면 또 된다」 · 서버 기록에는 실패가 남지 않았다 — 폰 잠에서 깬 직후 로그인 만료 · 와이파이 순간 끊김으로 짐작) — 찾기 넷(stk_availability · stk_bins_many · stk_value_many · product_image_primary)을 rpcRetry 로: 실패하면 로그인을 새로 받고 0.7 초 뒤 한 번 더 · 15 초 답이 없으면 끊고 다시 · 그래도 실패하면 빨간 칸에 쉬운 말 원인 + 「Try again」 · 읽기만 하는 창구라 다시 불러도 안전 · DB 무변 ← 대화 Claude — ws v2: 폰 카메라 스캔(Caleb 2026-11-13 「wms stock lookup에서 … 모바일 폰 카메라로 스캔하는 모듈」 · 「일단은 스탁 룩업만」) — 스캔 칸 옆 「📷 Camera」(손가락 화면 · 카메라를 쓸 수 있는 브라우저에서만 · 데스크톱 무변) · 누르면 전체 화면 카메라 · 읽히면 곧바로 닫고 그 글자로 찾는다(스캐너 Enter 와 같은 search) · 형식 UPC-A · EAN-13 · EAN-8 · Code 128(ims-label.js 가 찍는 넷) · 라이브러리 @zxing/library 0.21.3 UMD(jsdelivr · 처음 누를 때 한 번 싣는다) · 손전등은 폰이 지원할 때만 · 화면을 떠나면 카메라를 끈다 · DB 무변 ← 대화 Claude — ws v1c: 라벨 창에서 세트를 기본으로 고르는 것은 찾은 글자가 세트 SKU 와 같거나 숫자 바코드 스캔일 때만(SKU 를 쳐서 찾아도 stk_availability 가 matched_set_* 를 줘서 세트가 골라졌다 — Caleb AS01282) ← ws v1b: 카드마다 「Print label」(공용 ims-label.js · lbl v1 · Caleb 2026-10-27 「WMS 만 접근이 있는 사람도 프린트」) · 세트를 스캔해 들어왔으면 그 세트가 기본 ← ws v1a: 작은 표의 날짜 · 문서 번호 · bin 을 한 줄로(좁은 브랜치 칸에서 꺾였다 · 넘치면 표 안에서 가로 스크롤) ← ws v1 · WMS Stock Lookup 첫 판(Caleb 「wms만 사용하는 사람들이 제품 검색을 할 수 있게 stock lookup 탭」 · 판정 569 · 571 · 566 · 567): 스캔 · 입력 → 카드 · 두 브랜치 숫자 · bin · Allocated · Transfer res. 누르면 SO · TRF(손님 이름 없음) · 최근 움직임 · 원가 열쇠면 금액
 console.log("wms-stock.html build:", WS_BUILD);
 
 let sb = null, me = null, canCost = false;
 let WHS = [], MINE = [];                  // WHS = 활성 브랜치(이름 순) · MINE = 이 사람이 일하는 브랜치 id(없으면 전부)
-let seq = 0, lastQ = "";
+let seq = 0, lastQ = "", fromBin = "";   // ws v3 — fromBin = 빈 화면에서 제품을 눌러 왔을 때 그 빈 글자(「‹ Back to …」)
 const LIMIT = 30;
 const BUCKET = "product-images";
 const $ = (id) => document.getElementById(id);
@@ -212,33 +236,91 @@ const EV = {
 const evLabel = (t) => EV[t] || String(t || "").replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
 
 /* ── 찾기 — 두 브랜치 한 번(stk_availability · p_warehouse_id null) ── */
-async function search(v){
+async function search(v, from){
   const qv = String(v || "").trim();
   lastQ = qv;
+  fromBin = from || "";
   const my = ++seq;
   showErr("");
-  if(qv.length < 2){ $("out").innerHTML = '<div class="empty">Scan a product to see its stock.</div>'; return; }
+  if(qv.length < 2){ $("out").innerHTML = '<div class="empty">Scan a product or a bin label to see its stock.</div>'; return; }
   $("out").innerHTML = '<div class="empty">Looking…</div>';
-  const { data, error } = await rpcRetry("stk_availability", {
-    p_warehouse_id: null, p_q: qv, p_brand_id: null, p_category_id: null,
-    p_include_zero: $("zero").checked, p_limit: LIMIT, p_offset: 0,
-  });
+  // ws v3 — 빈 글자인지와 제품 찾기를 함께 부른다(둘 다 읽기만 · 기다림 한 번). 빈이면 빈 화면, 아니면 지금 그대로.
+  //   빈 창구가 실패하면 제품 찾기 결과로 간다(빈 라벨이면 「Nothing found」 — 빨간 칸에 까닭).
+  const [bin, av] = await Promise.all([
+    from ? Promise.resolve({ data: null, error: null }) : rpcRetry("stk_bin_contents", { p_q: qv, p_include_zero: $("zero").checked }),
+    rpcRetry("stk_availability", {
+      p_warehouse_id: null, p_q: qv, p_brand_id: null, p_category_id: null,
+      p_include_zero: $("zero").checked, p_limit: LIMIT, p_offset: 0,
+    }),
+  ]);
   if(my !== seq) return;
+  if(bin.data && bin.data.is_bin){ setConn("ok"); return showBins(bin.data, my); }
+  const { data, error } = av;
   if(error){ setConn("err"); $("out").innerHTML = ""; showErr("Could not load the stock for " + qv + ". " + errText(error), () => search(qv)); return; }
   setConn("ok");
   const rows = data || [], total = rows.length ? Number(rows[0].total) : 0;
   if(!rows.length){
-    $("out").innerHTML = `<div class="empty">Nothing found for <b class="mono">${esc(qv)}</b>${$("zero").checked ? "" : " — tick “Show zero stock” to include empty products"}.</div>`;
+    $("out").innerHTML = backHtml() + `<div class="empty">Nothing found for <b class="mono">${esc(qv)}</b>${$("zero").checked ? "" : " — tick “Show zero stock” to include empty products"}.</div>`;
+    bindBack();
+    if(bin.error) showErr("Could not check whether this is a bin. " + errText(bin.error), () => search(qv));
     return;
   }
   const pids = rows.map(r => r.product_id);
   const [ph, bins, vals] = await Promise.all([photosFor(rows.map(r => r.sku)), binsAll(pids), valuesFor(pids)]);   // 받는 이름 순서 = 질의 순서
   if(my !== seq) return;
-  $("out").innerHTML = rows.map(r => card(r, ph, bins, vals)).join("")
+  $("out").innerHTML = backHtml() + rows.map(r => card(r, ph, bins, vals)).join("")
     + (total > rows.length ? `<div class="more">Showing ${rows.length} of ${total.toLocaleString("en-CA")} — scan or type more to narrow it down.</div>` : "");
   if(bins.__err) showErr("Bins could not load. " + errText(bins.__err), () => search(qv));
   else if(vals.__err) showErr("Value could not load. " + errText(vals.__err), () => search(qv));
-  bindCards();
+  bindCards(); bindBack();
+}
+
+/* ── ws v3 · 빈 화면 — stk_bin_contents 의 답을 그린다(수량은 창구 그대로 · 이 화면은 세지 않는다) ──
+   같은 이름의 빈이 두 브랜치에 있으면 내 브랜치 먼저. 0 수량 줄은 흐리게 끝에(창구가 qty desc 로 준다 · 음수는 빨갛게).
+   제품을 누르면 그 SKU 로 지금의 제품 카드 — 맨 위 「‹ Back to <빈>」 으로 돌아온다. */
+const BIN_SHOW = 100, BIN_PHOTOS = 60;
+async function showBins(d, my){
+  const bins = (d.bins || []).slice().sort((a, b) => (MINE.includes(b.warehouse_id) ? 1 : 0) - (MINE.includes(a.warehouse_id) ? 1 : 0));
+  const skus = [];
+  bins.forEach(b => (b.items || []).slice(0, BIN_SHOW).forEach(x => { if(skus.length < BIN_PHOTOS && !skus.includes(x.sku)) skus.push(x.sku); }));
+  const ph = await photosFor(skus);
+  if(my !== seq) return;
+  $("out").innerHTML = bins.map((b, bi) => binCard(b, bi, ph, false)).join("");
+  bindBins(bins, ph);
+}
+function binCard(b, bi, ph, all){
+  const items = b.items || [];
+  const shown = all ? items : items.slice(0, BIN_SHOW);
+  const nz = items.filter(x => Number(x.qty) !== 0).length;
+  const row = (x) => {
+    const q = Number(x.qty || 0);
+    const img = ph[x.sku] ? `<img src="${esc(ph[x.sku])}" alt="" loading="lazy">` : '<span class="noimg">No photo</span>';
+    return `<button class="bi${q === 0 ? " z" : ""}" type="button" data-sku="${esc(x.sku)}" data-bin="${esc(b.bin)}" title="Show this product's stock">
+      ${img}<span class="g"><span class="s">${esc(x.sku)}${x.product_is_active === false ? '<span class="offt">inactive</span>' : ""}</span><span class="m" style="display:block">${esc(x.name || "")}</span></span>
+      <span class="q${q < 0 ? " neg" : ""}">${n0(q)}</span></button>`;
+  };
+  return `<div class="pc bc${b.bin_is_active === false ? " off" : ""}" data-bi="${bi}">
+    <div class="bh"><span class="bcode">${esc(b.bin)}</span><span class="bwh">${esc(b.warehouse || "")}</span>
+      ${b.bin_is_active === false ? '<span class="tag">inactive bin</span>' : ""}${b.bin_is_bgrade ? '<span class="tag bg">B-grade</span>' : ""}</div>
+    <div class="bsum">${nz ? `${nz.toLocaleString("en-CA")} product${nz === 1 ? "" : "s"} · ${n0(b.total_qty)} in this bin` : "Nothing in this bin"}${items.length > nz ? ` · ${(items.length - nz).toLocaleString("en-CA")} with zero stock` : ""}</div>
+    ${shown.map(row).join("")}
+    ${!all && items.length > shown.length ? `<button class="mini backb" type="button" data-all="${bi}">Show all ${items.length.toLocaleString("en-CA")}</button>` : ""}
+  </div>`;
+}
+function bindBins(bins, ph){
+  $("out").querySelectorAll(".bi").forEach(b => { b.onclick = () => {
+    const scan = $("scan"); scan.value = b.dataset.sku; search(b.dataset.sku, b.dataset.bin); scan.blur();
+  }; });
+  $("out").querySelectorAll("[data-all]").forEach(b => { b.onclick = () => {
+    const bi = Number(b.dataset.all);
+    b.closest(".bc").outerHTML = binCard(bins[bi], bi, ph, true);
+    bindBins(bins, ph);
+  }; });
+}
+function backHtml(){ return fromBin ? `<button class="mini backb" type="button" id="backBin">‹ Back to ${esc(fromBin)}</button>` : ""; }
+function bindBack(){
+  const b = $("backBin"); if(!b) return;
+  b.onclick = () => { const bin = fromBin, scan = $("scan"); scan.value = bin; search(bin); scan.blur(); };
 }
 async function photosFor(skus){
   const out = {};
@@ -458,7 +540,7 @@ imsAuth.start({}, async (client, meData) => {   // 열쇠 없음 = WMS 에 들�
     search(scan.value); scan.select();
   });
   imsQ(scan, v => { if(v !== lastQ) search(v); }, 450);   // 손으로 칠 때 — 멈추면 찾는다
-  $("zero").onchange = () => { if(lastQ) search(lastQ); scan.focus(); };
+  $("zero").onchange = () => { if(lastQ) search(lastQ, fromBin); scan.focus(); };   // ws v3 — 빈에서 온 제품 카드면 「‹ Back」 을 남긴다
   const q0 = imsParam("q");
   if(q0){ scan.value = q0; search(q0); }
   // ws v2 — 카메라 단추: 손가락 화면 + 카메라를 쓸 수 있을 때만(데스크톱 스캐너 화면은 그대로)
