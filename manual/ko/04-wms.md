@@ -428,7 +428,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-stock-lookup"></a>
 ## 재고 찾아보기
-<!-- screen: wms-stock.html · BUILD 2026-11-13 · ws v2 ; ims-label.js · lbl v1b -->
+<!-- screen: wms-stock.html · BUILD 2026-12-09 · ws v2a ; ims-label.js · lbl v1b -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -455,6 +455,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 - 화면은 이 컴퓨터에서 마지막으로 고른 크기 · 항목과 돌린 방향을 기억합니다. 다른 컴퓨터에서는 처음 한 번 다시 맞춰 주세요.
 
 **알아 둘 것**
+- 찾기가 실패하면 화면이 한 번 더 스스로 해 봅니다. 그래도 실패하면 빨간 칸에 까닭이 나옵니다 — **Try again** 을 누르세요.
 - **Value**(금액) 줄은 `cost` 권한이 있는 사람에게만 보입니다.
 - "Opening stock from the starting count is not listed as a movement here."(처음 센 기초 재고는 움직임으로 나오지 않는다)
 - 오피스는 같은 숫자를 [재고 찾기](03-inventory.md#stock-availability)에서 봅니다.

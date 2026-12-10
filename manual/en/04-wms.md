@@ -428,7 +428,7 @@ The window says whether the PO "stays open" for more or "closes on confirm".
 
 <a id="wms-stock-lookup"></a>
 ## Look up stock
-<!-- screen: wms-stock.html · BUILD 2026-11-13 · ws v2 ; ims-label.js · lbl v1b -->
+<!-- screen: wms-stock.html · BUILD 2026-12-09 · ws v2a ; ims-label.js · lbl v1b -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -455,6 +455,7 @@ On a phone or tablet, a **📷 Camera** button shows next to the scan box (not o
 - The screen remembers the last size, the fields and the turn on this computer. On another computer, set them once again.
 
 **Good to know**
+- If a lookup fails, the screen tries once more by itself. If it still fails, the red box says why — tap **Try again**.
 - The **Value** line shows only for people with the `cost` key.
 - "Opening stock from the starting count is not listed as a movement here."
 - The office sees the same numbers on [Stock Availability](03-inventory.md#stock-availability).
