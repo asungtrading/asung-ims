@@ -90,6 +90,7 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 - Add shipping fees and other charges → [Shipping fees and other charges](01-sales.md#sales-charges)
 - Add a charge after packing (needs the master key) → [Shipping fees and other charges](01-sales.md#sales-charges)
 - Ship and invoice → [Ship & invoice](01-sales.md#sales-ship-invoice)
+- Find out why freight will not quote or book (Shipping check) → [Ship & invoice](01-sales.md#sales-ship-invoice)
 - Quote and book Freightcom when the warehouse could not, or the quote was wrong (booking needs the `freight_booking` key) → [Freightcom — quote, book and label](04-wms.md#wms-freightcom)
 - Change the delivery address after the warehouse finalized → [Change the ship-to of a packed order](01-sales.md#sales-change-ship-to)
 - Follow Freightcom shipments → [Freightcom — shipment board](01-sales.md#sales-freightcom)
@@ -170,6 +171,7 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 - Send the daily cost of goods → [QuickBooks — cost of goods (daily journal)](01-sales.md#sales-quickbooks-cost)
 - Match IMS accounts, tax rules, customers, suppliers and products to QuickBooks → [QuickBooks matching](07-settings.md#set-qbo-matching)
 - Choose the accounts for supplier invoice lines → [QuickBooks matching — Supplier invoice lines](07-settings.md#set-qbo-supplier-lines)
+- Match a supplier's printed total by a few cents (rounding line) → [Record the supplier's invoice](02-purchasing.md#purch-invoice)
 - See whether QuickBooks is connected → [QuickBooks — the connection](07-settings.md#set-qbo-connect)
 
 ### Freight
@@ -258,6 +260,7 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 - See who can change what in Settings → [What is in Settings](07-settings.md#set-start)
 - Add or change staff → [Staff](07-settings.md#set-staff)
 - Keep the lists: brands, units, payment terms, bins, carriers, services → [Lists: brands, units, payment terms, bins, carriers, services](07-settings.md#set-master)
+- Set the walking order of bins → [Bin route](07-settings.md#set-bin-route)
 - Set the customer markup on Freightcom quotes → [Shipping quotes](07-settings.md#set-shipping-quotes)
 - Set which carriers come for pickups, and their cutoffs → [Carrier pickups](07-settings.md#set-carrier-pickups)
 - Make deals and order discounts → [Discount rules and deals](07-settings.md#set-deals)
@@ -287,4 +290,4 @@ Everyone also uses the work in [How to use this chapter](#role-start).
 
 **Keys**: the admin role (see [Roles and keys](00-getting-started.md#start-roles-keys)).
 
-<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733 -->
+<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733, 2013, 2022, 2027 -->

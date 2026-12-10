@@ -5,17 +5,18 @@
 
 <a id="set-start"></a>
 ## What is in Settings
-<!-- screen: ims-auth.js · BUILD nav v29 ; settings.html · BUILD 2026-11-11 · set v18 ; system-check.html · BUILD 2026-10-24 · sc v2 -->
+<!-- screen: ims-auth.js · BUILD nav v29 ; settings.html · BUILD 2026-12-09 · set v22 · dk1 ; system-check.html · BUILD 2026-10-24 · sc v2 -->
 <!-- who: manager, admin -->
 
 **What it is**
-**Settings ▾** holds the lists and switches the rest of IMS uses: staff, brands, bins, carriers, warehouses, deals, document layouts, freight quotes and the QuickBooks connection. The web shops are under **Integrations ▾** › **Shopify Stores**. Most people only look; a few can change.
+**Settings ▾** holds the lists and switches the rest of IMS uses: staff, brands, bins, the bin route, carriers, warehouses, deals, document layouts, freight quotes and the QuickBooks connection. The web shops are under **Integrations ▾** › **Shopify Stores**. Most people only look; a few can change.
 
 **Who can change what**
 
 | Screen | You see it with | You can change it with |
 |---|---|---|
 | **Settings** — lists, including **Warehouse** | the `master` key | the `master` key at write |
+| **Settings** — Bin route | the `master` key | the `master` key at write |
 | **Settings** — Shipping quotes · Carrier pickups | the `master` key | the `master` key at write |
 | **Settings** — Backorder emails · Documents · Google Drive | the `master` key | different for each part — see its section |
 | **Settings** — QuickBooks | the `master` key | admins only |
@@ -23,7 +24,7 @@
 | **Staff** | the `staff` key | the `staff` key at write, for people below your role |
 | **Discount Rules** | the `master` key | the `master` key at write |
 | **Price Lists** | the `master` key (with the `sales` key, from a customer's **Price list** link) | the `master` key at write |
-| **Settings** — QuickBooks matching, with Supplier invoice lines | the `master` key and the QuickBooks key (`qbo`) | the QuickBooks key at write |
+| **Settings** — QuickBooks matching, with Supplier invoice lines | the `master` key and the QuickBooks key (`qbo`) | the QuickBooks key at write — the **Rounding limit** there: the `master` key at write |
 | **Shopify Stores** | the `shopify` key | the `shopify` key at write — check, link and push · admins add, change and pair stores |
 | **System Check** | no key | — it only shows |
 
@@ -31,7 +32,7 @@ For the keys themselves, see [Roles and keys](00-getting-started.md#start-roles-
 
 **The sections**
 - [Staff](#set-staff)
-- [Lists: brands, units, payment terms, bins, carriers, services](#set-master)
+- [Lists: brands, units, payment terms, bins, carriers, services](#set-master) · [Bin route](#set-bin-route)
 - [Shipping quotes](#set-shipping-quotes) · [Carrier pickups](#set-carrier-pickups)
 - [Discount rules and deals](#set-deals) · [Coupons](#set-coupons) · [Price lists](#set-price-lists)
 - [Surcharge groups](#set-surcharge)
@@ -87,7 +88,7 @@ The new person signs in and sets their own password with **Change Password** (se
 
 <a id="set-master"></a>
 ## Lists: brands, units, payment terms, bins, carriers, services
-<!-- screen: settings.html · BUILD 2026-11-12 · set v18a ; ims-label.js · lbl v1b -->
+<!-- screen: settings.html · BUILD 2026-12-09 · set v22 · dk1 ; ims-label.js · lbl v1b -->
 <!-- who: manager, admin -->
 
 **What it is**
@@ -110,6 +111,7 @@ The new person signs in and sets their own password with **Change Password** (se
 | **Account** | Accounts, by code. **Currency** "is set only on foreign-currency payable and receivable accounts — empty means CAD" | look only |
 | **Warehouse** | Branches — "the shipping contact and Freightcom account are used for freight quotes" | edit the shipping contact, Freightcom account, time zone and closing time |
 | **Bin** | Shelf places in each branch — "Thousands of bins — search for the one you need" | add · switch off and on · mark B-grade · print labels |
+| **Bin route** | "The walking order of bins in each warehouse — picking follows it" | change the order — see [Bin route](#set-bin-route) |
 | **Carrier** | "Picked at Ship & invoice — the kind decides email and tracking" | add · edit |
 | **Service** | "Billed on service orders as quantity × unit price — tax follows the order" | add · edit |
 
@@ -141,6 +143,7 @@ Names cannot be changed. To rename, switch the old one off and add a new one.
 - **Staging** — "A staging spot (dock, receiving area), not a shelf".
 - **Mark B-grade** makes it a B-grade bin. "The bin must be empty in the books first." **Unmark B-grade** makes it a regular bin again — move its B-grade stock out first (see [B-grade stock](03-inventory.md#stock-bgrade)).
 - **Print labels…** prints barcode labels for many bins at once (see [Print barcode labels](03-inventory.md#stock-labels)).
+- A new bin starts under **Not on the route** on **Bin route** — give it its place there (see [Bin route](#set-bin-route)).
 
 **Warehouse**
 Freight quotes and bookings use these. Press **Edit** on a warehouse (a switched-off warehouse has none).
@@ -165,6 +168,35 @@ Freight quotes and bookings use these. Press **Edit** on a warehouse (a switched
 4. Press **Save**.
 
 <!-- SCREENSHOT: set-master-1 · Settings with the lists on the left and Payment Term open -->
+
+<a id="set-bin-route"></a>
+## Bin route
+<!-- screen: settings.html · BUILD 2026-12-09 · set v22 · dk1 -->
+<!-- who: manager -->
+
+**What it is**
+**Settings** › **Bin route** is "The walking order of bins in each warehouse — picking follows it". Pick lines, the split preview on **Split & Waves** and the bin list at put away all follow it. Everyone with the `master` key sees it. "Only staff with master rights can change the route."
+
+**The three lists**
+- **On the route** — "# is the place on the walk. Stock is what the books say is in the bin now (Empty = nothing on the books)."
+- **Not on the route** — "Bins that were never given a place — new bins land here." While there are any, a yellow line says so: "They come last in pick lists until you give them a place."
+- **Taken off** — "Bins taken off the route on purpose (e.g. a shelf that was removed). They come last in pick lines."
+- Switched-off bins are not listed — "they keep their place and come back when switched on under Bin."
+
+**How — Managers and above: change the order**
+1. Choose the warehouse at the top.
+2. Find the bins with **Find a bin** and the stock filter (**All bins**, **Empty**, **With stock**, **Negative stock**).
+3. Tick the bins to move. You can tick several.
+4. Press **after this** on the row they should follow — or type that bin in **Put after** and press **Move**. **To the front** puts them first.
+5. **Take off the route** moves the ticked bins to **Taken off**. To bring them back, tick them and put them after a bin.
+- **Clear** unticks everything.
+
+**Good to know**
+- **Download CSV** — "Every bin of this warehouse in route order", with its stock.
+- Stock here is the books, not a count. If a bin looks wrong, count it and fix it with a stock adjustment (see [Stock adjustments](03-inventory.md#stock-adjustments)).
+- A warehouse with no route yet (Edmonton) has its bins under **Not on the route**, and its pick lines keep the zone and bin order.
+
+<!-- SCREENSHOT: set-bin-route-1 · Bin route: On the route with a few bins ticked and the Put after bar -->
 
 <a id="set-shipping-quotes"></a>
 ## Shipping quotes
@@ -636,29 +668,34 @@ A send on **Integrations ▾** › **QuickBooks** fails, for example "IMS freigh
 
 <a id="set-qbo-supplier-lines"></a>
 ## QuickBooks matching — Supplier invoice lines
-<!-- screen: settings.html · BUILD 2026-11-11 · set v18 -->
+<!-- screen: settings.html · BUILD 2026-12-09 · set v22 · dk1 -->
 <!-- who: accounting, admin -->
 
 **What it is**
-**Settings** › **QuickBooks matching** › **Supplier invoice lines** sets "The QuickBooks account for the lines of a supplier invoice that are not products, used when IMS sends the invoice as a Bill." There are two:
+**Settings** › **QuickBooks matching** › **Supplier invoice lines** sets "The QuickBooks account for the lines of a supplier invoice that are not products, used when IMS sends the invoice as a Bill." There are three:
 - **Charge lines** — "Freight or handling the supplier puts on its own invoice. Booked as a cost straight away — it does not change product cost. Carrier and customs bills stay under Purchasing → Charges."
 - **Other lines** — "Lines on a supplier invoice that are neither products nor charges."
+- **Rounding lines** — "Amount rounding on a supplier invoice or credit note — a few cents the supplier rounded differently, not tax. Sent with no tax (Out of Scope). Tax rounding goes with the tax, not here." Its list has no cost of goods sold accounts.
 
-Both start on **_95_ Purchase Non Stock - COS**. "Product lines always go to Goods invoiced not received."
+**Charge lines** and **Other lines** start on **_95_ Purchase Non Stock - COS**. "Product lines always go to Goods invoiced not received."
 
 **Who**
 - The QuickBooks key (`qbo`) at read: look only ("Only staff with the QuickBooks (write) key can change these.").
 - The QuickBooks key at write: change and **Save**.
+- The **Rounding limit**: only the `master` key at write.
 
 **How**
 1. Open **Settings** › **QuickBooks matching** and find **Supplier invoice lines**.
-2. Choose an account for **Charge lines** or **Other lines** and press **Save**. "Saved — charge lines now go to …". Under each line you see who changed it last, or "Not changed yet".
+2. Choose an account for **Charge lines**, **Other lines** or **Rounding lines** and press **Save**. "Saved — charge lines now go to …". Under each line you see who changed it last, or "Not changed yet".
 
 **Good to know**
 - Only cost of goods sold and expense accounts that are switched on and linked to QuickBooks are in the list. An account already chosen that no longer qualifies shows "(current · not allowed)".
 - "The tax on these lines is sent with them, so it is claimed back as usual."
 - "Lines marked not payable are left out of the Bill." QuickBooks then owes the same as IMS (see [Record the supplier's invoice](02-purchasing.md#purch-invoice)).
 - A change counts for Bills sent from then on. Bills already sent are not sent again.
+
+**Rounding limit**
+"Largest tax or amount rounding allowed on one supplier document" — ±0.05 unless changed (0.01 – 1.00). "A bigger gap between our total and the supplier's printed total means a line or the printed total is wrong — it cannot be put on a rounding line." To change it: type the amount, press **Save** and confirm. How it is used: [Record the supplier's invoice](02-purchasing.md#purch-invoice).
 
 <a id="set-system-check"></a>
 ## System Check
@@ -684,4 +721,4 @@ When a screen or button is missing, or IMS does not open as it should.
 2. Take a screenshot of the whole page.
 3. Send it with your question (see [Getting help](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026 -->

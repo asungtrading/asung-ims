@@ -525,7 +525,7 @@ Service lines — final-sale items and the lines of a service order — are not 
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-09 · so fc v2 · dk2 -->
 <!-- who: office -->
 
 **What it is**
@@ -545,10 +545,21 @@ As soon as a **Finalized** order is ready to go. Usually the warehouse has alrea
 8. Press **Ship & invoice** and confirm. This cannot be undone here.
 9. The result shows **Invoice**, **Amount due** and **Still owed**, with **Print invoice** and **Email invoice…** buttons.
 
+**When the freight will not quote or book — Shipping check**
+1. Open the **Freight** box. At its bottom, **Shipping check** says what is in the way and what to press.
+2. A "✕" line stops the next step; a "!" line is a note. Under each, "→" says what to do. Do that.
+3. "✓ Shipping check: ready for …" means the next step can go ahead.
+- It checks again when you tick or untick orders, and after a red message.
+- "Do not roll the order back or cancel it to get past this — follow the steps above."
+- When IMS does not know the refusal yet, it says so and the IMS administrator has already been told — leave the order as it is.
+- You can also ask Claude "Why can't SO-99001 book freight?" — it gives the same answer.
+
 **Several orders on one invoice**
 1. In the same window, open **Other packed orders for …** — finalized orders of the same bill-to and currency (up to 30).
-2. Tick the orders that ship together. Each one gets its own freight, carrier, tracking number and notes.
-3. **Preview**, then **Ship & invoice**. "Orders invoiced together go on one invoice for this bill-to (or one per store, if the customer is set to split by store)."
+2. Tick the orders that ship together. Orders that share boxes or pallets with this one are ticked by themselves: "SO-99002 shares boxes or pallets with SO-99001 — ticked, they ship together." One that is not packed yet must be finished first.
+3. **Get freight quotes** (or **Quote again**) quotes this order and the ticked orders — no others. If the ticked orders are not the ones on the quote, the **Freight** box says so and booking waits: "The ticked orders are not the ones on this quote — press Quote again first, then book."
+4. When the booking is made, every order on it gets the same carrier and tracking number. The freight goes on one order only — choose it in **Freight goes on**. Orders that are not on one shipment each keep their own freight, carrier, tracking number and notes.
+5. **Preview**, then **Ship & invoice**. "Orders invoiced together go on one invoice for this bill-to (or one per store, if the customer is set to split by store)."
 
 **Carrier types**
 - A carrier: "A tracking number is needed."
@@ -571,6 +582,7 @@ As soon as a **Finalized** order is ready to go. Usually the warehouse has alrea
 - Under the preview, **Applied automatically when the invoice is issued** shows what the invoice will take by itself: **Prepaid for this order**, **Credit used** and **Money on account used**, then **Amount due** — the same amounts the invoice gets. When the orders make several invoices, each has its own line (**Invoice 1**, **Invoice 2** …). "Nothing is applied automatically" means the whole amount stays due.
 - A credit note that goes back to a card through Shopify is not used: "⚠ Credit CR-99001 (…) is not used on this invoice automatically — it goes back to the card through Shopify." See [Credit notes](#sales-credits).
 - **Last PROFORMA**: when a Ship Ready (PROFORMA) was emailed to the customer, the **Freight** box shows its freight. "The invoice freight follows the PROFORMA the customer was sent. The new quote is only for booking." When there is a new quote too, choose **Use PROFORMA freight** (the default) or **Use new quote** — each shows its amount, and the one in use has ✓. When the PROFORMA cannot be used, the box says why — for example "the ship-to changed after it was sent — not used" or "the email failed — not used".
+- When an order on a freight quote is cancelled, that quote is closed. The other orders on it start again with **Get freight quotes**. A booking already made is left as it is.
 - The Freight box also shows the Freightcom pickup and delivery status — see [Freightcom — quote, book and label](04-wms.md#wms-freightcom). After the order ships, the order still shows the delivery status under **Carrier**. All bookings: [Freightcom — shipment board](#sales-freightcom).
 
 **The customer wants to take items off before shipping**
@@ -1323,7 +1335,7 @@ IMS emails the applicant when you approve or reject — from ims@asung.ca; repli
 
 <a id="sales-cancel"></a>
 ## Cancel an order
-<!-- screen: so.html · BUILD 2026-12-01 · so wl v4 -->
+<!-- screen: so.html · BUILD 2026-12-09 · so fc v2 · dk2 -->
 <!-- who: sales, manager -->
 
 **What it is**
@@ -1340,6 +1352,7 @@ Cancelling closes an order for good and keeps it on record. It is for a confirme
 - Reserved stock is released for other orders.
 - A coupon used by the order can be used again.
 - The order shows **Cancelled**. There is no undo.
+- If the order was on a Freightcom quote that is not booked yet, that quote is closed. Other orders on it are quoted again with **Get freight quotes**. A booked shipment is left as it is, and IMS raises an alert.
 
 **Web orders — cancel in IMS, Shopify follows**
 - Cancel a web order here in IMS. Do not delete or cancel it in Shopify.
@@ -1424,4 +1437,4 @@ Most sales screens can download a spreadsheet (CSV).
 - **Orders** splits each order's money like the invoice list: **Lines**, **Order discount**, **Freight & charges**, **Surcharge**, **Before tax**, **Tax**, **Total incl. tax**, **Currency**.
 - These files are for internal use. Send customers the printed documents (see [Print and email](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022 -->

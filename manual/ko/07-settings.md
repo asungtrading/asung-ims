@@ -5,17 +5,18 @@
 
 <a id="set-start"></a>
 ## Settings 에 있는 것
-<!-- screen: ims-auth.js · BUILD nav v29 ; settings.html · BUILD 2026-11-11 · set v18 ; system-check.html · BUILD 2026-10-24 · sc v2 -->
+<!-- screen: ims-auth.js · BUILD nav v29 ; settings.html · BUILD 2026-12-09 · set v22 · dk1 ; system-check.html · BUILD 2026-10-24 · sc v2 -->
 <!-- who: manager, admin -->
 
 **무엇인가**
-**Settings ▾** 에는 IMS 의 다른 곳이 쓰는 목록과 스위치가 있습니다: 직원 · 브랜드 · bin · 운송사 · 창고 · 딜 · 문서 양식 · 운임 견적 · QuickBooks 연결. 웹 가게는 **Integrations ▾** › **Shopify Stores** 에 있습니다. 대부분은 보기만 하고, 몇 사람만 바꿉니다.
+**Settings ▾** 에는 IMS 의 다른 곳이 쓰는 목록과 스위치가 있습니다: 직원 · 브랜드 · bin · bin 동선 · 운송사 · 창고 · 딜 · 문서 양식 · 운임 견적 · QuickBooks 연결. 웹 가게는 **Integrations ▾** › **Shopify Stores** 에 있습니다. 대부분은 보기만 하고, 몇 사람만 바꿉니다.
 
 **누가 무엇을 바꾸나**
 
 | 화면 | 보려면 | 바꾸려면 |
 |---|---|---|
 | **Settings** — 목록(**Warehouse** 포함) | `master` 권한 | `master` 권한 write |
+| **Settings** — Bin route | `master` 권한 | `master` 권한 write |
 | **Settings** — Shipping quotes · Carrier pickups | `master` 권한 | `master` 권한 write |
 | **Settings** — Backorder emails · Documents · Google Drive | `master` 권한 | 부분마다 다름 — 그 절을 본다 |
 | **Settings** — QuickBooks | `master` 권한 | admin 만 |
@@ -23,7 +24,7 @@
 | **Staff** | `staff` 권한 | `staff` 권한 write · 나보다 낮은 역할의 사람만 |
 | **Discount Rules** | `master` 권한 | `master` 권한 write |
 | **Price Lists** | `master` 권한(`sales` 권한은 고객의 **Price list** 링크로) | `master` 권한 write |
-| **Settings** — QuickBooks matching(Supplier invoice lines 포함) | `master` 권한과 QuickBooks 권한(`qbo`) | QuickBooks 권한 write |
+| **Settings** — QuickBooks matching(Supplier invoice lines 포함) | `master` 권한과 QuickBooks 권한(`qbo`) | QuickBooks 권한 write — 거기 **Rounding limit** 은 `master` 권한 write |
 | **Shopify Stores** | `shopify` 권한 | `shopify` 권한 write — 연결 확인 · 잇기 · 보내기 · 가게 더하기 · 고치기 · 짝 맞추기는 admin |
 | **System Check** | 권한 없이 | — 보여 주기만 한다 |
 
@@ -31,7 +32,7 @@
 
 **절**
 - [직원](#set-staff)
-- [목록: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스](#set-master)
+- [목록: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스](#set-master) · [Bin route(bin 동선)](#set-bin-route)
 - [운임 견적](#set-shipping-quotes) · [운송사 픽업](#set-carrier-pickups)
 - [할인 규칙과 딜](#set-deals) · [쿠폰](#set-coupons) · [가격표](#set-price-lists)
 - [Surcharge 그룹](#set-surcharge)
@@ -87,7 +88,7 @@
 
 <a id="set-master"></a>
 ## 목록: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스
-<!-- screen: settings.html · BUILD 2026-11-12 · set v18a ; ims-label.js · lbl v1b -->
+<!-- screen: settings.html · BUILD 2026-12-09 · set v22 · dk1 ; ims-label.js · lbl v1b -->
 <!-- who: manager, admin -->
 
 **무엇인가**
@@ -110,6 +111,7 @@
 | **Account** | 계정(코드로). **Currency** 는 "is set only on foreign-currency payable and receivable accounts — empty means CAD"(외화 미지급 · 미수 계정에만 있다 — 비면 CAD) | 보기만 |
 | **Warehouse** | 브랜치 — "the shipping contact and Freightcom account are used for freight quotes"(출고 연락처와 Freightcom 계정을 운임 견적에 쓴다) | 출고 연락처 · Freightcom 계정 · 시간대 · 닫는 시각 고치기 |
 | **Bin** | 브랜치마다 선반 자리 — "Thousands of bins — search for the one you need"(bin 이 수천 개 — 찾아서 쓴다) | 더하기 · 끄기 · 켜기 · B급 표시 · 라벨 인쇄 |
+| **Bin route** | "The walking order of bins in each warehouse — picking follows it"(창고마다 bin 을 걷는 순서 · 픽이 따른다) | 순서 바꾸기 — [Bin route(bin 동선)](#set-bin-route) |
 | **Carrier** | "Picked at Ship & invoice — the kind decides email and tracking"(Ship & invoice 에서 고른다 — 종류가 메일 · 송장을 정한다) | 더하기 · 고치기 |
 | **Service** | "Billed on service orders as quantity × unit price — tax follows the order"(서비스 오더에 수량 × 단가로 · 세금은 오더를 따른다) | 더하기 · 고치기 |
 
@@ -141,6 +143,7 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 - **Staging** — "A staging spot (dock, receiving area), not a shelf"(선반이 아니라 도크 · 받는 자리)
 - **Mark B-grade** 는 B급 bin 으로 만듭니다. "The bin must be empty in the books first."(먼저 장부에서 비어 있어야 한다) **Unmark B-grade** 는 보통 bin 으로 되돌립니다 — B급 재고를 먼저 옮깁니다([B급 재고](03-inventory.md#stock-bgrade)).
 - **Print labels…** 는 bin 여러 개의 바코드 라벨을 한 번에 찍습니다([바코드 라벨 찍기](03-inventory.md#stock-labels)).
+- 새 bin 은 **Bin route** 의 **Not on the route** 에서 시작합니다 — 거기서 자리를 줍니다([Bin route(bin 동선)](#set-bin-route)).
 
 **Warehouse**
 운임 견적 · 예약이 이 값을 씁니다. 창고 줄의 **Edit** 를 누릅니다(꺼진 창고에는 없음).
@@ -165,6 +168,35 @@ Currency · Account 는 보기만 합니다. 창고는 여기서 더하지 않�
 4. **Save** 를 누릅니다.
 
 <!-- SCREENSHOT: set-master-1 · 왼쪽 목록과 Payment Term 이 열린 Settings -->
+
+<a id="set-bin-route"></a>
+## Bin route(bin 동선)
+<!-- screen: settings.html · BUILD 2026-12-09 · set v22 · dk1 -->
+<!-- who: manager -->
+
+**무엇인가**
+**Settings** › **Bin route** 는 "The walking order of bins in each warehouse — picking follows it"(창고마다 bin 을 걷는 순서 · 픽이 따른다)입니다. 픽 라인, **Split & Waves** 의 나누기 미리 보기, 풋어웨이의 bin 목록이 모두 이 순서를 따릅니다. `master` 권한이 있으면 볼 수 있습니다. "Only staff with master rights can change the route."(바꾸기는 master 권한 write 만)
+
+**목록 셋**
+- **On the route**(동선 위) — "# is the place on the walk. Stock is what the books say is in the bin now (Empty = nothing on the books)."(# 는 걷는 자리 · 재고는 지금 장부의 값 · Empty = 장부에 없음)
+- **Not on the route**(동선 밖) — "Bins that were never given a place — new bins land here."(자리를 받은 적 없는 bin · 새 bin 이 여기로 온다) 이런 bin 이 있으면 노란 줄이 알립니다: "They come last in pick lists until you give them a place."(자리를 줄 때까지 픽리스트 맨 뒤)
+- **Taken off**(뺀 칸) — "Bins taken off the route on purpose (e.g. a shelf that was removed). They come last in pick lines."(일부러 뺀 bin · 예: 없앤 선반 · 픽 라인 맨 뒤)
+- 꺼진 bin 은 나오지 않습니다 — "they keep their place and come back when switched on under Bin."(자리는 남고 Bin 에서 다시 켜면 돌아온다)
+
+**어떻게 — 매니저 이상: 순서 바꾸기**
+1. 위에서 창고를 고릅니다.
+2. **Find a bin** 과 재고 거르기(**All bins** · **Empty** · **With stock** · **Negative stock**)로 bin 을 찾습니다.
+3. 옮길 bin 을 체크합니다. 여러 개를 체크할 수 있습니다.
+4. 그 뒤에 올 줄의 **after this** 를 누릅니다 — 또는 **Put after** 에 그 bin 을 적고 **Move** 를 누릅니다. **To the front** 는 맨 앞으로 보냅니다.
+5. **Take off the route** 는 체크한 bin 을 **Taken off** 로 보냅니다. 되돌리려면 체크하고 어떤 bin 뒤에 넣습니다.
+- **Clear** 는 체크를 모두 풉니다.
+
+**알아 둘 것**
+- **Download CSV** — "Every bin of this warehouse in route order"(이 창고의 모든 bin 을 동선 순서로) · 재고 함께
+- 여기 재고는 장부 값이지 센 값이 아닙니다. bin 이 이상해 보이면 세어 보고 재고 조정으로 고칩니다([재고 조정](03-inventory.md#stock-adjustments)).
+- 아직 동선이 없는 창고(에드먼턴)는 bin 이 모두 **Not on the route** 에 있고, 픽 라인은 존 · bin 순서를 그대로 씁니다.
+
+<!-- SCREENSHOT: set-bin-route-1 · Bin route: On the route 에서 bin 몇 개를 체크하고 Put after 줄이 나온 모습 -->
 
 <a id="set-shipping-quotes"></a>
 ## 운임 견적(Shipping quotes)
@@ -636,29 +668,34 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 
 <a id="set-qbo-supplier-lines"></a>
 ## QuickBooks matching — 공급처 인보이스 줄
-<!-- screen: settings.html · BUILD 2026-11-11 · set v18 -->
+<!-- screen: settings.html · BUILD 2026-12-09 · set v22 · dk1 -->
 <!-- who: accounting, admin -->
 
 **무엇인가**
-**Settings** › **QuickBooks matching** › **Supplier invoice lines** 는 IMS 가 공급처 인보이스를 Bill 로 보낼 때 **상품이 아닌 줄**이 갈 QuickBooks 계정을 정합니다. 둘입니다:
+**Settings** › **QuickBooks matching** › **Supplier invoice lines** 는 IMS 가 공급처 인보이스를 Bill 로 보낼 때 **상품이 아닌 줄**이 갈 QuickBooks 계정을 정합니다. 셋입니다:
 - **Charge lines** — 공급처가 자기 인보이스에 넣은 운임 · 취급비. 바로 비용으로 잡히고 상품 원가는 바꾸지 않습니다. 운송사 · 통관 청구서는 그대로 **Purchasing → Charges** 에서.
 - **Other lines** — 상품도 charge 도 아닌 공급처 인보이스 줄.
+- **Rounding lines** — "Amount rounding on a supplier invoice or credit note — a few cents the supplier rounded differently, not tax. Sent with no tax (Out of Scope). Tax rounding goes with the tax, not here."(공급처 인보이스 · 크레딧 노트의 금액 rounding — 세금이 아닌 몇 센트 · 세금 없이 보냄 · 세금 rounding 은 세금과 함께 가고 여기 아님) 목록에 매출원가 계정은 없습니다.
 
-둘 다 처음 값은 **_95_ Purchase Non Stock - COS** 입니다. 상품 줄은 늘 Goods invoiced not received 로 갑니다.
+**Charge lines** 와 **Other lines** 의 처음 값은 **_95_ Purchase Non Stock - COS** 입니다. 상품 줄은 늘 Goods invoiced not received 로 갑니다.
 
 **누가**
 - QuickBooks 권한(`qbo`) read: 보기만("Only staff with the QuickBooks (write) key can change these.")
 - QuickBooks 권한 write: 바꾸고 **Save**
+- **Rounding limit**: `master` 권한 write 만
 
 **어떻게**
 1. **Settings** › **QuickBooks matching** 을 열고 **Supplier invoice lines** 를 찾습니다.
-2. **Charge lines** 또는 **Other lines** 의 계정을 고르고 **Save** 를 누릅니다. "Saved — charge lines now go to …"(이제 그 계정으로 간다). 줄 아래에 마지막으로 바꾼 사람 · 때가 보입니다(없으면 "Not changed yet").
+2. **Charge lines** · **Other lines** · **Rounding lines** 의 계정을 고르고 **Save** 를 누릅니다. "Saved — charge lines now go to …"(이제 그 계정으로 간다). 줄 아래에 마지막으로 바꾼 사람 · 때가 보입니다(없으면 "Not changed yet").
 
 **알아 둘 것**
 - 목록에는 켜져 있고 QuickBooks 에 짝지은 매출원가 · 비용 계정만 나옵니다. 이미 골라 둔 계정이 조건에서 벗어나면 "(current · not allowed)" 로 보입니다.
 - 이 줄의 세금은 줄과 함께 보내므로 평소처럼 돌려받습니다.
 - **not payable** 로 표시한 줄은 Bill 에서 빠집니다 — QuickBooks 의 미지급이 IMS 와 같아집니다([공급처 인보이스 넣기](02-purchasing.md#purch-invoice)).
 - 바꾼 값은 그 뒤에 보내는 Bill 부터입니다. 이미 보낸 Bill 은 다시 보내지 않습니다.
+
+**Rounding limit(rounding 한도)**
+"Largest tax or amount rounding allowed on one supplier document"(공급처 문서 하나에 넣을 수 있는 가장 큰 세금 · 금액 rounding) — 바꾸지 않았으면 ±0.05(0.01 ~ 1.00). "A bigger gap between our total and the supplier's printed total means a line or the printed total is wrong — it cannot be put on a rounding line."(차이가 더 크면 라인이나 인쇄 합계가 틀린 것 — rounding 줄로 넣을 수 없다) 바꾸려면 금액을 적고 **Save** 를 누르고 확인합니다. 쓰는 법: [공급처 인보이스 넣기](02-purchasing.md#purch-invoice)
 
 <a id="set-system-check"></a>
 ## System Check
@@ -684,4 +721,4 @@ QuickBooks 가 연결을 받지 않게 되면 IMS 가 IMS 관리자에게 메일
 2. 페이지 전체를 캡처합니다.
 3. 질문과 함께 보냅니다([도움 받기](00-getting-started.md#start-getting-help)).
 
-<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950 -->
+<!-- rulings: 150, 151, 166, 231, 232, 283, 330, 331, 332, 343, 493, 518, 521, 526, 534, 538, 555, 563, 564, 636, 668, 687, 692, 707, 708, 709, 713, 714, 715, 719, 720, 721, 722, 723, 725, 732, 738, 764, 777, 790, 791, 792, 811, 814, 815, 816, 830, 836, 847, 848, 852, 857, 859, 867, 868, 869, 870, 871, 872, 934, 945, 951, 961, 983, 1136, 1693, 1694, 1695, 1696, 1697, 1699, 1703, 1704, 1705, 1706, 1707, 1946, 1948, 1950, 2011, 2013, 2014, 2026 -->

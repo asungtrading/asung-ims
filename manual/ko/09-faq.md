@@ -62,6 +62,9 @@ charge 로는 안 됩니다 — "A charge cannot be negative — money back is a
 ### Freightcom 예약은 창고가 하나요, 오피스가 하나요?
 보통은 창고가 **Fulfillment** 에서 Finalize 전에 합니다. 창고가 못 했거나 견적이 틀렸을 때, 배송지가 바뀌었을 때는 오피스가 **Ship & invoice** 에서 합니다. **Book** · **Cancel booking** 은 **Freight booking** 권한이 있어야 합니다. 라벨은 예약한 사람이 붙입니다([Freightcom — 견적 · 예약 · 라벨](04-wms.md#wms-freightcom)).
 
+### 운임 견적이나 예약이 거절돼요. 어떻게 하나요?
+**Freight** 칸을 열고 맨 아래 **Shipping check** 를 읽습니다 — 무엇이 막고 있고 무엇을 누를지 나옵니다. 오더를 롤백하거나 취소하지 않습니다. IMS 가 아직 모르는 거절이면 그렇다고 나오고, IMS 관리자에게 이미 알림이 갔습니다 — 오더를 그대로 둡니다. Claude 에게 "SO-99001 왜 운송 예약이 안 돼?" 라고 물어도 됩니다([Ship & invoice(출고 + 인보이스)](01-sales.md#sales-ship-invoice)).
+
 ### 창고가 Finalize 한 뒤 고객이 새 주소를 줬어요.
 **Ship & invoice** 창에서 바꾸고, 운임을 다시 견적 · 예약하고, 라벨을 바꿔 붙입니다([팩된 오더의 배송지 바꾸기](01-sales.md#sales-change-ship-to)).
 
@@ -90,6 +93,9 @@ sales 가 만든 고객은 기본 조건으로 시작하고, 매니저가 확인
 
 ### 초안 PO 를 지웠어요. 번호를 다시 쓰나요?
 아니요 — "The number … is not given to another order — it stays empty."(번호는 다른 오더에 주지 않고 비워 둔다)([PO 시작하기](02-purchasing.md#purch-new-po)).
+
+### 공급처 인보이스가 왜 확정되지 않나요?
+**Printed total** 이 적혀 있고 우리 계산과 같아야 합니다. 몇 센트 차이는 rounding 줄(**Add rounding line…**)로 넣습니다. 더 크면 라인이나 인쇄 합계가 틀린 것입니다([공급처 인보이스 넣기](02-purchasing.md#purch-invoice)).
 
 ### 서류가 왜 Google Drive 로 안 갔나요?
 admin 이 Drive 를 켠 뒤, 거기 정한 시작 날짜부터만 갑니다([공급처 서류 올리기](02-purchasing.md#purch-documents) · [Google Drive](07-settings.md#set-drive)).
@@ -150,7 +156,7 @@ Stock adjustments 권한이 있는 사람이 **More ▾** › **Settle in transi
 입고를 확정한 뒤에만 됩니다 — 리시빙 화면이나 **WMS Admin** 에서 입고 확정 권한이 있는 매니저 이상이, 또는 오피스의 **Purchase Receipts** 에서([풋어웨이(제자리에 넣기)](04-wms.md#wms-putaway) · [오피스 입고](02-purchasing.md#purch-receipts)).
 
 ### Freightcom 예약이 왜 거절되나요?
-창고에 **Contact** 와 **Phone**(10 자리)이 있어야 합니다(**Settings** › **Warehouse** › **Edit**). 예약에는 **Freight booking** 권한도 있어야 합니다([Freightcom — 견적 · 예약 · 라벨](04-wms.md#wms-freightcom)).
+**Freight** 칸 맨 아래 **Shipping check** 를 읽습니다 — 무엇이 막고 있고 어느 단추를 누를지 나옵니다. 오더를 롤백하거나 취소하지 않습니다. 흔한 까닭 둘: 창고에 **Contact** 와 **Phone**(10 자리)이 있어야 합니다(**Settings** › **Warehouse** › **Edit**). 예약에는 **Freight booking** 권한도 있어야 합니다([Freightcom — 견적 · 예약 · 라벨](04-wms.md#wms-freightcom)).
 
 ### bin 사이로 왜 못 옮기나요?
 Bin moves 권한이 필요하고, 사람마다 켭니다. 매니저에게 부탁합니다([bin 사이 재고 옮기기](04-wms.md#wms-bin-moves)).
@@ -238,4 +244,4 @@ Void 하고 새로 발행합니다([쿠폰](07-settings.md#set-coupons)).
 - 2025 년 11 월 이전 판매는 옛 시스템에서 옵니다: 문서 날짜로 세고, 모든 줄을 제품 줄로 세고, 고객을 잇지 못한 오더는 **(no customer)** 로 묶입니다. 옛 보고서에 제품 없이 남은 판매 줄은 **Product not recorded (old system)** 로 묶입니다 — 매출과 원가는 정확하고, 제품 · 브랜드는 모릅니다.
 - 매출 이익(GP)에는 원가가 필요합니다. 원가는 2022 년 2 월부터 모든 판매에 끊김 없이 있습니다. 원가를 모르는 판매 줄은 이익에서 빠집니다 — Claude 의 답에 시기마다 원가가 어디서 왔는지가 함께 나옵니다.
 
-<!-- rulings: 1308, 1311, 1321, 42, 709, 713, 714, 715, 719, 723, 725, 732, 736, 737, 739, 740, 742, 1064, 1105, 1109, 1259, 1596, 1615, 1733, 1734, 1735 -->
+<!-- rulings: 1308, 1311, 1321, 42, 709, 713, 714, 715, 719, 723, 725, 732, 736, 737, 739, 740, 742, 1064, 1105, 1109, 1259, 1596, 1615, 1733, 1734, 1735, 2022, 2027, 2030 -->

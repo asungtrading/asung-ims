@@ -90,6 +90,7 @@
 - 운임 · 그 밖의 비용 넣기 → [운임과 그 밖의 비용](01-sales.md#sales-charges)
 - 포장 뒤 비용 넣기 (master 권한 필요) → [운임과 그 밖의 비용](01-sales.md#sales-charges)
 - 출고하고 인보이스 → [Ship & invoice(출고 + 인보이스)](01-sales.md#sales-ship-invoice)
+- 운임 견적 · 예약이 왜 안 되나 보기(Shipping check) → [Ship & invoice(출고 + 인보이스)](01-sales.md#sales-ship-invoice)
 - Freightcom 견적 · 예약 (창고가 못 했거나 견적이 틀렸을 때 · 예약은 `freight_booking` 권한 필요) → [Freightcom — 견적 · 예약 · 라벨](04-wms.md#wms-freightcom)
 - 창고가 Finalize 한 뒤 배송지 바꾸기 → [팩된 오더의 배송지 바꾸기](01-sales.md#sales-change-ship-to)
 - Freightcom 쉽먼트 따라가기 → [Freightcom — 쉽먼트 보드](01-sales.md#sales-freightcom)
@@ -170,6 +171,7 @@
 - 하루 판매 원가 보내기 → [QuickBooks — 판매 원가(하루 분개)](01-sales.md#sales-quickbooks-cost)
 - IMS 계정 · 세금 규칙 · 고객 · 공급처 · 제품을 QuickBooks 와 짝짓기 → [QuickBooks matching(짝짓기)](07-settings.md#set-qbo-matching)
 - 공급처 인보이스 줄의 계정 고르기 → [QuickBooks matching — 공급처 인보이스 줄](07-settings.md#set-qbo-supplier-lines)
+- 공급처 인쇄 합계에 몇 센트 맞추기(rounding 줄) → [공급처 인보이스 넣기](02-purchasing.md#purch-invoice)
 - QuickBooks 가 이어져 있는지 보기 → [QuickBooks — 연결](07-settings.md#set-qbo-connect)
 
 ### 운임
@@ -258,6 +260,7 @@
 - Settings 에서 누가 무엇을 바꾸나 보기 → [Settings 에 있는 것](07-settings.md#set-start)
 - 직원 더하기 · 고치기 → [직원(Staff)](07-settings.md#set-staff)
 - 목록 관리: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스 → [목록: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스](07-settings.md#set-master)
+- bin 을 걷는 순서 정하기 → [Bin route(bin 동선)](07-settings.md#set-bin-route)
 - Freightcom 견적에 붙는 고객 마크업 정하기 → [운임 견적(Shipping quotes)](07-settings.md#set-shipping-quotes)
 - 픽업 오는 운송사와 마감 시각 정하기 → [운송사 픽업(Carrier pickups)](07-settings.md#set-carrier-pickups)
 - 딜 · 오더 할인 만들기 → [할인 규칙과 딜](07-settings.md#set-deals)
@@ -287,4 +290,4 @@ admin 은 매니저의 일도 합니다 — [매니저](#role-manager)를 봅니
 
 **권한**: admin 역할([역할과 권한](00-getting-started.md#start-roles-keys))
 
-<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733 -->
+<!-- rulings: 709, 713, 714, 715, 719, 723, 725, 732, 737, 739, 759, 763, 1598, 1599, 1733, 2013, 2022, 2027 -->

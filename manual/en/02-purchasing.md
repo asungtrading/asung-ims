@@ -150,7 +150,7 @@ Purchasing screens have no **Print ▾** — the rest is in **More ▾** (see [L
 
 <a id="purch-invoice"></a>
 ## Record the supplier's invoice
-<!-- screen: invoices.html · BUILD 2026-11-26 · inv cred v2a ; po.html · BUILD 2026-11-24 · po amt v1b -->
+<!-- screen: invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; po.html · BUILD 2026-11-24 · po amt v1b -->
 <!-- who: accounting, office -->
 
 **What it is**
@@ -158,7 +158,7 @@ When the supplier's invoice arrives, you enter it against the PO. Confirming it 
 
 **How**
 1. Open the PO and press **Create an invoice** (at the front on a confirmed PO, in **More ▾** on a draft).
-2. Type the **Number** "as printed on the document" (for example 99001), the **Document date**, the **Due date** and the **Printed total** (leave it blank if not known yet). The **Due date** comes from the payment term (document date + the term's days). Change it only when the invoice gives another date — IMS keeps the date you type.
+2. Type the **Number** "as printed on the document" (for example 99001), the **Document date**, the **Due date** and the **Printed total** (needed before you can confirm — leave it blank only until you have the document). The **Due date** comes from the payment term (document date + the term's days). Change it only when the invoice gives another date — IMS keeps the date you type.
 3. For each line, **On this invoice** starts with what is **Left to bill**. Change it to what the invoice bills. Press **Check**, then **Create**.
 4. The invoice opens on **Purchase Invoices & Credits** as a draft. **Add a line** and **Add lines from a PO** are at the front. **More ▾** › **Add a discount** adds a **Percent** or **Fixed amount** discount, as on a PO (see [Start a PO](#purch-new-po)).
 5. Press **Confirm** and OK.
@@ -169,8 +169,18 @@ It also releases the order to the warehouse. Anything not billed moves to a new 
 - Example: PO-99001 ordered 100. The invoice bills 60. PO-99001 keeps the 60 and the warehouse can receive them. PO-99001a takes the 40 and waits for the next invoice.
 - When everything is billed: "The whole order is billed — nothing was split off. The warehouse can receive it now."
 
-**Printed total**
-If the **Printed total** is empty, or does not match our calculation, IMS says so first ("⚠ No printed total" or "⚠ The printed total does not match … difference …"). Check the lines, or press OK to confirm anyway.
+**Printed total and rounding**
+The invoice is confirmed only when the **Printed total** is filled in and matches our calculation. Without it: "a document cannot be confirmed without it."
+When they differ by a few cents — usually the supplier rounded the tax differently:
+1. On the draft, press **Add rounding line…**. "For a few cents the supplier rounded differently (usually the tax)."
+2. **Tax rounding** starts at the difference (for example +0.01), and **Reason** is filled in (for example "Supplier tax 1,352.24 vs calc 1,352.23"). Use **Amount rounding** instead when the few cents are not tax.
+3. Check that it says "matches the printed total", then press **Save**.
+4. Press **Confirm**.
+- If you press **Confirm** first, IMS shows the difference and offers to open the rounding window.
+- Each amount is at most the rounding limit (±0.05 unless changed — see [QuickBooks matching — Supplier invoice lines](07-settings.md#set-qbo-supplier-lines)). A bigger difference: "That is more than rounding … check the lines, the discounts and the printed total." Fix the lines or the printed total.
+- **Edit rounding…** changes it and **Remove rounding** takes it off — on a draft only.
+- The list shows a "rounding" tag. The filter **Has a rounding line** finds them. **Rounding summary…** lists rounding by month "for the month-end HST tie-out".
+- Do not record a few cents of rounding as a charge — use the rounding line.
 
 **Fixed-amount discounts from the PO**
 - **Create an invoice** copies the PO's fixed amount as it is, together with the percent rows.
@@ -319,7 +329,7 @@ A charge is a bill from someone other than the supplier — freight, duty, broke
 
 <a id="purch-credits"></a>
 ## Supplier credits
-<!-- screen: invoices.html · BUILD 2026-11-26 · inv cred v2a -->
+<!-- screen: invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 -->
 <!-- who: accounting, office -->
 
 **What it is**
@@ -329,12 +339,13 @@ A supplier credit note lowers what we owe — for goods that did not come or a p
 1. Open the supplier's invoice and press **More ▾** › **Create a credit note**. The window shows a preview at once — nothing is saved yet. "Lines start at what is still owed as not received."
 2. Lines settled at receiving with no credit, still coming, not received yet, or already credited are listed grey with the reason, and left out.
 3. If nothing is left, it says so in large letters: **Nothing to credit — settled at receiving** or **Nothing to credit yet**. Close the window — or, for a price difference, create the draft and add the line yourself.
-4. Set the **Credit date** and, if you know it, the **Printed total**. The **Number** is "assigned when created". Press **Create draft**.
+4. Set the **Credit date** and the **Printed total** — "needed before the credit note can be confirmed". The **Number** is "assigned when created". Press **Create draft**.
 5. On the new draft, check each line and choose the reason: **Not received** or **Price difference**. **Add a line** adds one by hand.
 6. Press **Confirm**.
 - When the supplier sends their own credit note, type its number in **Supplier ref**.
 
 **Good to know**
+- A few cents of difference on a credit note: **Add rounding line…**, as on an invoice (see [Record the supplier's invoice](#purch-invoice)).
 - A confirmed credit can change the cost of the stock. IMS says how much ("Stock cost changed on … lines"), and what waits for the goods to arrive.
 - A credit note cannot be deleted. Cancel it instead (see [Cancel, restore or delete](#purch-undo)).
 - The filter **Credit due only** shows credits not used up yet.
@@ -532,4 +543,4 @@ Filters: invoices — **Invoices**, **Credits**, **Unpaid only**, **Credit due o
 - On **Reorder Planner**: **↓ CSV** (the order list or all products, for one supplier or all), **↓ Dead Stock CSV** and **↓ Forecast CSV**.
 - SKUs and barcodes open in Excel as text.
 
-<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760, 1953 -->
+<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760, 1953, 2024, 2025, 2026, 2027, 2028, 2030 -->

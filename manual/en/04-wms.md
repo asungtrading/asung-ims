@@ -51,7 +51,7 @@ Tasks given to you and notices sent to you on the IMS calendar also show in WMS,
 
 <a id="wms-waves"></a>
 ## Split orders into batches and waves
-<!-- screen: wms-manager.html · BUILD 2026-11-02 · wm v1.3 ; wms-picklist.js -->
+<!-- screen: wms-manager.html · BUILD 2026-12-09 · wm v1.6a ; wms-picklist.js -->
 <!-- who: manager -->
 
 **What it is**
@@ -74,13 +74,16 @@ When the office presses **Release to WMS**, the order appears on **Split & Waves
 - Filter by warehouse (**All**, TOR, EDM) or by price tier (**All tiers**).
 - Transfers between warehouses show with the tag **Transfer** and are split the same way.
 - Packing and fulfillment check every tote of a wave as its own order.
+- **Preview** puts hair and skin care lines and the other lines in separate batches first — tagged **Hair & skin care** and **Tools & other**. Inside each, lines go in walking order (see [Bin route](07-settings.md#set-bin-route)) and are cut at max lines and max units. Lines whose bin has no place on the route (and every Edmonton line) come after, by zone and bin.
+- If the categories cannot be read: "Could not read product categories — split by route only (hair & skin care not separated)".
+- On the pick list, **Zones** lists the zones in walking order, and the order's **Shipping notes** print in a box.
 - **Combos stay in one batch.** The items of one combo are kept together in the preview, tagged "for CB-…" ("Part of a combo — kept in one batch with its other items"). The group sits where its first item is on the walk, and it is never cut — even if it is bigger than max lines or max units. A batch that would split a combo is refused: "CB-99001 on SO-99001 must stay in one split — its items are in splits 1 and 2 — nothing was saved".
 
 <!-- SCREENSHOT: wms-waves-1 · Split with max lines and max units filled and the batch preview -->
 
 <a id="wms-picking"></a>
 ## Pick an order
-<!-- screen: wms-picker.html · BUILD 2026-10-30 · pk v1.6 -->
+<!-- screen: wms-picker.html · BUILD 2026-12-09 · pk v1.8a -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -111,7 +114,8 @@ When your manager has made batches on **Split & Waves** and the pick lists are o
 Each one goes to [WMS Admin](#wms-admin). You keep picking.
 
 **Good to know**
-- **🖨 Print** reprints the pick list.
+- Lines come in walking order (see [Bin route](07-settings.md#set-bin-route)). Lines whose bin has no place on the route come last.
+- **🖨 Print** reprints the pick list, with the order's **Shipping notes** and **Zones** in walking order.
 - Transfers between warehouses are picked the same way (see [Transfers between warehouses](03-inventory.md#stock-transfers)). The transfer number shows where the order number is, and the destination warehouse where the customer name is.
 - A line marked "Part of a combo" is picked like any item. The combo is put together later.
 - A sealed combo box can be scanned once: its box barcode fills every item line of that combo at once ("✓ BOX … → N items filled"). If any of those lines has no room left, nothing is filled — "Box … doesn't fit — some items are already picked. Scan the items one by one". If the box barcode is also an item's own barcode, it counts as that item.
@@ -160,7 +164,7 @@ SO-99001-1 needs 30 of product X. The shelf has 18. Pick 18, press **⚠ Not eno
 
 <a id="wms-packing"></a>
 ## Check a picked order (Packing)
-<!-- screen: wms-packer.html · BUILD 2026-10-30 · pa v1.7 ; wms-confirm-modal.js -->
+<!-- screen: wms-packer.html · BUILD 2026-12-09 · pa v1.9a ; wms-confirm-modal.js -->
 <!-- who: warehouse -->
 
 **What it is**
@@ -184,6 +188,7 @@ If a line goes over, the screen shows "⚠ Over-scan — count the items". Count
 - **Search SKU / product…** finds a line quickly. **Clear** empties the search.
 - **Hold (later)**, **Resume** and taking over work as in [Pick an order](#wms-picking).
 - **⚠ Not enough stock** works here too, after you have checked the shelf.
+- **🖨 Print** reprints the pick list, as in [Pick an order](#wms-picking).
 - A sealed combo box can be scanned once, as in [Pick an order](#wms-picking) ("✓ BOX … → N items verified"). It is refused if any of its lines would go over what was picked — "Box … doesn't fit — some items are already packed or short-picked. Scan the items one by one".
 
 **Watch out**
@@ -230,7 +235,7 @@ An order appears here only when all its batches are checked on **Packing** — "
 
 <a id="wms-freightcom"></a>
 ## Freightcom — quote, book and label
-<!-- screen: wms-fulfillment.html · BUILD 2026-11-10 · fu v1.11 ; so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-09 · fu v1.13 ; so.html · BUILD 2026-12-09 · so fc v2 · dk2 -->
 <!-- who: warehouse, office -->
 
 **What it is**
@@ -260,6 +265,13 @@ IMS gets freight prices from Freightcom, books the carrier you pick, and saves t
 2. "Labels are not saved yet." — press **Get labels**.
 3. Put the label on the shipment before it goes.
 
+**When the quote or the booking is refused — Shipping check**
+1. Look at the bottom of the **Freight** box: **Shipping check** lists what is in the way ("✕") and notes ("!"), each with "→" what to press.
+2. Do what it says, then try again. On **Fulfillment** the steps name the warehouse buttons (for example **Get quotes again**). "tell the office (Ship & invoice)" means the next step is the office's.
+- "Do not roll the order back or cancel it to get past this — follow the steps above."
+- When IMS does not know the refusal yet, it says so and the IMS administrator has already been told — leave the order as it is.
+- You can also ask Claude "Why can't SO-99001 book freight?" — it gives the same answer.
+
 **Cancel a booking — Freight booking key**
 1. Press **Cancel booking** and confirm. "The carrier and tracking number come off the orders (unless someone changed them). The picked rate stays, so you can book again."
 2. "Changing the ship-to? Cancel first, then change it — the old quote is dropped and you quote again. If the boxes are already labelled: after booking again, print the new label and replace the old one."
@@ -273,7 +285,7 @@ IMS gets freight prices from Freightcom, books the carrier you pick, and saves t
 **At the office — more in the Ship & invoice window**
 - **Edit sizes and weights** and **Add boxes or pallets** fix the units when the warehouse could not. Then quote again.
 - **Fill from the picked rate** puts the carrier and the customer freight into the order. **Fill carrier · tracking** puts in the booked carrier and tracking number.
-- Several orders in one shipment: **Freight goes on** picks the one order that carries the freight charge.
+- Several orders in one shipment: the quote covers this order and the ticked orders, orders that share boxes or pallets are ticked by themselves, and booking waits until the quote matches the ticked orders (see [Ship & invoice](01-sales.md#sales-ship-invoice)). **Freight goes on** picks the one order that carries the freight charge.
 - The heading shows who quoted (**warehouse** or **office**) and, once booked, who booked and when.
 - **Remember the delivery options for this address?** — **Add as a new ship-to address**, **Make it the default ship-to** or **This time only**.
 
@@ -286,6 +298,7 @@ IMS gets freight prices from Freightcom, books the carrier you pick, and saves t
 **Watch out**
 - Boxes or pallets changed after booking: "cancel the booking, then quote and book again".
 - Orders on the workbench changed after the quote: "get quotes again".
+- An order cancelled after the quote closes that quote. The other orders start again with **Get freight quotes**.
 
 <!-- SCREENSHOT: wms-freightcom-1 · Freight box with the rate list, one rate picked and the Book row -->
 
@@ -321,7 +334,7 @@ As soon as the band shows up. The office cannot **Ship & invoice** that order un
 
 <a id="wms-receiving"></a>
 ## Receive a PO or a transfer
-<!-- screen: wms-receiver.html · BUILD 2026-11-02 · rc v2.1 -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-09 · rc v2.3a -->
 <!-- who: warehouse, manager -->
 
 **What it is**
@@ -367,7 +380,7 @@ Only POs whose supplier invoice the office has confirmed can be received (see [R
 
 <a id="wms-putaway"></a>
 ## Put away
-<!-- screen: wms-receiver.html · BUILD 2026-11-11 · rc v2.2 ; wms-admin.html · BUILD 2026-11-08 · wa v1.18a -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-09 · rc v2.3a ; wms-admin.html · BUILD 2026-11-08 · wa v1.18a -->
 <!-- who: warehouse, manager -->
 
 **What it is**
@@ -375,7 +388,7 @@ Put away places the received items in their bins. "The suggested bin is where th
 
 **How**
 1. After **Putaway →**, "Walk the route below and place items at each bin."
-2. Each product shows its **Last bin**, or **No last bin**. Press **Assign bin** (or **Change**) to choose another: "Scan the bin barcode — or pick from the list below".
+2. Each product shows its **Last bin**, or **No last bin**. Press **Assign bin** (or **Change**) to choose another: "Scan the bin barcode — or pick from the list below". The list is in walking order (see [Bin route](07-settings.md#set-bin-route)); bins with no place on the route come after, by name.
 3. Put the items in the bin and tap **Placed**.
 4. When everything is placed, press **Complete** and confirm. The receipt is finished in the warehouse.
 
@@ -508,4 +521,4 @@ Confirmed · Released to WMS · Working · **In transit** · **Receiving** · **
 A transfer has no **Finalized**. When the warehouse finalizes it, it goes straight to **In transit**.
 The office words for the same steps: see [What each status means](03-inventory.md#stock-statuses).
 
-<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756 -->
+<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022 -->

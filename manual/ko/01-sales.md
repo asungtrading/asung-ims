@@ -525,7 +525,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 
 <a id="sales-ship-invoice"></a>
 ## Ship & invoice(출고 + 인보이스)
-<!-- screen: so.html · BUILD 2026-11-27 · so pl v3 -->
+<!-- screen: so.html · BUILD 2026-12-09 · so fc v2 · dk2 -->
 <!-- who: office -->
 
 **무엇인가**
@@ -545,10 +545,21 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 8. **Ship & invoice** 를 누르고 확인합니다. 여기서는 되돌릴 수 없습니다.
 9. 결과에 **Invoice** · **Amount due** · **Still owed** 와 **Print invoice** · **Email invoice…** 단추가 나옵니다.
 
+**운임 견적 · 예약이 안 될 때 — Shipping check**
+1. **Freight** 칸을 엽니다. 칸 맨 아래 **Shipping check** 가 무엇이 막고 있고 무엇을 누를지 알려 줍니다.
+2. "✕" 줄은 다음 단계를 막는 것, "!" 줄은 알림입니다. 줄마다 "→" 뒤에 할 일이 있습니다. 그대로 합니다.
+3. "✓ Shipping check: ready for …" 면 다음 단계로 가도 됩니다.
+- 오더를 체크하거나 풀 때, 빨간 글이 뜬 뒤에 다시 확인합니다.
+- "Do not roll the order back or cancel it to get past this — follow the steps above."(막혔다고 롤백 · 취소하지 말고 위 단계를 따른다)
+- IMS 가 아직 모르는 거절이면 그렇다고 나오고, IMS 관리자에게 이미 알림이 갔습니다 — 오더를 그대로 둡니다.
+- Claude 에게 "SO-99001 왜 운송 예약이 안 돼?" 라고 물어도 같은 답이 나옵니다.
+
 **여러 오더를 인보이스 한 장으로**
 1. 같은 창에서 **Other packed orders for …** 를 엽니다 — 같은 청구처 · 같은 통화의 **Finalized** 오더(30 개까지)
-2. 함께 보낼 오더를 체크합니다. 오더마다 운임 · 운송사 · 송장 번호 · 메모를 따로 적습니다.
-3. **Preview** 뒤 **Ship & invoice** 를 누릅니다. "Orders invoiced together go on one invoice for this bill-to (or one per store, if the customer is set to split by store)."(함께 낸 오더는 청구처 한 장 · 매장별로 나누는 고객이면 매장마다 한 장)
+2. 함께 보낼 오더를 체크합니다. 이 오더와 상자 · 팔레트를 함께 쓰는 오더는 저절로 체크됩니다: "SO-99002 shares boxes or pallets with SO-99001 — ticked, they ship together."(같은 상자 — 함께 나간다) 아직 팩되지 않은 오더면 먼저 끝냅니다.
+3. **Get freight quotes**(또는 **Quote again**)는 이 오더와 체크한 오더만 견적합니다 — 다른 오더는 넣지 않습니다. 체크한 오더가 견적의 오더와 다르면 **Freight** 칸에 알림이 나오고 예약이 멈춥니다: "The ticked orders are not the ones on this quote — press Quote again first, then book."(먼저 Quote again)
+4. 예약되면 거기 든 오더 모두에 같은 운송사 · 송장 번호가 들어갑니다. 운임은 오더 하나에만 — **Freight goes on** 에서 고릅니다. 한 운송 건에 함께 들지 않은 오더는 운임 · 운송사 · 송장 번호 · 메모를 따로 적습니다.
+5. **Preview** 뒤 **Ship & invoice** 를 누릅니다. "Orders invoiced together go on one invoice for this bill-to (or one per store, if the customer is set to split by store)."(함께 낸 오더는 청구처 한 장 · 매장별로 나누는 고객이면 매장마다 한 장)
 
 **운송사 종류**
 - 운송 회사: "A tracking number is needed."(송장 번호가 필요하다)
@@ -571,6 +582,7 @@ Customer A 의 SO-99001 이 제품 X 를 30 주문했습니다. 창고에 남은
 - 미리 보기 아래 **Applied automatically when the invoice is issued**(발행 때 저절로 붙는 것)에 인보이스가 스스로 가져갈 돈이 보입니다: **Prepaid for this order**(이 오더 선수금) · **Credit used**(크레딧) · **Money on account used**(계정의 돈), 그리고 **Amount due** — 인보이스가 받을 금액과 같습니다. 오더들이 인보이스 여럿이 되면 줄도 따로입니다(**Invoice 1** · **Invoice 2** …). "Nothing is applied automatically" 면 전액이 남습니다.
 - Shopify 로 카드에 돌려줄 크레딧 노트는 쓰이지 않습니다: "⚠ Credit CR-99001 (…) is not used on this invoice automatically — it goes back to the card through Shopify." [크레딧 노트](#sales-credits)를 보세요.
 - **Last PROFORMA**: 고객에게 Ship Ready(PROFORMA)를 메일로 보냈으면 **Freight** 칸에 그 운임이 나옵니다. "The invoice freight follows the PROFORMA the customer was sent. The new quote is only for booking."(인보이스 운임은 고객이 받은 PROFORMA 를 따른다 · 새 견적은 예약용) 새 견적도 있으면 **Use PROFORMA freight**(기본) 또는 **Use new quote** 를 고릅니다 — 단추에 금액이 있고 쓰는 쪽에 ✓ 가 붙습니다. PROFORMA 를 쓸 수 없으면 까닭이 나옵니다 — 예: "the ship-to changed after it was sent — not used"(보낸 뒤 배송지가 바뀜) · "the email failed — not used"(메일 실패).
+- 운임 견적에 든 오더가 취소되면 그 견적은 닫힙니다. 남은 오더는 **Get freight quotes** 부터 다시 합니다. 이미 한 예약은 그대로 둡니다.
 - **Freight** 칸에는 Freightcom 픽업과 배송 상태도 나옵니다 — [Freightcom — 견적 · 예약 · 라벨](04-wms.md#wms-freightcom). 출고한 뒤에도 오더의 **Carrier** 아래에 배송 상태가 나옵니다. 모든 예약은 [Freightcom — 쉽먼트 보드](#sales-freightcom).
 
 **출고 전에 고객이 일부를 빼 달라고 할 때**
@@ -1323,7 +1335,7 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 
 <a id="sales-cancel"></a>
 ## 오더 취소
-<!-- screen: so.html · BUILD 2026-12-01 · so wl v4 -->
+<!-- screen: so.html · BUILD 2026-12-09 · so fc v2 · dk2 -->
 <!-- who: sales, manager -->
 
 **무엇인가**
@@ -1340,6 +1352,7 @@ IMS 는 도매 고객마다 asung.ca Shopify 숍에 회사(company)를 만들어
 - 확보한 재고가 다른 오더를 위해 풀립니다.
 - 이 오더가 쓴 쿠폰은 다시 쓸 수 있습니다.
 - 오더가 **Cancelled** 로 보입니다. 되돌리기는 없습니다.
+- 아직 예약하지 않은 Freightcom 견적에 든 오더였다면 그 견적은 닫힙니다. 거기 든 다른 오더는 **Get freight quotes** 로 다시 견적합니다. 이미 예약된 운송은 그대로 두고, IMS 가 알림을 올립니다.
 
 **웹 오더 — IMS 에서 취소하면 Shopify 가 따라온다**
 - 웹 오더는 여기 IMS 에서 취소합니다. Shopify 에서 지우거나 취소하지 않습니다.
@@ -1424,4 +1437,4 @@ Fulfilled 오더에는 만든 날부터 Fulfilled 된 날까지 걸린 날이 �
 - **Orders** 는 오더의 돈을 인보이스 목록처럼 나눕니다: **Lines** · **Order discount** · **Freight & charges** · **Surcharge** · **Before tax** · **Tax** · **Total incl. tax** · **Currency**.
 - 이 파일은 내부용입니다. 고객에게는 인쇄 문서를 보냅니다([인쇄와 메일](#sales-print-email)).
 
-<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951 -->
+<!-- rulings: 245, 246, 277, 282, 283, 284, 298, 311, 312, 321, 322, 324, 329, 349, 357, 433, 434, 436, 437, 438, 441, 442, 443, 449, 452, 455, 467, 468, 469, 473, 484, 488, 489, 490, 507, 514, 516, 517, 526, 529, 532, 540, 541, 545, 546, 549, 590, 602, 609, 610, 612, 628, 709, 713, 714, 715, 719, 720, 723, 724, 725, 726, 727, 729, 761, 762, 768, 769, 770, 771, 843, 865, 866, 876, 877, 889, 900, 901, 948, 949, 1041, 1050, 1054, 1056, 1058, 1060, 1061, 1065, 1066, 1067, 1068, 1069, 1070, 1071, 1072, 1074, 1077, 1078, 1079, 1172, 1174, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1259, 1260, 1267, 1693, 1694, 1695, 1698, 1701, 1702, 1703, 1704, 1705, 1707, 1711, 1779, 1780, 1782, 1783, 1785, 1786, 1788, 1791, 1914, 1915, 1917, 1922, 1924, 1926, 1927, 1935, 1937, 1938, 1939, 1940, 1946, 1947, 1948, 1949, 1951, 2018, 2019, 2020, 2021, 2022 -->

@@ -70,6 +70,7 @@ Words are written as the screens show them. Where two screens use different word
 | Reconciled · changed since | A day checked and marked on Daily Reconciliation; "changed since" means its numbers moved after that. | [Mark the day reconciled](12-reconciliation.md#recon-close) |
 | Set parent | Makes this customer a store of a head office. | [Find or add a customer](01-sales.md#sales-customers) |
 | Ship & invoice | Ships the finalized order and issues the invoice. | [Ship & invoice](01-sales.md#sales-ship-invoice) |
+| Shipping check | At the bottom of the Freight box — what stops the freight quote, booking or shipping, and what to press. | [Ship & invoice](01-sales.md#sales-ship-invoice) |
 | Shopify | A web order. | [Web orders](01-sales.md#sales-web-orders) |
 | split | The order was split off another one. | [What each status means](01-sales.md#sales-statuses) |
 | TD file | The card terminal's settled transactions, exported from TD and uploaded on Daily Reconciliation. | [Card terminal — upload the TD files](12-reconciliation.md#recon-td-upload) |
@@ -85,6 +86,7 @@ Words are written as the screens show them. Where two screens use different word
 
 | Term (on screen) | Meaning | See |
 |---|---|---|
+| Add rounding line | A few cents on a supplier invoice or credit note so our total matches the printed total — usually the tax. | [Record the supplier's invoice](02-purchasing.md#purch-invoice) |
 | Cancelled | Cancelled. | [What each status means](02-purchasing.md#purch-statuses) |
 | Completed | Done. | [What each status means](02-purchasing.md#purch-statuses) |
 | Credit due only | Supplier credits not used up yet. | [Supplier credits](02-purchasing.md#purch-credits) |
@@ -194,6 +196,7 @@ Words are written as the screens show them. Where two screens use different word
 | Term (on screen) | Meaning | See |
 |---|---|---|
 | Amount tiers | The order totals and % of an order discount. | [Discount rules and deals](07-settings.md#set-deals) |
+| Bin route | The walking order of bins in each warehouse — picking, splits and put away follow it. | [Bin route](07-settings.md#set-bin-route) |
 | Carrier | Picked at Ship & invoice — the kind decides email and tracking. | [Lists: brands, units, payment terms, bins, carriers, services](07-settings.md#set-master) |
 | Carrier pickups | Per warehouse — which carriers come on a regular run, and the cutoff for a same-day pickup. | [Carrier pickups](07-settings.md#set-carrier-pickups) |
 | Coupon | A code for one customer on one order discount; used once. | [Coupons](07-settings.md#set-coupons) |
@@ -213,4 +216,4 @@ Words are written as the screens show them. Where two screens use different word
 | Surcharge group | A charge per unit on certain products, such as a tariff. | [Surcharge groups](07-settings.md#set-surcharge) |
 | Use this version | Makes a layout version the one that prints. | [Documents](07-settings.md#set-documents) |
 
-<!-- rulings: 709, 713, 714, 715, 718, 720, 721, 723, 724, 725, 732, 739, 740, 742, 1173, 1176, 1594, 1605, 1615, 1733 -->
+<!-- rulings: 709, 713, 714, 715, 718, 720, 721, 723, 724, 725, 732, 739, 740, 742, 1173, 1176, 1594, 1605, 1615, 1733, 2013, 2022, 2024 -->

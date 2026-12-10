@@ -150,7 +150,7 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
 
 <a id="purch-invoice"></a>
 ## 공급처 인보이스 넣기
-<!-- screen: invoices.html · BUILD 2026-11-26 · inv cred v2a ; po.html · BUILD 2026-11-24 · po amt v1b -->
+<!-- screen: invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 ; po.html · BUILD 2026-11-24 · po amt v1b -->
 <!-- who: accounting, office -->
 
 **무엇인가**
@@ -158,7 +158,7 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
 
 **어떻게**
 1. PO 를 열고 **Create an invoice** 를 누릅니다(확정 PO 에서는 앞에, 초안 PO 에서는 **More ▾** 에).
-2. **Number**("as printed on the document" — 문서에 찍힌 번호 · 예: 99001) · **Document date** · **Due date** · **Printed total**(인쇄된 합계 · 모르면 비움)을 적습니다. **Due date**(지급 기한)는 결제 조건에서 채워집니다(문서 날짜 + 조건의 날 수). 인보이스에 다른 날짜가 있을 때만 고칩니다 — 적은 날짜를 IMS 가 지킵니다.
+2. **Number**("as printed on the document" — 문서에 찍힌 번호 · 예: 99001) · **Document date** · **Due date** · **Printed total**(인쇄된 합계 · 확정하려면 있어야 함 — 문서가 오기 전까지만 비워 둔다)을 적습니다. **Due date**(지급 기한)는 결제 조건에서 채워집니다(문서 날짜 + 조건의 날 수). 인보이스에 다른 날짜가 있을 때만 고칩니다 — 적은 날짜를 IMS 가 지킵니다.
 3. 라인마다 **On this invoice** 가 **Left to bill**(남은 청구 수량)로 시작합니다. 인보이스가 청구한 수량으로 바꿉니다. **Check** 뒤 **Create** 를 누릅니다.
 4. 인보이스가 **Purchase Invoices & Credits** 에 초안으로 열립니다. **Add a line** · **Add lines from a PO** 는 앞에 있습니다. **More ▾** › **Add a discount** 는 PO 와 같이 **Percent** 또는 **Fixed amount** 할인을 더합니다([PO 시작하기](#purch-new-po)).
 5. **Confirm** 을 누르고 OK 를 누릅니다.
@@ -169,8 +169,18 @@ PO(구매 오더)는 공급처 하나에 주문하는 것입니다. **Draft**(�
 - 예: PO-99001 이 100 을 주문했습니다. 인보이스가 60 을 청구합니다. PO-99001 은 60 을 갖고 창고가 받을 수 있습니다. PO-99001a 가 40 을 갖고 다음 인보이스를 기다립니다.
 - 모두 청구되면: "The whole order is billed — nothing was split off. The warehouse can receive it now."
 
-**Printed total(인쇄 합계)**
-**Printed total** 이 비었거나 우리 계산과 다르면 IMS 가 먼저 알립니다("⚠ No printed total" · "⚠ The printed total does not match … difference …"). 라인을 확인하거나, OK 로 그대로 확정합니다.
+**Printed total(인쇄 합계)과 rounding**
+**Printed total** 이 적혀 있고 우리 계산과 같아야 확정됩니다. 없으면: "a document cannot be confirmed without it."(없으면 확정할 수 없다)
+몇 센트 다를 때 — 대개 공급처가 세금을 다르게 반올림한 것입니다:
+1. 초안에서 **Add rounding line…** 을 누릅니다. "For a few cents the supplier rounded differently (usually the tax)."(공급처가 다르게 반올림한 몇 센트 · 대개 세금)
+2. **Tax rounding** 에 차이가 들어 있고(예: +0.01) **Reason** 도 채워져 있습니다(예: "Supplier tax 1,352.24 vs calc 1,352.23"). 세금이 아닌 몇 센트면 **Amount rounding** 에 적습니다.
+3. "matches the printed total"(인쇄 합계와 같다)이 보이면 **Save** 를 누릅니다.
+4. **Confirm** 을 누릅니다.
+- **Confirm** 을 먼저 누르면 IMS 가 차이를 보여 주고 rounding 창을 열지 묻습니다.
+- 금액마다 rounding 한도까지만 됩니다(바꾸지 않았으면 ±0.05 — [QuickBooks matching — 공급처 인보이스 줄](07-settings.md#set-qbo-supplier-lines)). 더 크면: "That is more than rounding … check the lines, the discounts and the printed total."(반올림보다 크다 · 라인 · 할인 · 인쇄 합계를 확인) 라인이나 인쇄 합계를 고칩니다.
+- **Edit rounding…** 으로 고치고 **Remove rounding** 으로 뺍니다 — 초안에서만
+- 목록에 "rounding" 꼬리표가 붙습니다. 필터 **Has a rounding line** 으로 찾습니다. **Rounding summary…** 는 달마다 rounding 을 모아 보여 줍니다 — "for the month-end HST tie-out"(월말 HST 맞추기용)
+- 몇 센트 반올림을 비용(charge)으로 넣지 않습니다 — rounding 줄을 씁니다.
 
 **PO 의 고정 금액 할인**
 - **Create an invoice** 는 PO 의 고정 금액을 그대로, % 줄과 함께 옮깁니다.
@@ -319,7 +329,7 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 
 <a id="purch-credits"></a>
 ## 공급처 크레딧
-<!-- screen: invoices.html · BUILD 2026-11-26 · inv cred v2a -->
+<!-- screen: invoices.html · BUILD 2026-12-09 · inv rnd v1 · dk1 -->
 <!-- who: accounting, office -->
 
 **무엇인가**
@@ -329,12 +339,13 @@ PO 와 비용 빌 맨 아래에 **Documents** 구역이 있습니다. 공급처 
 1. 공급처 인보이스를 열고 **More ▾** › **Create a credit note** 를 누릅니다. 창이 열리자마자 미리 보기가 나옵니다 — 아직 아무것도 저장되지 않습니다. "Lines start at what is still owed as not received."(줄은 아직 받지 못한 몫으로 시작한다)
 2. 입고에서 크레딧 없이 정리된 라인 · 아직 오는 라인 · 아직 안 받은 라인 · 이미 크레딧된 라인은 회색으로 까닭과 함께 나오고 빠집니다.
 3. 남은 것이 없으면 크게 알려 줍니다: **Nothing to credit — settled at receiving** · **Nothing to credit yet** — 창을 닫습니다. 가격 차이 크레딧이면 초안을 만들어 라인을 손으로 넣습니다.
-4. **Credit date** 와, 알면 **Printed total** 을 적습니다. **Number** 는 "assigned when created"(만들 때 매김)입니다. **Create draft** 를 누릅니다.
+4. **Credit date** 와 **Printed total** 을 적습니다 — "needed before the credit note can be confirmed"(확정하려면 있어야 한다). **Number** 는 "assigned when created"(만들 때 매김)입니다. **Create draft** 를 누릅니다.
 5. 새 초안에서 라인을 확인하고 까닭을 고릅니다: **Not received** · **Price difference** · **Add a line** 으로 손으로 더합니다.
 6. **Confirm** 을 누릅니다.
 - 공급처가 자기 크레딧 노트를 보내오면 그 번호를 **Supplier ref** 에 적습니다.
 
 **알아 둘 것**
+- 크레딧 노트도 몇 센트 다르면 인보이스처럼 **Add rounding line…** 을 씁니다([공급처 인보이스 넣기](#purch-invoice)).
 - 확정한 크레딧은 재고 원가를 바꿀 수 있습니다. IMS 가 얼마인지("Stock cost changed on … lines"), 무엇이 물건 도착을 기다리는지 알려 줍니다.
 - 크레딧 노트는 지울 수 없습니다. 취소합니다([취소 · 되살리기 · 지우기](#purch-undo)).
 - 필터 **Credit due only** 는 아직 다 쓰지 않은 크레딧을 보여 줍니다.
@@ -532,4 +543,4 @@ USD 인보이스에는 서로 다른 환율이 둘 있고, 그것이 정상입�
 - **Reorder Planner** 의 **↓ CSV**(주문 목록 · 전체 제품 — 공급처 하나 또는 전체) · **↓ Dead Stock CSV** · **↓ Forecast CSV**
 - 엑셀에서 SKU 와 바코드는 글자 그대로 열립니다.
 
-<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760, 1953 -->
+<!-- rulings: 88, 92, 99, 389, 391, 396, 400, 481, 550, 606, 607, 616, 621, 691, 692, 697, 704, 707, 709, 711, 713, 714, 715, 719, 720, 723, 725, 732, 733, 734, 735, 759, 765, 776, 1253, 1257, 1269, 1270, 1273, 1508, 1509, 1513, 1515, 1569, 1578, 1604, 1608, 1609, 1666, 1669, 1677, 1679, 1759, 1760, 1953, 2024, 2025, 2026, 2027, 2028, 2030 -->

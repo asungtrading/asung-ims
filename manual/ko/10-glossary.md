@@ -70,6 +70,7 @@
 | Reconciled · changed since | Daily Reconciliation 에서 확인하고 완료 표시한 날. "changed since" 는 그 뒤 숫자가 바뀌었다는 뜻. | [대사 완료 표시](12-reconciliation.md#recon-close) |
 | Set parent | 이 고객을 본사의 매장으로 만든다. | [고객 찾기 · 더하기](01-sales.md#sales-customers) |
 | Ship & invoice | Finalized 오더를 출고하고 인보이스를 발행한다. | [Ship & invoice(출고 + 인보이스)](01-sales.md#sales-ship-invoice) |
+| Shipping check | Freight 칸 맨 아래 — 운임 견적 · 예약 · 출고를 막는 것과 누를 것. | [Ship & invoice(출고 + 인보이스)](01-sales.md#sales-ship-invoice) |
 | Shopify | 웹 오더. | [웹 오더](01-sales.md#sales-web-orders) |
 | split | 다른 오더에서 쪼개져 나온 오더. | [상태의 뜻](01-sales.md#sales-statuses) |
 | TD file | TD 에서 내려받아 Daily Reconciliation 에 올리는 카드 단말기 정산 거래 파일. | [카드 단말기 — TD 파일 올리기](12-reconciliation.md#recon-td-upload) |
@@ -85,6 +86,7 @@
 
 | 화면 글자 | 뜻 | 자세히 |
 |---|---|---|
+| Add rounding line | 공급처 인보이스 · 크레딧 노트에 몇 센트를 넣어 우리 합계를 인쇄 합계에 맞춘다 — 대개 세금. | [공급처 인보이스 넣기](02-purchasing.md#purch-invoice) |
 | Cancelled | 취소됨. | [상태의 뜻](02-purchasing.md#purch-statuses) |
 | Completed | 끝남. | [상태의 뜻](02-purchasing.md#purch-statuses) |
 | Credit due only | 아직 다 쓰지 않은 공급처 크레딧. | [공급처 크레딧](02-purchasing.md#purch-credits) |
@@ -194,6 +196,7 @@
 | 화면 글자 | 뜻 | 자세히 |
 |---|---|---|
 | Amount tiers | 오더 할인의 합계 단계와 %. | [할인 규칙과 딜](07-settings.md#set-deals) |
+| Bin route | 창고마다 bin 을 걷는 순서 — 픽 · 나누기 · 풋어웨이가 따른다. | [Bin route(bin 동선)](07-settings.md#set-bin-route) |
 | Carrier | Ship & invoice 에서 고른다 — 종류가 메일 · 송장을 정한다. | [목록: 브랜드 · 단위 · 결제 조건 · bin · 운송사 · 서비스](07-settings.md#set-master) |
 | Carrier pickups | 창고마다 — 정기로 오는 운송사와 당일 픽업 마감 시각. | [운송사 픽업(Carrier pickups)](07-settings.md#set-carrier-pickups) |
 | Coupon | 한 오더 할인에 대해 한 고객에게 주는 코드 — 한 번만. | [쿠폰](07-settings.md#set-coupons) |
@@ -213,4 +216,4 @@
 | Surcharge group | 관세처럼 어떤 제품에 낱개마다 붙는 요금. | [Surcharge 그룹](07-settings.md#set-surcharge) |
 | Use this version | 그 양식 버전을 인쇄용으로 쓴다. | [문서](07-settings.md#set-documents) |
 
-<!-- rulings: 709, 713, 714, 715, 718, 720, 721, 723, 724, 725, 732, 739, 740, 742, 1173, 1176, 1594, 1605, 1615, 1733 -->
+<!-- rulings: 709, 713, 714, 715, 718, 720, 721, 723, 724, 725, 732, 739, 740, 742, 1173, 1176, 1594, 1605, 1615, 1733, 2013, 2022, 2024 -->

@@ -51,7 +51,7 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 
 <a id="wms-waves"></a>
 ## 오더를 묶음과 웨이브로 나누기
-<!-- screen: wms-manager.html · BUILD 2026-11-02 · wm v1.3 ; wms-picklist.js -->
+<!-- screen: wms-manager.html · BUILD 2026-12-09 · wm v1.6a ; wms-picklist.js -->
 <!-- who: manager -->
 
 **무엇인가**
@@ -74,13 +74,16 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 - 창고(**All** · TOR · EDM)나 가격 등급(**All tiers**)으로 필터합니다.
 - 창고 간 트랜스퍼는 **Transfer** 꼬리표로 나오고 같은 방법으로 나눕니다.
 - 검수와 포장은 웨이브의 토트 하나하나를 각각의 오더로 확인합니다.
+- **Preview** 는 먼저 헤어 · 스킨 케어 라인과 나머지 라인을 다른 묶음으로 나눕니다 — 꼬리표 **Hair & skin care** · **Tools & other**. 그 안에서는 걷는 순서([Bin route](07-settings.md#set-bin-route))대로 놓고 max lines · max units 에서 자릅니다. 동선에 자리가 없는 bin 의 라인(에드먼턴 라인은 모두)은 뒤에 존 · bin 순으로 옵니다.
+- 카테고리를 못 읽으면: "Could not read product categories — split by route only (hair & skin care not separated)"(카테고리를 못 읽음 · 동선으로만 나눈다)
+- 픽리스트의 **Zones** 는 걷는 순서로 존을 적고, 오더의 **Shipping notes** 는 상자 안에 찍힙니다.
 - **콤보는 한 묶음에.** 미리 보기에서 한 콤보의 구성품은 함께 묶이고 "for CB-…" 꼬리표가 붙습니다("Part of a combo — kept in one batch with its other items"). 그 덩이는 첫 구성품의 동선 자리에 서고, max lines · max units 를 넘어도 자르지 않습니다. 콤보를 가르는 묶음은 거절됩니다: "CB-99001 on SO-99001 must stay in one split — its items are in splits 1 and 2 — nothing was saved"
 
 <!-- SCREENSHOT: wms-waves-1 · Split: max lines · max units 를 적고 묶음 미리 보기 -->
 
 <a id="wms-picking"></a>
 ## 오더 픽하기
-<!-- screen: wms-picker.html · BUILD 2026-10-30 · pk v1.6 -->
+<!-- screen: wms-picker.html · BUILD 2026-12-09 · pk v1.8a -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -111,7 +114,8 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 모두 [WMS Admin](#wms-admin) 으로 갑니다. 픽은 계속합니다.
 
 **알아 둘 것**
-- **🖨 Print** 는 픽리스트를 다시 찍습니다.
+- 라인은 걷는 순서로 나옵니다([Bin route](07-settings.md#set-bin-route)). 동선에 자리가 없는 bin 의 라인은 맨 뒤에 옵니다.
+- **🖨 Print** 는 픽리스트를 다시 찍습니다 — 오더의 **Shipping notes** 와 걷는 순서의 **Zones** 가 함께
 - 창고 간 트랜스퍼도 같은 방법으로 픽합니다([창고 간 트랜스퍼](03-inventory.md#stock-transfers)). 오더 번호 자리에 트랜스퍼 번호가, 고객 이름 자리에 도착 창고가 나옵니다.
 - "Part of a combo" 표시가 있는 라인도 다른 물건처럼 픽합니다. 콤보는 나중에 맞춥니다.
 - 봉한 콤보 박스는 한 번에 찍을 수 있습니다: 박스 바코드가 그 콤보의 구성품 라인을 모두 한꺼번에 채웁니다("✓ BOX … → N items filled"). 그 가운데 한 라인이라도 남은 자리가 없으면 아무것도 채우지 않습니다 — "Box … doesn't fit — some items are already picked. Scan the items one by one"(낱개로 하나씩 찍는다). 박스 바코드가 어떤 낱개의 바코드이기도 하면 그 낱개로 셉니다.
@@ -160,7 +164,7 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 
 <a id="wms-packing"></a>
 ## 뽑은 오더 검수(Packing)
-<!-- screen: wms-packer.html · BUILD 2026-10-30 · pa v1.7 ; wms-confirm-modal.js -->
+<!-- screen: wms-packer.html · BUILD 2026-12-09 · pa v1.9a ; wms-confirm-modal.js -->
 <!-- who: warehouse -->
 
 **무엇인가**
@@ -184,6 +188,7 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 - **Search SKU / product…** 로 라인을 빨리 찾습니다. **Clear** 는 검색을 비웁니다.
 - **Hold (later)** · **Resume** · 이어받기는 [오더 픽하기](#wms-picking)와 같습니다.
 - 선반을 확인한 뒤라면 여기서도 **⚠ Not enough stock** 을 쓸 수 있습니다.
+- **🖨 Print** 는 [오더 픽하기](#wms-picking)처럼 픽리스트를 다시 찍습니다.
 - 봉한 콤보 박스는 [오더 픽하기](#wms-picking)처럼 한 번에 찍을 수 있습니다("✓ BOX … → N items verified"). 한 라인이라도 픽한 수를 넘게 되면 거부합니다 — "Box … doesn't fit — some items are already packed or short-picked. Scan the items one by one".
 
 **조심할 것**
@@ -230,7 +235,7 @@ SO-99001-1 에 제품 X 가 30 필요합니다. 선반에는 18 이 있습니다
 
 <a id="wms-freightcom"></a>
 ## Freightcom — 견적 · 예약 · 라벨
-<!-- screen: wms-fulfillment.html · BUILD 2026-11-10 · fu v1.11 ; so.html · BUILD 2026-11-12 · so shipto v1 -->
+<!-- screen: wms-fulfillment.html · BUILD 2026-12-09 · fu v1.13 ; so.html · BUILD 2026-12-09 · so fc v2 · dk2 -->
 <!-- who: warehouse, office -->
 
 **무엇인가**
@@ -260,6 +265,13 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 2. "Labels are not saved yet."(라벨이 아직 저장되지 않음) — **Get labels** 를 누릅니다.
 3. 나가기 전에 짐에 라벨을 붙입니다.
 
+**견적 · 예약이 거절될 때 — Shipping check**
+1. **Freight** 칸 맨 아래를 봅니다: **Shipping check** 가 막는 것("✕")과 알림("!")을, 줄마다 "→" 뒤에 누를 것과 함께 보여 줍니다.
+2. 그대로 하고 다시 합니다. **Fulfillment** 에서는 창고 단추 이름으로 나옵니다(예: **Get quotes again**). "tell the office (Ship & invoice)" 는 다음 단계가 오피스 일이라는 뜻입니다.
+- "Do not roll the order back or cancel it to get past this — follow the steps above."(막혔다고 롤백 · 취소하지 말고 위 단계를 따른다)
+- IMS 가 아직 모르는 거절이면 그렇다고 나오고, IMS 관리자에게 이미 알림이 갔습니다 — 오더를 그대로 둡니다.
+- Claude 에게 "SO-99001 왜 운송 예약이 안 돼?" 라고 물어도 같은 답이 나옵니다.
+
 **예약 취소 — Freight booking 권한**
 1. **Cancel booking** 을 누르고 확인합니다. "The carrier and tracking number come off the orders (unless someone changed them). The picked rate stays, so you can book again."(오더의 운송사 · 송장 번호가 빠진다 · 고른 요율은 남아 다시 예약할 수 있다)
 2. "Changing the ship-to? Cancel first, then change it — the old quote is dropped and you quote again. If the boxes are already labelled: after booking again, print the new label and replace the old one."(배송지를 바꾸려면 먼저 취소 · 옛 견적은 없어지고 다시 견적 · 라벨을 이미 붙였으면 다시 예약한 뒤 새 라벨로 바꿔 붙인다)
@@ -273,7 +285,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 **오피스 — Ship & invoice 창에만 있는 것**
 - **Edit sizes and weights**(크기 · 무게 고치기) · **Add boxes or pallets**(짐 더하기): 창고가 못 했을 때 짐을 고칩니다. 그 뒤 다시 견적합니다.
 - **Fill from the picked rate** 는 고른 요율의 운송사와 고객 운임을 오더에 넣습니다. **Fill carrier · tracking** 은 예약된 운송사와 송장 번호를 넣습니다.
-- 한 발송에 오더가 여럿이면 **Freight goes on** 에서 운임을 실을 오더 하나를 고릅니다.
+- 한 발송에 오더가 여럿이면: 견적은 이 오더와 체크한 오더만, 상자 · 팔레트를 함께 쓰는 오더는 저절로 체크되고, 견적이 체크한 오더와 같아질 때까지 예약이 멈춥니다([Ship & invoice](01-sales.md#sales-ship-invoice)). **Freight goes on** 에서 운임을 실을 오더 하나를 고릅니다.
 - 머리에 누가 견적했는지(**warehouse** · **office**)와, 예약 뒤에는 누가 언제 예약했는지가 나옵니다.
 - **Remember the delivery options for this address?**(이 주소의 배송 옵션을 기억할까?) — **Add as a new ship-to address**(새 배송지로 더하기) · **Make it the default ship-to**(기본 배송지로) · **This time only**(이번만)
 
@@ -286,6 +298,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 **조심할 것**
 - 예약 뒤에 짐이 바뀌면: "cancel the booking, then quote and book again"(예약을 취소하고 다시 견적 · 예약)
 - 견적 뒤에 작업대의 오더가 바뀌면: "get quotes again"(다시 견적)
+- 견적 뒤에 오더가 취소되면 그 견적은 닫힙니다. 남은 오더는 **Get freight quotes** 부터 다시 합니다.
 
 <!-- SCREENSHOT: wms-freightcom-1 · Freight 칸: 요율 표 · 고른 요율 · 예약 줄 -->
 
@@ -321,7 +334,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-receiving"></a>
 ## PO · 트랜스퍼 받기
-<!-- screen: wms-receiver.html · BUILD 2026-11-02 · rc v2.1 -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-09 · rc v2.3a -->
 <!-- who: warehouse, manager -->
 
 **무엇인가**
@@ -367,7 +380,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 <a id="wms-putaway"></a>
 ## 풋어웨이(제자리에 넣기)
-<!-- screen: wms-receiver.html · BUILD 2026-11-11 · rc v2.2 ; wms-admin.html · BUILD 2026-11-08 · wa v1.18a -->
+<!-- screen: wms-receiver.html · BUILD 2026-12-09 · rc v2.3a ; wms-admin.html · BUILD 2026-11-08 · wa v1.18a -->
 <!-- who: warehouse, manager -->
 
 **무엇인가**
@@ -375,7 +388,7 @@ IMS 가 Freightcom 에서 운임을 받아 오고, 고른 운송사를 예약하
 
 **어떻게**
 1. **Putaway →** 뒤에 "Walk the route below and place items at each bin."(아래 경로를 따라 bin 마다 넣는다)
-2. 제품마다 **Last bin** 이나 **No last bin** 이 보입니다. 다른 곳에 두려면 **Assign bin**(또는 **Change**)을 누릅니다: "Scan the bin barcode — or pick from the list below"
+2. 제품마다 **Last bin** 이나 **No last bin** 이 보입니다. 다른 곳에 두려면 **Assign bin**(또는 **Change**)을 누릅니다: "Scan the bin barcode — or pick from the list below". 목록은 걷는 순서입니다([Bin route](07-settings.md#set-bin-route)) — 동선에 자리가 없는 bin 은 뒤에 이름 순으로 옵니다.
 3. 물건을 bin 에 넣고 **Placed** 를 누릅니다.
 4. 다 넣으면 **Complete** 를 누르고 확인합니다. 창고 쪽 입고가 끝납니다.
 
@@ -508,4 +521,4 @@ Confirmed · Released to WMS · Working · **In transit** · **Receiving** · **
 트랜스퍼에는 **Finalized** 가 없습니다. 창고가 Finalize 하면 곧장 **In transit** 이 됩니다.
 오피스 화면의 말은 [상태의 뜻](03-inventory.md#stock-statuses)을 봅니다.
 
-<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756 -->
+<!-- rulings: 835, 843, 850, 851, 852, 853, 854, 855, 856, 1158, 1159, 1160, 1201, 1202, 1041, 1048, 1049, 17, 20, 21, 25, 72, 74, 83, 84, 88, 224, 567, 578, 600, 887, 709, 713, 714, 715, 719, 720, 723, 725, 728, 731, 899, 1709, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750, 1755, 1756, 2009, 2013, 2015, 2016, 2019, 2022 -->

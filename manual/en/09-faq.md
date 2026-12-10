@@ -62,6 +62,9 @@ If only the price was too high, make a credit note with the reason **Price adjus
 ### Who books Freightcom — the warehouse or the office?
 The warehouse, as a rule, on **Fulfillment** before it finalizes. The office books at **Ship & invoice** when the warehouse could not, when the quote was wrong, or when the ship-to changed. **Book** and **Cancel booking** need the **Freight booking** key. Whoever books puts the label on (see [Freightcom — quote, book and label](04-wms.md#wms-freightcom)).
 
+### The freight quote or booking is refused. What do I do?
+Open the **Freight** box and read **Shipping check** at its bottom — it says what is in the way and what to press. Do not roll the order back or cancel it. If it says IMS does not know the refusal yet, the IMS administrator has already been told — leave the order as it is. You can also ask Claude "Why can't SO-99001 book freight?" (see [Ship & invoice](01-sales.md#sales-ship-invoice)).
+
 ### The customer gave a new address after the warehouse finalized. What do I do?
 Change it in the **Ship & invoice** window, then quote and book the freight again and replace the label (see [Change the ship-to of a packed order](01-sales.md#sales-change-ship-to)).
 
@@ -90,6 +93,9 @@ Download **More ▾** › **↓ PO CSV** again and send the new file (see [Confi
 
 ### I deleted a draft PO. Is its number used again?
 No — "The number … is not given to another order — it stays empty." (see [Start a PO](02-purchasing.md#purch-new-po)).
+
+### Why can't I confirm the supplier invoice?
+The **Printed total** must be filled in and match our calculation. A few cents of difference goes on a rounding line (**Add rounding line…**). A bigger difference means a line or the printed total is wrong (see [Record the supplier's invoice](02-purchasing.md#purch-invoice)).
 
 ### Why didn't the documents go to Google Drive?
 They go only after an admin switches Drive on, and only from the start date set there (see [Upload the supplier's documents](02-purchasing.md#purch-documents) and [Google Drive](07-settings.md#set-drive)).
@@ -150,7 +156,7 @@ After **Complete**, only a manager can reopen it (see [Put away](04-wms.md#wms-p
 Only after the receipt is confirmed — on the receiving screen or **WMS Admin** by managers and above with the receiving-confirm key, or on **Purchase Receipts** in the office (see [Put away](04-wms.md#wms-putaway) and [Receipts in the office](02-purchasing.md#purch-receipts)).
 
 ### Why was the Freightcom booking refused?
-The warehouse needs a **Contact** and a **Phone** (10 digits) in **Settings** › **Warehouse** › **Edit**. Booking also needs the **Freight booking** key (see [Freightcom — quote, book and label](04-wms.md#wms-freightcom)).
+Read **Shipping check** at the bottom of the **Freight** box — it says what is in the way and which button to press. Do not roll the order back or cancel it. Two common causes: the warehouse needs a **Contact** and a **Phone** (10 digits) in **Settings** › **Warehouse** › **Edit**. Booking also needs the **Freight booking** key (see [Freightcom — quote, book and label](04-wms.md#wms-freightcom)).
 
 ### Why can't I move stock between bins?
 It needs the Bin moves key, switched on person by person. Ask a manager (see [Move stock between bins](04-wms.md#wms-bin-moves)).
@@ -237,4 +243,4 @@ To February 2022. One question can cover at most 3 years — ask for a shorter r
 - Sales before November 2025 come from the older systems: counted by document date, every line counted as a product line, and orders whose customer could not be matched are under **(no customer)**. Sales lines the old reports kept without a product are under **Product not recorded (old system)** — their sales and cost are exact, the product and brand are not known.
 - Gross profit needs cost. Cost is known for all sales from February 2022 on, with no gap. A sales line with no known cost stays out of gross profit — Claude's answer says where the cost comes from for each period.
 
-<!-- rulings: 1308, 1311, 1321, 42, 709, 713, 714, 715, 719, 723, 725, 732, 736, 737, 739, 740, 742, 1064, 1105, 1109, 1259, 1596, 1615, 1733, 1734, 1735 -->
+<!-- rulings: 1308, 1311, 1321, 42, 709, 713, 714, 715, 719, 723, 725, 732, 736, 737, 739, 740, 742, 1064, 1105, 1109, 1259, 1596, 1615, 1733, 1734, 1735, 2022, 2027, 2030 -->
