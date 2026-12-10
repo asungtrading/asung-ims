@@ -62,7 +62,7 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 2. 왼쪽에서 오더를 고릅니다.
 3. **max lines per batch**(묶음당 최대 라인)와 **max units**(최대 수량)를 정합니다. "Both values are ceilings applied together — a batch is cut when adding the next line would exceed either limit."(둘 다 상한 · 다음 라인을 더하면 하나라도 넘을 때 묶음을 자른다) max units 보다 큰 라인 하나는 그 자체로 묶음이 됩니다.
 4. **Preview** 로 묶음을 보고, **Create batches** 를 누르고 확인합니다.
-5. 묶음마다 픽리스트가 인쇄됩니다 — 예: `SO-99001-1` · `SO-99001-2`. 보드에 붙입니다.
+5. 묶음마다 픽리스트가 인쇄됩니다 — 예: `SO-99001-1` · `SO-99001-2`. 픽리스트는 피커에게 어느 묶음을 뽑을지 알리는 지시서입니다: 오더 · 고객 · 배송지 · 존 · 라인 수와 수량 · 바코드 — 라인 하나하나는 없습니다. 보드에 붙입니다. 라인은 패드(**Picking**)로 픽합니다.
 
 **어떻게 — 매니저 이상: 작은 오더를 웨이브로 모으기**
 1. **Group** 을 누릅니다.
@@ -76,7 +76,7 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 - 검수와 포장은 웨이브의 토트 하나하나를 각각의 오더로 확인합니다.
 - **Preview** 는 먼저 헤어 · 스킨 케어 라인과 나머지 라인을 다른 묶음으로 나눕니다 — 꼬리표 **Hair & skin care** · **Tools & other**. 그 안에서는 걷는 순서([Bin route](07-settings.md#set-bin-route))대로 놓고 max lines · max units 에서 자릅니다. 동선에 자리가 없는 bin 의 라인(에드먼턴 라인은 모두)은 뒤에 존 · bin 순으로 옵니다.
 - 카테고리를 못 읽으면: "Could not read product categories — split by route only (hair & skin care not separated)"(카테고리를 못 읽음 · 동선으로만 나눈다)
-- 픽리스트의 **Zones** 는 걷는 순서로 존을 적고, 오더의 **Shipping notes** 는 상자 안에 찍힙니다.
+- 픽리스트의 **Zones** 는 그 묶음이 지나가는 존을 걷는 순서로 적습니다. 오더의 **Shipping notes** 는 상자 안에 찍힙니다.
 - **콤보는 한 묶음에.** 미리 보기에서 한 콤보의 구성품은 함께 묶이고 "for CB-…" 꼬리표가 붙습니다("Part of a combo — kept in one batch with its other items"). 그 덩이는 첫 구성품의 동선 자리에 서고, max lines · max units 를 넘어도 자르지 않습니다. 콤보를 가르는 묶음은 거절됩니다: "CB-99001 on SO-99001 must stay in one split — its items are in splits 1 and 2 — nothing was saved"
 
 <!-- SCREENSHOT: wms-waves-1 · Split: max lines · max units 를 적고 묶음 미리 보기 -->
@@ -87,10 +87,10 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 <!-- who: warehouse -->
 
 **무엇인가**
-픽은 묶음 하나(오더의 한 부분)나 웨이브 하나(한 동선에 담은 작은 오더 여럿)의 물건을 선반에서 꺼내는 일입니다. 묶음마다 바코드가 찍힌 종이 픽리스트가 있습니다. 예: `SO-99001-1`. 웨이브의 바코드는 `W-1025-1` 같은 꼴입니다.
+픽은 묶음 하나(오더의 한 부분)나 웨이브 하나(한 동선에 담은 작은 오더 여럿)의 물건을 선반에서 꺼내는 일입니다. 묶음마다 보드에 붙은 종이 픽리스트가 있습니다 — 어느 묶음을 뽑을지 알려 주고, 바코드가 찍혀 있습니다(예: `SO-99001-1` · 웨이브는 `W-1025-1` 같은 꼴). 라인 하나하나의 픽은 패드로 합니다.
 
 **언제**
-매니저가 **Split & Waves** 에서 묶음을 만들고 픽리스트가 보드에 붙었을 때.
+매니저가 **Split & Waves** 에서 묶음을 만들고 그 픽리스트가 보드에 붙었을 때 — 픽리스트마다 다음에 뽑을 묶음을 알려 줍니다.
 
 **어떻게**
 1. **Picking** 을 엽니다. **My In Progress**(내가 하는 중) · **Waiting Batches**(기다리는 묶음) · **Waiting Waves — one route, sort into totes**(기다리는 웨이브)가 보입니다.
@@ -121,7 +121,7 @@ IMS 달력에서 나에게 맡겨진 Task 와 나에게 온 공지는 WMS 에도
 - 봉한 콤보 박스는 한 번에 찍을 수 있습니다: 박스 바코드가 그 콤보의 구성품 라인을 모두 한꺼번에 채웁니다("✓ BOX … → N items filled"). 그 가운데 한 라인이라도 남은 자리가 없으면 아무것도 채우지 않습니다 — "Box … doesn't fit — some items are already picked. Scan the items one by one"(낱개로 하나씩 찍는다). 박스 바코드가 어떤 낱개의 바코드이기도 하면 그 낱개로 셉니다.
 
 **조심할 것**
-- 픽리스트를 보드에 다시 붙이면 화면의 묶음도 닫습니다(**Hold (later)**). 안 그러면 두 사람이 같은 오더를 픽하게 됩니다.
+- 보드의 픽리스트는 피커에게 어느 묶음이 비어 있는지 보여 줍니다. 픽리스트를 보드에 다시 붙이면 패드의 묶음도 닫습니다(**Hold (later)**). 안 그러면 두 사람이 같은 오더를 픽하게 됩니다.
 
 <!-- SCREENSHOT: wms-picking-1 · Picking Single 화면: bin · 제품 사진 · 스캔 칸 · Hold (later) · Pick complete -->
 

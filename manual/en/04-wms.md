@@ -62,7 +62,7 @@ When the office presses **Release to WMS**, the order appears on **Split & Waves
 2. Pick an order on the left.
 3. Set **max lines per batch** and **max units**. "Both values are ceilings applied together — a batch is cut when adding the next line would exceed either limit." A single line larger than max units becomes its own batch.
 4. Press **Preview** to see the batches, then **Create batches** and confirm.
-5. The pick lists print, one per batch — for example `SO-99001-1`, `SO-99001-2`. Put them on the board.
+5. A pick list prints for each batch — for example `SO-99001-1`, `SO-99001-2`. It tells a picker which batch to pick: the order, customer, ship-to, zones, the number of lines and units, and a barcode — not the lines themselves. Put them on the board. The lines are picked on the pad (**Picking**).
 
 **How — Managers and above: group small orders into a wave**
 1. Press **Group**.
@@ -76,7 +76,7 @@ When the office presses **Release to WMS**, the order appears on **Split & Waves
 - Packing and fulfillment check every tote of a wave as its own order.
 - **Preview** puts hair and skin care lines and the other lines in separate batches first — tagged **Hair & skin care** and **Tools & other**. Inside each, lines go in walking order (see [Bin route](07-settings.md#set-bin-route)) and are cut at max lines and max units. Lines whose bin has no place on the route (and every Edmonton line) come after, by zone and bin.
 - If the categories cannot be read: "Could not read product categories — split by route only (hair & skin care not separated)".
-- On the pick list, **Zones** lists the zones in walking order, and the order's **Shipping notes** print in a box.
+- On the pick list, **Zones** names the zones the batch goes through, in walking order. The order's **Shipping notes** print in a box.
 - **Combos stay in one batch.** The items of one combo are kept together in the preview, tagged "for CB-…" ("Part of a combo — kept in one batch with its other items"). The group sits where its first item is on the walk, and it is never cut — even if it is bigger than max lines or max units. A batch that would split a combo is refused: "CB-99001 on SO-99001 must stay in one split — its items are in splits 1 and 2 — nothing was saved".
 
 <!-- SCREENSHOT: wms-waves-1 · Split with max lines and max units filled and the batch preview -->
@@ -87,10 +87,10 @@ When the office presses **Release to WMS**, the order appears on **Split & Waves
 <!-- who: warehouse -->
 
 **What it is**
-Picking takes the items off the shelves for one batch (part of an order) or one wave (several small orders on one route). Each batch has a printed pick list with a barcode such as `SO-99001-1`. A wave's barcode looks like `W-1025-1`.
+Picking takes the items off the shelves for one batch (part of an order) or one wave (several small orders on one route). Each batch has a printed pick list on the board: it tells you which batch to pick, with a barcode such as `SO-99001-1` (a wave's looks like `W-1025-1`). The picking itself, line by line, is done on the pad.
 
 **When**
-When your manager has made batches on **Split & Waves** and the pick lists are on the board.
+When your manager has made batches on **Split & Waves** and their pick lists are on the board — each one tells a picker which batch to pick next.
 
 **How**
 1. Open **Picking**. You see **My In Progress**, **Waiting Batches** and **Waiting Waves — one route, sort into totes**.
@@ -121,7 +121,7 @@ Each one goes to [WMS Admin](#wms-admin). You keep picking.
 - A sealed combo box can be scanned once: its box barcode fills every item line of that combo at once ("✓ BOX … → N items filled"). If any of those lines has no room left, nothing is filled — "Box … doesn't fit — some items are already picked. Scan the items one by one". If the box barcode is also an item's own barcode, it counts as that item.
 
 **Watch out**
-- If you put a pick list back on the board, close the batch on your screen too (**Hold (later)**). Otherwise two people can end up picking the same order.
+- The pick lists on the board show pickers which batches are free. If you put one back on the board, close the batch on your pad too (**Hold (later)**). Otherwise two people can end up picking the same order.
 
 <!-- SCREENSHOT: wms-picking-1 · Picking in Single view: bin, product photo, scan box, Hold (later) and Pick complete -->
 

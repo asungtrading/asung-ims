@@ -158,7 +158,7 @@
 | off-invoice | 인보이스보다 많이 옴 — 넣어 두고 오피스가 정한다. | [PO · 트랜스퍼 받기](04-wms.md#wms-receiving) |
 | Packing | 뽑은 오더를 검수한다. | [뽑은 오더 검수(Packing)](04-wms.md#wms-packing) |
 | Print label | 제품이나 bin 의 바코드 라벨을 찍는다. 라벨 크기 · 칸 · 방향은 컴퓨터마다 기억한다. | [바코드 라벨 찍기](03-inventory.md#stock-labels) |
-| pick list | batch 의 종이 — 바코드로 그 batch 를 연다. | [WMS 에 들어가기](04-wms.md#wms-start) |
+| pick list | 보드에 붙이는 종이 — 피커에게 어느 batch 를 뽑을지 알린다(오더 · 존 · 수 — 라인은 없다) · 바코드로 패드에서 그 batch 를 연다. | [WMS 에 들어가기](04-wms.md#wms-start) |
 | Put away | 받은 물건을 bin 에 넣는다. | [풋어웨이(제자리에 넣기)](04-wms.md#wms-putaway) |
 | Released to WMS | Split & Waves 를 기다림. | [상태의 뜻(창고)](04-wms.md#wms-statuses) |
 | Shipped (warehouse) / Invoice cancelled (sales) | 같은 상태: 물건은 나갔고, 인보이스가 취소돼 다시 발행해야 한다. | [상태의 뜻(창고)](04-wms.md#wms-statuses) |
@@ -216,4 +216,4 @@
 | Surcharge group | 관세처럼 어떤 제품에 낱개마다 붙는 요금. | [Surcharge 그룹](07-settings.md#set-surcharge) |
 | Use this version | 그 양식 버전을 인쇄용으로 쓴다. | [문서](07-settings.md#set-documents) |
 
-<!-- rulings: 709, 713, 714, 715, 718, 720, 721, 723, 724, 725, 732, 739, 740, 742, 1173, 1176, 1594, 1605, 1615, 1733, 2013, 2022, 2024 -->
+<!-- rulings: 709, 713, 714, 715, 718, 720, 721, 723, 724, 725, 732, 739, 740, 742, 1173, 1176, 1594, 1605, 1615, 1733, 2013, 2022, 2024, 2016 -->

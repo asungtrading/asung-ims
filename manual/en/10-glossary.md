@@ -158,7 +158,7 @@ Words are written as the screens show them. Where two screens use different word
 | off-invoice | More arrived than the invoice — put away; the office decides. | [Receive a PO or a transfer](04-wms.md#wms-receiving) |
 | Packing | Checks a picked order. | [Check a picked order (Packing)](04-wms.md#wms-packing) |
 | Print label | Prints a barcode label for a product or a bin. Each computer remembers its own label size, fields and turn. | [Print barcode labels](03-inventory.md#stock-labels) |
-| pick list | The paper for a batch; its barcode opens that batch. | [Get into WMS](04-wms.md#wms-start) |
+| pick list | The paper on the board that tells a picker which batch to pick (order, zones, counts — not the lines); its barcode opens that batch on the pad. | [Get into WMS](04-wms.md#wms-start) |
 | Put away | Places received goods into bins. | [Put away](04-wms.md#wms-putaway) |
 | Released to WMS | Waiting on Split & Waves. | [Warehouse statuses](04-wms.md#wms-statuses) |
 | Shipped (warehouse) / Invoice cancelled (sales) | The same status: the goods have left; the invoice was cancelled and must be issued again. | [Warehouse statuses](04-wms.md#wms-statuses) |
@@ -216,4 +216,4 @@ Words are written as the screens show them. Where two screens use different word
 | Surcharge group | A charge per unit on certain products, such as a tariff. | [Surcharge groups](07-settings.md#set-surcharge) |
 | Use this version | Makes a layout version the one that prints. | [Documents](07-settings.md#set-documents) |
 
-<!-- rulings: 709, 713, 714, 715, 718, 720, 721, 723, 724, 725, 732, 739, 740, 742, 1173, 1176, 1594, 1605, 1615, 1733, 2013, 2022, 2024 -->
+<!-- rulings: 709, 713, 714, 715, 718, 720, 721, 723, 724, 725, 732, 739, 740, 742, 1173, 1176, 1594, 1605, 1615, 1733, 2013, 2022, 2024, 2016 -->
