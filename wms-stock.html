@@ -155,7 +155,7 @@
    ⭐ Every number comes from the database — this screen does not count (ruling 262 for cost: only stk_value_*).
    ⚠️ Screen state lives in memory only.
    ───────────────────────────────────────────────────────────── */
-const WS_BUILD = "2026-11-13 · ws v2";   // 대화 Claude — ws v2: 폰 카메라 스캔(Caleb 2026-11-13 「wms stock lookup에서 … 모바일 폰 카메라로 스캔하는 모듈」 · 「일단은 스탁 룩업만」) — 스캔 칸 옆 「📷 Camera」(손가락 화면 · 카메라를 쓸 수 있는 브라우저에서만 · 데스크톱 무변) · 누르면 전체 화면 카메라 · 읽히면 곧바로 닫고 그 글자로 찾는다(스캐너 Enter 와 같은 search) · 형식 UPC-A · EAN-13 · EAN-8 · Code 128(ims-label.js 가 찍는 넷) · 라이브러리 @zxing/library 0.21.3 UMD(jsdelivr · 처음 누를 때 한 번 싣는다) · 손전등은 폰이 지원할 때만 · 화면을 떠나면 카메라를 끈다 · DB 무변 ← 대화 Claude — ws v1c: 라벨 창에서 세트를 기본으로 고르는 것은 찾은 글자가 세트 SKU 와 같거나 숫자 바코드 스캔일 때만(SKU 를 쳐서 찾아도 stk_availability 가 matched_set_* 를 줘서 세트가 골라졌다 — Caleb AS01282) ← ws v1b: 카드마다 「Print label」(공용 ims-label.js · lbl v1 · Caleb 2026-10-27 「WMS 만 접근이 있는 사람도 프린트」) · 세트를 스캔해 들어왔으면 그 세트가 기본 ← ws v1a: 작은 표의 날짜 · 문서 번호 · bin 을 한 줄로(좁은 브랜치 칸에서 꺾였다 · 넘치면 표 안에서 가로 스크롤) ← ws v1 · WMS Stock Lookup 첫 판(Caleb 「wms만 사용하는 사람들이 제품 검색을 할 수 있게 stock lookup 탭」 · 판정 569 · 571 · 566 · 567): 스캔 · 입력 → 카드 · 두 브랜치 숫자 · bin · Allocated · Transfer res. 누르면 SO · TRF(손님 이름 없음) · 최근 움직임 · 원가 열쇠면 금액
+const WS_BUILD = "2026-12-09 · ws v2a";   // 대화 Claude — ws v2a: 찾기가 가끔 실패하고 다시 하면 되던 것(Caleb 2026-12-09 「스캔하고 안되면 그 다음에 하면 또 된다」 · 서버 기록에는 실패가 남지 않았다 — 폰 잠에서 깬 직후 로그인 만료 · 와이파이 순간 끊김으로 짐작) — 찾기 넷(stk_availability · stk_bins_many · stk_value_many · product_image_primary)을 rpcRetry 로: 실패하면 로그인을 새로 받고 0.7 초 뒤 한 번 더 · 15 초 답이 없으면 끊고 다시 · 그래도 실패하면 빨간 칸에 쉬운 말 원인 + 「Try again」 · 읽기만 하는 창구라 다시 불러도 안전 · DB 무변 ← 대화 Claude — ws v2: 폰 카메라 스캔(Caleb 2026-11-13 「wms stock lookup에서 … 모바일 폰 카메라로 스캔하는 모듈」 · 「일단은 스탁 룩업만」) — 스캔 칸 옆 「📷 Camera」(손가락 화면 · 카메라를 쓸 수 있는 브라우저에서만 · 데스크톱 무변) · 누르면 전체 화면 카메라 · 읽히면 곧바로 닫고 그 글자로 찾는다(스캐너 Enter 와 같은 search) · 형식 UPC-A · EAN-13 · EAN-8 · Code 128(ims-label.js 가 찍는 넷) · 라이브러리 @zxing/library 0.21.3 UMD(jsdelivr · 처음 누를 때 한 번 싣는다) · 손전등은 폰이 지원할 때만 · 화면을 떠나면 카메라를 끈다 · DB 무변 ← 대화 Claude — ws v1c: 라벨 창에서 세트를 기본으로 고르는 것은 찾은 글자가 세트 SKU 와 같거나 숫자 바코드 스캔일 때만(SKU 를 쳐서 찾아도 stk_availability 가 matched_set_* 를 줘서 세트가 골라졌다 — Caleb AS01282) ← ws v1b: 카드마다 「Print label」(공용 ims-label.js · lbl v1 · Caleb 2026-10-27 「WMS 만 접근이 있는 사람도 프린트」) · 세트를 스캔해 들어왔으면 그 세트가 기본 ← ws v1a: 작은 표의 날짜 · 문서 번호 · bin 을 한 줄로(좁은 브랜치 칸에서 꺾였다 · 넘치면 표 안에서 가로 스크롤) ← ws v1 · WMS Stock Lookup 첫 판(Caleb 「wms만 사용하는 사람들이 제품 검색을 할 수 있게 stock lookup 탭」 · 판정 569 · 571 · 566 · 567): 스캔 · 입력 → 카드 · 두 브랜치 숫자 · bin · Allocated · Transfer res. 누르면 SO · TRF(손님 이름 없음) · 최근 움직임 · 원가 열쇠면 금액
 console.log("wms-stock.html build:", WS_BUILD);
 
 let sb = null, me = null, canCost = false;
@@ -168,7 +168,42 @@ const n0 = (v) => v === null || v === undefined ? "" : Number(v).toLocaleString(
 const money = (v) => "$" + Number(v || 0).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function photoUrl(path){ return `${window.IMS_CONFIG.SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path.split("/").map(encodeURIComponent).join("/")}`; }
 function setConn(s){ const d = $("dot"); d.className = "dot " + (s === "ok" ? "on" : s === "err" ? "err" : ""); }
-function showErr(m){ const e = $("err"); if(!m){ e.hidden = true; e.textContent = ""; return; } e.hidden = false; e.textContent = m; }
+function showErr(m, retry){
+  const e = $("err"); if(!m){ e.hidden = true; e.textContent = ""; return; }
+  e.hidden = false; e.textContent = m;
+  if(retry){   // ws v2a — 빨간 칸 안의 「Try again」
+    const b = document.createElement("button"); b.type = "button"; b.className = "mini"; b.textContent = "Try again";
+    b.style.cssText = "margin-left:8px;color:var(--danger);border-color:var(--danger)";
+    b.onclick = retry; e.appendChild(b);
+  }
+}
+/* ── ws v2a · 한 번 더 — 찾기 창구는 읽기만 하니 다시 불러도 안전하다 ──
+   실패(로그인 만료 · 연결 끊김 · 답 없음 15 초) → 로그인 새로 받기 → 0.7 초 → 한 번 더. 그래도 실패면 그 오류를 돌려준다. */
+const RPC_WAIT_MS = 15000;
+async function rpcOnce(name, args){
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), RPC_WAIT_MS);
+  try{ return await sb.rpc(name, args).abortSignal(ctl.signal); }
+  catch(e){ return { data: null, error: { message: String((e && e.message) || e) } }; }
+  finally{ clearTimeout(t); }
+}
+async function rpcRetry(name, args){
+  let r = await rpcOnce(name, args);
+  if(!r.error) return r;
+  console.warn("wms-stock:", name, "failed — trying once more:", r.error);
+  try{ await sb.auth.refreshSession(); }catch(e){}
+  await new Promise(ok => setTimeout(ok, 700));
+  r = await rpcOnce(name, args);
+  if(r.error) console.warn("wms-stock:", name, "failed again:", r.error);
+  return r;
+}
+function errText(err){
+  const m = String((err && err.message) || err || "");
+  if(/abort/i.test(m)) return "The server did not answer in time.";
+  if(/failed to fetch|network|load failed|fetch/i.test(m)) return "No connection to the server — check the Wi-Fi.";
+  if(/jwt|expired|token/i.test(m)) return "Your sign-in has expired — sign out and sign in again.";
+  return m;
+}
 const EV = {
   opening: "Opening balance", po_in: "Purchase receipt", sale_out: "Sale", credit_in: "Credit note (return)",
   transfer_out: "Transfer out", transfer_in: "Transfer in", adjust: "Adjustment", adjust_existing: "Adjustment", adjust_new: "Adjustment (new)",
@@ -184,12 +219,12 @@ async function search(v){
   showErr("");
   if(qv.length < 2){ $("out").innerHTML = '<div class="empty">Scan a product to see its stock.</div>'; return; }
   $("out").innerHTML = '<div class="empty">Looking…</div>';
-  const { data, error } = await sb.rpc("stk_availability", {
+  const { data, error } = await rpcRetry("stk_availability", {
     p_warehouse_id: null, p_q: qv, p_brand_id: null, p_category_id: null,
     p_include_zero: $("zero").checked, p_limit: LIMIT, p_offset: 0,
   });
   if(my !== seq) return;
-  if(error){ setConn("err"); $("out").innerHTML = ""; showErr(error.message); return; }
+  if(error){ setConn("err"); $("out").innerHTML = ""; showErr("Could not load the stock for " + qv + ". " + errText(error), () => search(qv)); return; }
   setConn("ok");
   const rows = data || [], total = rows.length ? Number(rows[0].total) : 0;
   if(!rows.length){
@@ -201,21 +236,21 @@ async function search(v){
   if(my !== seq) return;
   $("out").innerHTML = rows.map(r => card(r, ph, bins, vals)).join("")
     + (total > rows.length ? `<div class="more">Showing ${rows.length} of ${total.toLocaleString("en-CA")} — scan or type more to narrow it down.</div>` : "");
-  if(bins.__err) showErr("Bins: " + bins.__err);
-  else if(vals.__err) showErr("Value: " + vals.__err);
+  if(bins.__err) showErr("Bins could not load. " + errText(bins.__err), () => search(qv));
+  else if(vals.__err) showErr("Value could not load. " + errText(vals.__err), () => search(qv));
   bindCards();
 }
 async function photosFor(skus){
   const out = {};
   if(!skus.length) return out;
-  const { data } = await sb.rpc("product_image_primary", { p_skus: skus });
+  const { data } = await rpcRetry("product_image_primary", { p_skus: skus });
   (data || []).forEach(x => { if(x.storage_path) out[x.sku] = photoUrl(x.storage_path); });
   return out;
 }
 /* bin — 브랜치마다 한 번 · out[warehouse_id][product_id] = [{bin, qty, bin_is_active}] (창구가 qty desc 로 준다) */
 async function binsAll(pids){
   const out = {};
-  const res = await Promise.all(WHS.map(w => sb.rpc("stk_bins_many", { p_product_ids: pids, p_warehouse_id: w.id })));
+  const res = await Promise.all(WHS.map(w => rpcRetry("stk_bins_many", { p_product_ids: pids, p_warehouse_id: w.id })));
   res.forEach((r, i) => {
     if(r.error){ out.__err = r.error.message; return; }
     const m = out[WHS[i].id] = {};
@@ -227,7 +262,7 @@ async function binsAll(pids){
 async function valuesFor(pids){
   const out = {};
   if(!canCost || !pids.length) return out;
-  const { data, error } = await sb.rpc("stk_value_many", { p_product_ids: pids, p_warehouse_id: null });
+  const { data, error } = await rpcRetry("stk_value_many", { p_product_ids: pids, p_warehouse_id: null });
   if(error){ out.__err = error.message; return out; }
   (data || []).forEach(x => { (out[x.product_id] = out[x.product_id] || {})[x.warehouse_id] = { v: Number(x.remaining_value || 0), q: Number(x.layer_qty_ea || 0) }; });
   return out;
